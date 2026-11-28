@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 6: Ghép 2 tay song song cơ bản",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-16",
+  "bpm_tuy_chinh": 65.0,
+  "cac_ghi_chu": {
+    "0": "Bấm cùng lúc 2 tay đi lên: Tay phải dùng ngón 1-2-3-4, tay trái dùng ngón 5-4-3-2.",
+    "4": "Chạm đỉnh G3-G4 đồng thời rồi cùng đi xuống đều nhịp.",
+    "8": "Giữ chắc ngón 3 ở E3-E4 làm trụ giữa khi nhảy quãng C -> E -> G.",
+    "12": "Kết bài bằng 2 nốt giữ dài đồng thời ở cả hai tay."
+  }
+}

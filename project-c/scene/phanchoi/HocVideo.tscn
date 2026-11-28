@@ -87,18 +87,53 @@ outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hoan_thanh"]
+content_margin_left = 24.0
+content_margin_right = 24.0
 bg_color = Color(0.15, 0.6, 0.36, 0.95)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
-border_width_bottom = 3
+border_width_bottom = 4
 border_color = Color(0.55, 0.95, 0.7, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0, 0, 0, 0.35)
-shadow_size = 8
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hoan_thanh_pressed"]
+content_margin_left = 24.0
+content_margin_top = 3.0
+content_margin_right = 24.0
+bg_color = Color(0.09, 0.46, 0.28, 1)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.88, 0.64, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hoan_thanh_hover"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.18, 0.74, 0.46, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.82, 1, 0.88, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.1, 0.7, 0.4, 0.45)
+shadow_size = 16
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thanh_menu"]
 bg_color = Color(0.05, 0.16, 0.28, 0.94)
@@ -206,15 +241,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5k85u")
 [node name="video" type="VideoStreamPlayer" parent="." unique_id=607626360]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.0018518518
-anchor_right = 0.9984375
-anchor_bottom = 0.8509259
+anchor_right = 1.0
+anchor_bottom = 0.84400004
+offset_bottom = -0.52001953
+grow_horizontal = 2
 expand = true
-metadata/_edit_use_anchors_ = true
 
 [node name="MIDI" parent="." unique_id=1744579116 instance=ExtResource("1_yno10")]
 layout_mode = 1
-hien_thi_midi = false
 
 [node name="panel" type="Panel" parent="." unique_id=653628095]
 layout_mode = 1
@@ -232,9 +266,9 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.003
 anchor_bottom = 0.143
-offset_left = 88.0
+offset_left = 27.0
 offset_right = -5.3759766
-offset_bottom = -0.11200714
+offset_bottom = -0.11201477
 text = "Tên bài học"
 label_settings = SubResource("LabelSettings_mkm1g")
 vertical_alignment = 1
@@ -244,10 +278,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.003
 anchor_bottom = 0.143
-offset_left = 88.0
+offset_left = 27.0
 offset_top = 86.0
 offset_right = -5.3759766
-offset_bottom = 30.887993
+offset_bottom = 30.887985
 text = "Người tạo"
 label_settings = SubResource("LabelSettings_l8i2y")
 vertical_alignment = 1
@@ -314,16 +348,28 @@ offset_right = -2.0
 
 [node name="hoan_thanh" type="Button" parent="." unique_id=264234390]
 visible = false
-layout_mode = 0
-offset_left = 1660.0
-offset_top = 830.0
-offset_right = 1900.0
-offset_bottom = 892.0
+z_index = 20
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.42
+anchor_right = 0.5
+anchor_bottom = 0.42
+offset_left = -185.0
+offset_top = -36.0
+offset_right = 185.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_l8i2y")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_hoan_thanh")
-text = "✔ Hoàn thành"
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hoan_thanh_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hoan_thanh_hover")
+text = "✔  Hoàn thành bài học"
 
 [node name="NutMenu" type="Control" parent="." unique_id=52198437]
 z_index = 40
@@ -398,6 +444,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_nut_mo_hover")
 text = "☰"
 
 [node name="fps" type="Label" parent="NutMenu" unique_id=1403853146]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.896

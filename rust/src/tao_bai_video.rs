@@ -1,8 +1,8 @@
 use std::time::SystemTime;
 
+use godot::classes::file_dialog::Access;
 use godot::{
-    builtin::{ Callable, GString, PackedStringArray },
-    classes::{
+    builtin::{ Callable, GString, PackedStringArray }, classes::{
         Button,
         Control,
         DirAccess,
@@ -12,11 +12,7 @@ use godot::{
         LineEdit,
         ProjectSettings,
         SpinBox,
-    },
-    global::{ Error, godot_print },
-    meta::ToGodot,
-    obj::{ Base, WithBaseField },
-    prelude::{ GodotClass, godot_api },
+    }, global::{ Error, godot_print }, meta::ToGodot, obj::{ Base, WithBaseField }, prelude::{ GodotClass, godot_api },
 };
 
 use crate::{
@@ -24,6 +20,20 @@ use crate::{
     ham_phu::lay_duong_dan_goc,
     thong_bao,
 };
+
+fn chuan_hoa_ten_file(ten: &str) -> String {
+    let mut kq = String::new();
+    for c in ten.trim().chars() {
+        if c.is_ascii_alphanumeric() {
+            kq.push(c.to_ascii_lowercase());
+        } else if c == ' ' || c == '_' || c == '-' {
+            if !kq.ends_with('_') {
+                kq.push('_');
+            }
+        }
+    }
+    kq.trim_matches('_').to_string()
+}
 
 #[derive(GodotClass)]
 #[class(base = Control)]
@@ -314,13 +324,8 @@ impl TaoVideo {
             {
                 godot_print!("Đã kéo thả file Video: {}", duong_dan);
                 self.hien_thong_bao("Đã chọn file video.", "thanh_cong");
-                // Cập nhật lên ô Input
-                self.set_duong_dan_video(ProjectSettings::singleton().localize_path(&duong_dan));
-                // Gọi hàm GDScript để bắt đầu phát video
-                self.base_mut().call(
-                    "load_va_phat_video",
-                    &[ProjectSettings::singleton().localize_path(&duong_dan).to_variant()]
-                );
+                self.set_duong_dan_video(duong_dan.clone());
+                self.base_mut().call("load_va_phat_video", &[duong_dan.to_variant()]);
             } else if
                 // Xử lý nếu file kéo vào là file JSON bài học
                 duong_dan_str.ends_with(".json")
@@ -356,79 +361,74 @@ impl TaoVideo {
 
     #[func]
     fn _khi_chon_file_video(&mut self, path: GString) {
-        self.set_duong_dan_video(ProjectSettings::singleton().localize_path(&path));
-        self.base_mut().call(
-            "load_va_phat_video",
-            &[ProjectSettings::singleton().localize_path(&path).to_variant()]
-        );
+        self.set_duong_dan_video(path.clone());
+        self.base_mut().call("load_va_phat_video", &[path.to_variant()]);
     }
 
     #[func]
     pub fn luu_bai_hoc_json(&mut self, path: GString) -> bool {
+        let ps = ProjectSettings::singleton();
         let duong_dan_goc: String = self.get_duong_dan_video().to_string().trim().to_string();
 
-        // 1. NẾU VIDEO ĐÃ NẰM SẴN TRONG THƯ MỤC CHUẨN: Giữ nguyên đường dẫn, không copy
-        let thu_muc_video = format!("{}bai_hoc/video", lay_duong_dan_goc());
-        if duong_dan_goc.is_empty() || duong_dan_goc.starts_with(&thu_muc_video) {
-            return self.thuc_hien_luu_json(path, GString::from(duong_dan_goc));
+        if duong_dan_goc.is_empty() {
+            self.hien_thong_bao("Vui lòng chọn tệp video trước khi lưu.", "canh_bao");
+            return false;
         }
 
-        // 2. NẾU VIDEO TỪ BÊN NGOÀI: Copy vào và đổi tên thành mã random
-        self.hien_thong_bao("Đang tiến hành sao chép video, vui lòng đợi...", "thong_tin");
+        let thu_muc_video_goc = format!("{}bai_hoc/video", lay_duong_dan_goc());
+        let thu_muc_video_abs = ps
+            .globalize_path(&GString::from(&thu_muc_video_goc))
+            .to_string();
+        let _ = DirAccess::make_dir_recursive_absolute(&GString::from(&thu_muc_video_abs));
 
-        let thu_muc_dich = thu_muc_video;
-        
-        // Tạo mã ID ngẫu nhiên từ thời gian thực
+        if duong_dan_goc.starts_with("bai_hoc/video/")
+            || duong_dan_goc.starts_with("res://bai_hoc/video/")
+        {
+            let duong_dan_chuan = duong_dan_goc.trim_start_matches("res://");
+            return self.thuc_hien_luu_json(path, GString::from(duong_dan_chuan));
+        }
+
+        self.hien_thong_bao("Đang sao chép video vào thư mục bài học...", "thong_tin");
+
         let id_ngau_nhien: u64 = SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_secs();
 
-        // Lấy đuôi file gốc (vd: mp4, webm)
-        let duoi_file = duong_dan_goc.rsplit('.').next().unwrap_or("mp4");
+        let duoi_file = duong_dan_goc.rsplit('.').next().unwrap_or("mp4").to_lowercase();
+        let ten_bai = chuan_hoa_ten_file(&self.get_ten_bai_hoc().to_string());
 
-        // Chuẩn hóa tên bài học (vd: "Bài 1" thành "bai_1")
-        let ten_bai = self.get_ten_bai_hoc().to_string().trim().replace(" ", "_").to_lowercase();
-        
-        // Ghép thành tên file hoàn chỉnh (Tên_ID.đuôi hoặc video_ID.đuôi)
         let ten_file = if ten_bai.is_empty() {
             format!("video_{}.{}", id_ngau_nhien, duoi_file)
         } else {
             format!("{}_{}.{}", ten_bai, id_ngau_nhien, duoi_file)
         };
 
-        let duong_dan_dich = format!("{}/{}", thu_muc_dich, ten_file);
-        
-        // Thực hiện lệnh copy
-        let err: Error = DirAccess::copy_absolute(
-            &GString::from(&duong_dan_goc),
-            &GString::from(&duong_dan_dich)
-        );
+        let nguon_abs = ps.globalize_path(&GString::from(&duong_dan_goc));
+        let dich_abs = GString::from(format!(
+            "{}/{}",
+            thu_muc_video_abs.trim_end_matches(&['/', '\\'][..]),
+            ten_file
+        ));
+        let duong_dan_luu_json = format!("bai_hoc/video/{}", ten_file);
+        let err: Error = DirAccess::copy_absolute(&nguon_abs, &dich_abs);
 
-        // Xử lý sau khi copy
         if err == Error::OK {
-            self._xu_ly_copy_thanh_cong(path, GString::from(duong_dan_dich));
-            true
+            self.set_duong_dan_video(GString::from(&duong_dan_luu_json));
+            self.thuc_hien_luu_json(path, GString::from(&duong_dan_luu_json))
         } else {
-            self._xu_ly_copy_that_bai(path, GString::from(duong_dan_goc));
+            godot_print!(
+                "Lỗi copy video từ '{}' sang '{}': {:?}",
+                nguon_abs,
+                dich_abs,
+                err
+            );
+            self.hien_thong_bao(
+                "Sao chép video thất bại! Vui lòng kiểm tra lại tệp nguồn.",
+                "loi"
+            );
             false
         }
-    }
-
-
-    /// Hàm nội bộ được gọi từ Thread sau khi copy video thành công
-    #[func]
-    fn _xu_ly_copy_thanh_cong(&mut self, path_json: GString, duong_dan_video_moi: GString) {
-        self.set_duong_dan_video(duong_dan_video_moi.clone());
-        self.thuc_hien_luu_json(path_json, duong_dan_video_moi);
-    }
-
-    /// Hàm nội bộ được gọi từ Thread nếu copy video thất bại (Sẽ lưu JSON với đường dẫn cũ)
-    #[func]
-    fn _xu_ly_copy_that_bai(&mut self, path_json: GString, duong_dan_video_goc: GString) {
-        godot_print!("Lỗi sao chép video! Vẫn tiếp tục lưu JSON với đường dẫn video cũ.");
-        self.hien_thong_bao("Copy video thất bại! Giữ nguyên đường dẫn cũ.", "canh_bao");
-        self.thuc_hien_luu_json(path_json, duong_dan_video_goc);
     }
 
     /// Hàm lưu file JSON cuối cùng (Được dùng chung)
@@ -494,12 +494,7 @@ impl TaoVideo {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_secs();
-        let ten_bai: String = self
-            .get_ten_bai_hoc()
-            .to_string()
-            .trim()
-            .replace(" ", "_")
-            .to_lowercase();
+        let ten_bai = chuan_hoa_ten_file(&self.get_ten_bai_hoc().to_string());
 
         let ten_file_moi: String = if ten_bai.is_empty() {
             format!("video_{}.json", id_ngau_nhien)
@@ -508,10 +503,12 @@ impl TaoVideo {
         };
 
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuJson") {
-            // Đảm bảo thư mục đích TỒN TẠI trước khi mở hộp thoại
+            d.set_access(Access::FILESYSTEM);
             let thu_muc_json = format!("{}bai_hoc/xem_video", lay_duong_dan_goc());
-            let _ = DirAccess::make_dir_recursive_absolute(&GString::from(&thu_muc_json));
-            d.set_current_dir(&GString::from(&thu_muc_json));
+            let thu_muc_abs = ProjectSettings::singleton()
+                .globalize_path(&GString::from(&thu_muc_json));
+            let _ = DirAccess::make_dir_recursive_absolute(&thu_muc_abs);
+            d.set_current_dir(&thu_muc_abs);
             d.set_current_file(&GString::from(&ten_file_moi));
             d.popup_centered();
         }
@@ -520,10 +517,12 @@ impl TaoVideo {
     #[func]
     fn _mo_popup_mo(&mut self) {
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiMoJson") {
-
+            d.set_access(Access::FILESYSTEM);
             let thu_muc_json = format!("{}bai_hoc/xem_video", lay_duong_dan_goc());
-            let _ = DirAccess::make_dir_recursive_absolute(&GString::from(&thu_muc_json));
-            d.set_current_dir(&GString::from(&thu_muc_json));
+            let thu_muc_abs = ProjectSettings::singleton()
+                .globalize_path(&GString::from(&thu_muc_json));
+            let _ = DirAccess::make_dir_recursive_absolute(&thu_muc_abs);
+            d.set_current_dir(&thu_muc_abs);
             d.popup_centered();
         }
     }

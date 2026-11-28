@@ -17,10 +17,31 @@ pub struct CumPhimDan {
     cum_so: i32,
     ban_phim_midi: Option<Gd<BanPhimMidi>>,
     phim_chuot_dang_bam: i32,
+    cac_phim: [Option<Gd<TextureRect>>; 12],
 }
 
 #[godot_api]
 impl CumPhimDan {
+    fn la_phim_den(so_phim_trong_cum: i32) -> bool {
+        matches!(so_phim_trong_cum, 2 | 4 | 7 | 9 | 11)
+    }
+
+    fn mau_mac_dinh(so_phim_trong_cum: i32) -> Color {
+        if Self::la_phim_den(so_phim_trong_cum) {
+            Color::from_rgba(0.12, 0.12, 0.14, 1.0) // Màu mặc định phím đen
+        } else {
+            Color::from_rgba(1.0, 1.0, 1.0, 1.0) // Màu mặc định phím trắng
+        }
+    }
+
+    fn dat_mau_phim(&mut self, so_phim_trong_cum: i32, mau: Color) {
+        if (1..=12).contains(&so_phim_trong_cum) {
+            if let Some(phim) = &mut self.cac_phim[(so_phim_trong_cum - 1) as usize] {
+                phim.set_modulate(mau);
+            }
+        }
+    }
+
     fn tinh_so_phim_toan_cuc(&self, so_phim_trong_cum: i32) -> i32 {
         let cum = if self.cum_so > 0 {
             self.cum_so
@@ -31,18 +52,17 @@ impl CumPhimDan {
     }
 
     fn tim_phim_duoi_chuot(&self, pos_chuot: Vector2) -> i32 {
-        let phim_den = [2, 4, 7, 9, 11];
-        for &id in &phim_den {
-            if let Some(phim) = self.base().try_get_node_as::<TextureRect>(&format!("{}", id)) {
+        // Kiểm tra phím đen trước vì phím đen nằm đè lên phím trắng
+        for &id in &[2, 4, 7, 9, 11] {
+            if let Some(phim) = &self.cac_phim[(id - 1) as usize] {
                 if phim.is_visible_in_tree() && phim.get_global_rect().has_point(pos_chuot) {
                     return id;
                 }
             }
         }
 
-        let phim_trang = [1, 3, 5, 6, 8, 10, 12];
-        for &id in &phim_trang {
-            if let Some(phim) = self.base().try_get_node_as::<TextureRect>(&format!("{}", id)) {
+        for &id in &[1, 3, 5, 6, 8, 10, 12] {
+            if let Some(phim) = &self.cac_phim[(id - 1) as usize] {
                 if phim.is_visible_in_tree() && phim.get_global_rect().has_point(pos_chuot) {
                     return id;
                 }
@@ -71,49 +91,28 @@ impl CumPhimDan {
             }
         }
     }
+
     #[func]
     pub fn to_mau_phim(&mut self, so_phim_trong_cum: i32, mau: Color) {
-        let path: String = format!("{}", so_phim_trong_cum);
-        if let Some(mut phim_thu) = self.base_mut().try_get_node_as::<TextureRect>(&path) {
-            phim_thu.set_modulate(mau);
-        }
+        // Giữ alpha = 1.0 để phím đen không bị trong suốt nhìn xuyên xuống phím trắng bên dưới
+        let mau_ro = Color::from_rgba(mau.r, mau.g, mau.b, 1.0);
+        self.dat_mau_phim(so_phim_trong_cum, mau_ro);
     }
 
     #[func]
     pub fn dung_to_mau_phim(&mut self, so_phim_trong_cum: i32) {
-        let path: String = format!("{}", so_phim_trong_cum);
-        if let Some(mut phim_thu) = self.base_mut().try_get_node_as::<TextureRect>(&path) {
-            let mut mau_hien_tai: Color = phim_thu.get_modulate();
-            mau_hien_tai.r = 1.0;
-            mau_hien_tai.b = 1.0;
-            mau_hien_tai.g = 1.0;
-            mau_hien_tai.a = 1.0;
-            phim_thu.set_modulate(mau_hien_tai);
-        }
+        self.dat_mau_phim(so_phim_trong_cum, Self::mau_mac_dinh(so_phim_trong_cum));
     }
+
     #[func]
     pub fn bam_phim_thu(&mut self, so_phim: i32) {
-        let path: String = format!("{}", so_phim);
-        if let Some(mut phim_thu) = self.base_mut().try_get_node_as::<TextureRect>(&path) {
-            let mut mau_hien_tai: Color = phim_thu.get_modulate();
-            mau_hien_tai.r = 0.2;
-            mau_hien_tai.b = 1.0;
-            mau_hien_tai.g = 0.3;
-            mau_hien_tai.a = 0.6;
-            phim_thu.set_modulate(mau_hien_tai);
-        }
+        // Màu xanh dương rõ nét khi bấm (không bị mờ)
+        self.dat_mau_phim(so_phim, Color::from_rgba(0.2, 0.55, 1.0, 1.0));
     }
+
     #[func]
     pub fn tha_phim_thu(&mut self, so_phim: i32) {
-        let path: String = format!("{}", so_phim);
-        if let Some(mut phim_thu) = self.base_mut().try_get_node_as::<TextureRect>(&path) {
-            let mut mau_hien_tai: Color = phim_thu.get_modulate();
-            mau_hien_tai.r = 1.0;
-            mau_hien_tai.b = 1.0;
-            mau_hien_tai.g = 1.0;
-            mau_hien_tai.a = 1.0;
-            phim_thu.set_modulate(mau_hien_tai);
-        }
+        self.dat_mau_phim(so_phim, Self::mau_mac_dinh(so_phim));
     }
 
     pub fn kiem_tra_hien_thi(&mut self, hien_thi_c: bool, hien_thi_all: bool) {
@@ -134,11 +133,19 @@ impl IControl for CumPhimDan {
     fn ready(&mut self) {
         self.ban_phim_midi = self.base().try_get_node_as::<BanPhimMidi>("..");
         self.base_mut().set_process_input(true);
+
+        // Nạp sẵn 12 phím và tô màu mặc định ban đầu
+        for i in 0..12 {
+            self.cac_phim[i] = self
+                .base()
+                .try_get_node_as::<TextureRect>(&format!("{}", i + 1));
+            self.dung_to_mau_phim((i + 1) as i32);
+        }
     }
 
     fn input(&mut self, event: Gd<InputEvent>) {
         if event.try_cast::<InputEventMouse>().is_ok() {
-            let cho_phep_bam_chuot = self
+            let cho_phep_bam_chuot: bool = self
                 .ban_phim_midi
                 .as_ref()
                 .map(|ban_phim| ban_phim.bind().cho_phep_bam_chuot)
@@ -154,8 +161,8 @@ impl IControl for CumPhimDan {
             );
 
             if chuot_dang_bam {
-                let pos = self.base().get_global_mouse_position();
-                let phim_duoi_chuot = self.tim_phim_duoi_chuot(pos);
+                let pos: Vector2 = self.base().get_global_mouse_position();
+                let phim_duoi_chuot: i32 = self.tim_phim_duoi_chuot(pos);
 
                 if phim_duoi_chuot != self.phim_chuot_dang_bam {
                     self.nha_phim_chuot_hien_tai();

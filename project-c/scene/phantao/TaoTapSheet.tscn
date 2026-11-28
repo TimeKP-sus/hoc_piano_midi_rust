@@ -397,4 +397,5 @@ root_subfolder = "bai_hoc/luyen_tap_sheet"
 filters = PackedStringArray("*.json ; Practice Sheet JSON")
 
 [node name="ThongBao" parent="." unique_id=2034747976 instance=ExtResource("3_1gcn3")]
+visible = false
 layout_mode = 1

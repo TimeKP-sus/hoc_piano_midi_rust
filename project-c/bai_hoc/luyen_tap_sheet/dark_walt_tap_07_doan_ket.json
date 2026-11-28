@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 9: Luyện Đoạn Kết - Chuyển quãng trầm (Nhịp 120-144)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "120-144",
+  "bpm_tuy_chinh": 90.0,
+  "cac_ghi_chu": {
+    "0": "Chuỗi quãng tám đi lên E-F-G rồi rải hợp âm F5-A5-E6 hai lần liên tiếp.",
+    "9": "Xuống chậm dần qua D5-F5-D6 -> F5-G5 -> giữ dài E5 (3 phách) ở nhịp 132.",
+    "13": "Chú ý vạch chuyển miền -24 tại nhịp 133: đưa tay phải xuống hẳn 2 quãng tám (vùng B3-G3).",
+    "18": "Đánh nhẹ và vang đều các nốt trầm E4-B3-G3 cùng bass C2 để kết thúc bản nhạc."
+  }
+}

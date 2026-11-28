@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 7: Luyện Đoạn C - Quãng cao & Biến tấu (Nhịp 72-96)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "72-96",
+  "bpm_tuy_chinh": 85.0,
+  "cac_ghi_chu": {
+    "0": "Rải hợp âm Fmaj7 (A4 -> C5-F5 -> A5) kết hợp tay trái đệm F3-A3-E4 đều đặn.",
+    "10": "Lưu ý vạch chuyển miền +12 tại nhịp 82: tay phải dịch hẳn lên 1 quãng tám (E5-E6 -> D5-D6).",
+    "12": "Giữ chắc thế tay ở quãng cao G5-B5-G6 và rải G5 -> B5-D6 -> G6.",
+    "21": "Đoạn chuyển mạnh 3 hợp âm đi xuống liên tiếp ở nhịp 93-95 (chú ý A#5-C#6 ở nhịp 95)."
+  }
+}

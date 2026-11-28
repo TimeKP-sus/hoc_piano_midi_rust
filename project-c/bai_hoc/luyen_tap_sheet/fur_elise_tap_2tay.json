@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 6: Ghép 2 tay chậm (Đoạn A + B)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_1795192911.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "2-39",
+  "bpm_tuy_chinh": 85.0,
+  "cac_ghi_chu": {
+    "6": "Chú ý ghép đồng thời: Tay phải bấm La4 cùng lúc tay trái vào La3.",
+    "9": "Ghép đồng thời: Tay phải Si4 + Tay trái Mi3.",
+    "12": "Ghép đồng thời: Tay phải Đô5 + Tay trái La3.",
+    "27": "Vào đoạn B: Tay phải Mi5 ghép cùng tay trái Đô4.",
+    "36": "Kết đoạn B: Tay phải Si4 ghép cùng phím đen Son#3 ở tay trái."
+  }
+}

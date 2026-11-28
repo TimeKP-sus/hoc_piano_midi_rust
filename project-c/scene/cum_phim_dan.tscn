@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ba8s10f3shthn" path="res://scene/phim_dan.tscn" id="1_thw8e"]
 [ext_resource type="Texture2D" uid="uid://cd6eoyvfyjweu" path="res://asset/phim_trang.png" id="2_ln04q"]
-[ext_resource type="Texture2D" uid="uid://espkdhyrt3e6" path="res://asset/phim_den.png" id="3_12bpw"]
+[ext_resource type="Texture2D" uid="uid://bjg1kkp5dna4b" path="res://asset/phim_den_t.png" id="3_thw8e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_thw8e"]
 font_size = 20
@@ -106,6 +106,7 @@ texture = ExtResource("2_ln04q")
 expand_mode = 1
 
 [node name="2" parent="." unique_id=418213654 instance=ExtResource("1_thw8e")]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -115,10 +116,11 @@ offset_top = 1.0
 offset_right = 71.42857
 offset_bottom = 123.0
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_12bpw")
+texture = ExtResource("3_thw8e")
 expand_mode = 1
 
 [node name="4" parent="." unique_id=928997669 instance=ExtResource("1_thw8e")]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -127,10 +129,11 @@ offset_left = 91.42857
 offset_right = 121.42857
 offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_12bpw")
+texture = ExtResource("3_thw8e")
 expand_mode = 1
 
 [node name="7" parent="." unique_id=1643584363 instance=ExtResource("1_thw8e")]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -139,10 +142,11 @@ offset_left = 191.42856
 offset_right = 221.42856
 offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_12bpw")
+texture = ExtResource("3_thw8e")
 expand_mode = 1
 
 [node name="9" parent="." unique_id=1571747214 instance=ExtResource("1_thw8e")]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -151,10 +155,11 @@ offset_left = 241.42859
 offset_right = 271.4286
 offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_12bpw")
+texture = ExtResource("3_thw8e")
 expand_mode = 1
 
 [node name="11" parent="." unique_id=1275941464 instance=ExtResource("1_thw8e")]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -163,7 +168,7 @@ offset_left = 290.00003
 offset_right = 320.00003
 offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_12bpw")
+texture = ExtResource("3_thw8e")
 expand_mode = 1
 
 [node name="p1" type="Label" parent="." unique_id=1638694673]

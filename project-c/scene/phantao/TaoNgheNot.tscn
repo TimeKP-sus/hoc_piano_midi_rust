@@ -288,4 +288,5 @@ root_subfolder = "bai_hoc/nghe_va_doan_not"
 filters = PackedStringArray("*.json ; Listen Lesson JSON")
 
 [node name="ThongBao" parent="." unique_id=2034747976 instance=ExtResource("3_6d5ai")]
+visible = false
 layout_mode = 1

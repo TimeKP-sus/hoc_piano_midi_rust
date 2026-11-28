@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 8: Luyện Đoạn D - Kịch tính quãng cao (Nhịp 96-120)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "96-120",
+  "bpm_tuy_chinh": 90.0,
+  "cac_ghi_chu": {
+    "0": "Tay phải bấm chắc hợp âm 4 nốt E5-A5-C6-E6 giữ 2 phách, tay trái đệm trầm F3-A3-E4.",
+    "6": "Đổi màu hòa âm sang phím đen G#5 (E5-G#5-C6-E6), giữ cổ tay không bị cứng.",
+    "12": "Bắt nhịp rải G5-B5-D6-G6 rồi chuyển nhanh sang hợp âm A7 (G5-A#5-C#6-E6) ở nhịp 114.",
+    "18": "Giữ dài nốt E6 (5.75 phách) trong khi tay trái chạy câu nối A3-G3-A#3-C#4."
+  }
+}

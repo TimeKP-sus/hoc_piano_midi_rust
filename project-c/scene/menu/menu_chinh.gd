@@ -1,6 +1,12 @@
 extends Control
 
 @onready var panel_chon_loai_bai_hoc: Control = $PanelChonLoaiBaiHoc
+@onready var ten_nguoi_dung_lbl: Label = $KhungNguoiDung/HBox/TenNguoiDung_Lbl
+@onready var panel_doi_ten: Control = $PanelDoiTen
+@onready var input_ten_moi: LineEdit = $PanelDoiTen/PanelChinh/VBox/InputTenMoi
+@onready var thong_bao_loi_lbl: Label = $PanelDoiTen/PanelChinh/VBox/ThongBaoLoi_Lbl
+
+var ho_so := HoSoNguoiDung.new()
 
 var tao_sheet_scene: PackedScene = load("res://scene/phantao/TaoSheet.tscn")
 var tao_tap_luyen_scene: PackedScene = load("res://scene/phantao/TaoTapSheet.tscn")
@@ -8,6 +14,40 @@ var tao_nghe_not_scene: PackedScene = load("res://scene/phantao/TaoNgheNot.tscn"
 var tao_tim_not_scene: PackedScene = load("res://scene/phantao/TaoTimNot.tscn")
 var tao_video_scene: PackedScene = load("res://scene/phantao/TaoVideo.tscn")
 var tao_danh_sach_scene: PackedScene = load("res://scene/phantao/TaoDanhSach.tscn")
+
+func _ready() -> void:
+	_cap_nhat_hien_thi_ten()
+
+func _cap_nhat_hien_thi_ten() -> void:
+	var ten: String = ho_so.lay_ten_nguoi_dung()
+	ten_nguoi_dung_lbl.text = "👤 " + ten
+
+func _on_btn_mo_doi_ten_pressed() -> void:
+	input_ten_moi.text = ho_so.lay_ten_nguoi_dung()
+	thong_bao_loi_lbl.text = ""
+	panel_doi_ten.visible = true
+	input_ten_moi.grab_focus()
+	input_ten_moi.select_all()
+
+func _luu_ten_nguoi_dung() -> void:
+	var ten_moi := input_ten_moi.text.strip_edges()
+	if ten_moi.is_empty():
+		thong_bao_loi_lbl.text = "Tên người dùng không được để trống!"
+		return
+	if ho_so.doi_ten_nguoi_dung(ten_moi):
+		_cap_nhat_hien_thi_ten()
+		panel_doi_ten.visible = false
+	else:
+		thong_bao_loi_lbl.text = "Không thể lưu tên người dùng!"
+
+func _on_btn_luu_ten_pressed() -> void:
+	_luu_ten_nguoi_dung()
+
+func _on_input_ten_moi_text_submitted(_new_text: String) -> void:
+	_luu_ten_nguoi_dung()
+
+func _on_btn_huy_doi_ten_pressed() -> void:
+	panel_doi_ten.visible = false
 
 func chuyen_scene(scene: PackedScene):
 	get_tree().change_scene_to_packed(scene)

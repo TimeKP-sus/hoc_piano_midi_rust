@@ -25,7 +25,6 @@ const PATH_NGHE_NOT = "res://scene/phanchoi/HocNgheNot.tscn"
 const PATH_VIDEO = "res://scene/phanchoi/HocVideo.tscn"
 const PATH_TIM_NOT = "res://scene/phanchoi/HocTimNot.tscn"
 
-
 func lay_ten_che_do_hien_thi() -> String:
 	match loai_bai_hoc:
 		"choi_sheet":
@@ -68,7 +67,7 @@ func cap_nhat_du_lieu_lich_su() -> void:
 	if ket_qua_label:
 		if so_lan_choi > 0:
 			if loai_bai_hoc == "xem_video":
-				ket_qua_label.text = "✅ Đã xem\n🎯 %.0f%%" % ti_le_hoan_thanh
+				ket_qua_label.text = "✅ Đã xem 🎯 %.0f%%" % ti_le_hoan_thanh
 			else:
 				ket_qua_label.text = "🎯 %.0f%%" % [ ti_le_hoan_thanh]
 			ket_qua_label.modulate = Color(1.0, 1.0, 1.0, 1.0)

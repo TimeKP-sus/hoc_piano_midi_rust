@@ -80,6 +80,20 @@ font_color = Color(0.9, 0.96, 1, 1)
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.68, 0.16, 0.18, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 0.55, 0.55, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="ManHinhCaiDat" type="ManHinhCaiDat" unique_id=1847291034]
 anchors_preset = 15
 anchor_right = 1.0
@@ -446,6 +460,27 @@ theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 text = "Hiển thị bộ đếm FPS khi chơi"
 
+[node name="KhoangTrong" type="Control" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1442143064]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DuongKe" type="HSeparator" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1972291853]
+layout_mode = 2
+
+[node name="TieuDeDuLieu" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=611049721]
+visible = false
+layout_mode = 2
+text = "🗂️ DỮ LIỆU NGƯỜI DÙNG"
+label_settings = SubResource("LabelSettings_section")
+
+[node name="XoaLichSu_Btn" type="Button" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=535988443]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
+text = "🗑 Xóa toàn bộ lịch sử học tập"
+
 [node name="TrangThai_Label" type="Label" parent="KhungChinh" unique_id=957117344]
 layout_mode = 1
 anchors_preset = -1
@@ -537,3 +572,11 @@ theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 text = "Xong"
+
+[node name="HopThoaiXoaLichSu" type="ConfirmationDialog" parent="." unique_id=1669665262]
+title = "Xác nhận xóa lịch sử"
+initial_position = 2
+size = Vector2i(460, 150)
+ok_button_text = "Xóa ngay"
+dialog_text = "Bạn có chắc chắn muốn xóa toàn bộ điểm số, xếp hạng và tiến độ học tập không? Thao tác này không thể hoàn tác."
+cancel_button_text = "Hủy"

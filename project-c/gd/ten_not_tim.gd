@@ -35,4 +35,4 @@ func hien_not_dung() -> void:
 	tween.tween_property(self, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func thiet_lap_vien_hop_am() -> void:
-	self.add_theme_color_override("font_outline_color", Color.DEEP_SKY_BLUE)
+	self.add_theme_color_override("font_outline_color", Color.ROYAL_BLUE)

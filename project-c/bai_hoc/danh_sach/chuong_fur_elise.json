@@ -1,0 +1,40 @@
+{
+  "ten_chuong": "Hướng dẫn chơi bài: Für Elise",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen các phím chính & phím đen (Für Elise)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/fur_elise_tim_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Cảm âm các câu giai điệu đặc trưng",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/fur_elise_nghe_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Tập tay phải - Đoạn A (Mở đầu)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_tap_tp_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Tập tay phải - Đoạn B (Chuyển đoạn)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_tap_tp_b.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Tập riêng tay trái (Phần đệm trầm)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_tap_tt.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Ghép 2 tay chậm (Đoạn A + B)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_tap_2tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Thực hành hoàn chỉnh - Für Elise",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/fur_elise_1795192911.json"
+    }
+  ]
+}

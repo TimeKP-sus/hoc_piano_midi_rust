@@ -56,7 +56,7 @@ impl DuLieuLichSu {
     }
 
     pub fn luu_lich_su(&self) -> bool {
-        let thu_muc = format!("{}du_lieu_nguoi_dung", lay_duong_dan_goc());
+        let thu_muc: String = format!("{}du_lieu_nguoi_dung", lay_duong_dan_goc());
         let _ = DirAccess::make_dir_recursive_absolute(&thu_muc);
         let duong_dan = duong_dan_lich_su();
         if let Ok(noi_dung) = serde_json::to_string_pretty(self) {
@@ -131,6 +131,20 @@ impl DuLieuLichSu {
             "D"
         }
     }
+    /// Xóa toàn bộ lịch sử và ghi đè file lich_su.json rỗng
+    pub fn xoa_toan_bo(&mut self) -> bool {
+        self.danh_sach_ket_qua.clear();
+        self.luu_lich_su()
+    }
+
+    /// Xóa lịch sử của một bài học cụ thể
+    pub fn xoa_ket_qua(&mut self, loai_che_do: &str, duong_dan_bai: &str) -> bool {
+        let khoa: String = Self::tao_khoa(loai_che_do, duong_dan_bai);
+        if self.danh_sach_ket_qua.remove(&khoa).is_some() {
+            return self.luu_lich_su();
+        }
+        false
+    }
 }
 
 #[derive(GodotClass)]
@@ -187,5 +201,16 @@ impl QuanLyLichSu {
             dict.set("hang_tot_nhat", GString::from("-"));
         }
         dict
+    }
+    #[func]
+    pub fn xoa_toan_bo_lich_su(&self) -> bool {
+        let ls: DuLieuLichSu = DuLieuLichSu::default();
+        ls.luu_lich_su()
+    }
+
+    #[func]
+    pub fn xoa_ket_qua_bai_hoc(&self, loai_che_do: GString, duong_dan_bai: GString) -> bool {
+        let mut ls = DuLieuLichSu::doc_lich_su();
+        ls.xoa_ket_qua(&loai_che_do.to_string(), &duong_dan_bai.to_string())
     }
 }

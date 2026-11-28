@@ -261,9 +261,13 @@ vertical_alignment = 1
 [node name="QuanLySheet" parent="." unique_id=1515061911 instance=ExtResource("2_0iuma")]
 toc_do = 80.0
 hien_thi_thoi_gian = true
+propagate_maximum_size = true
 layout_mode = 1
-offset_right = 236.0
-offset_bottom = 26.0
+anchors_preset = -1
+anchor_right = 1.001
+anchor_bottom = 1.0020001
+offset_right = -3.920044
+offset_bottom = -0.16015625
 
 [node name="MIDI" parent="." unique_id=1744579116 instance=ExtResource("1_vt317")]
 layout_mode = 1

@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 2: Làm quen thế 5 ngón tay phải (C4-G4) & tay trái (C3-G3)",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 38 40 41 43",
+    "43 41 40 38 36",
+    "36 40 43 40 36",
+    "24 26 28 29 31",
+    "31 29 28 26 24",
+    "24_36 31_43"
+  ],
+  "cac_ghi_chu": [
+    "Đặt 5 ngón tay phải lần lượt từ ngón 1 (cái) đến ngón 5 (út) lên 5 phím trắng C4 - D4 - E4 - F4 - G4.",
+    "Đi ngược từ ngón út (G4) về ngón cái (C4), giữ các ngón cong tự nhiên như đang cầm quả bóng nhỏ.",
+    "Tập bấm cách ngón tay phải: Ngón 1 (C4) -> Ngón 3 (E4) -> Ngón 5 (G4) -> Ngón 3 -> Ngón 1.",
+    "Chuyển sang tay trái ở quãng 3: Ngón 5 (út) tại C3, lần lượt lên đến ngón 1 (cái) tại G3.",
+    "Đi ngược tay trái từ ngón cái (G3) về ngón út (C3), cố gắng bấm đều lực từng ngón.",
+    "Bấm đồng thời 2 tay: C3 + C4, sau đó G3 + G4 để làm quen cảm giác phối hợp hai tay."
+  ]
+}

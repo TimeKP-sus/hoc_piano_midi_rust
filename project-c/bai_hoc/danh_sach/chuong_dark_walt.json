@@ -1,0 +1,55 @@
+{
+  "ten_chuong": "Chương: Luyện Tập Bản Nhạc Dark Waltz",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen nốt chính, phím đen & hợp âm (Dark Waltz)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/dark_walt_tim_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Cảm âm giai điệu & hợp âm đặc trưng (Dark Waltz)",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/dark_walt_nghe_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A - Chủ đề mở đầu (Nhịp 0-24)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_01_tay_phai_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Tập tay trái điệu Waltz Đoạn A (Nhịp 0-24)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_02_tay_trai_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Ghép 2 tay Đoạn A & Cầu nối cao trào (Nhịp 0-48)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_03_ghep_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Luyện Đoạn B - Rải hợp âm & Cao trào 1 (Nhịp 48-72)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_04_cao_trao_1.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Luyện Đoạn C - Quãng cao & Biến tấu (Nhịp 72-96)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_05_cao_trao_2.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 8: Luyện Đoạn D - Kịch tính quãng cao (Nhịp 96-120)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_06_doan_giua.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 9: Luyện Đoạn Kết - Chuyển quãng trầm (Nhịp 120-144)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/dark_walt_tap_07_doan_ket.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 10: Chơi hoàn chỉnh 2 tay - Dark Waltz",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json"
+    }
+  ]
+}

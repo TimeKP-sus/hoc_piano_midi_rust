@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 4: Tập tay trái điệu Waltz Đoạn A (Nhịp 0-24)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "2",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-24",
+  "bpm_tuy_chinh": 85.0,
+  "cac_ghi_chu": {
+    "0": "Đệm mẫu Waltz: Bass D3 (phách 1) -> đôi A3-C4 (phách 2), ngắt gọn và nhẹ.",
+    "6": "Dịch tay trái xuống vùng trầm G2 -> đôi D3-F3 (lưu ý vạch chuyển miền -14).",
+    "12": "Chuyển sang C3 -> đôi G3-B3, giữ đều lực nhấn ở nốt bass.",
+    "18": "Kết vòng bằng A2 -> đôi E3-G3 để tạo lực dẫn quay lại đoạn sau."
+  }
+}

@@ -11,6 +11,25 @@ var dang_phat_truoc_khi_tua: bool = false
 
 
 # ----------------- HÀM ĐƯỢC RUST GỌI KHI LOAD VIDEO -----------------
+func sang_duong_dan_thuc(duong_dan: String) -> String:
+	var p := duong_dan.strip_edges()
+	if p.is_empty():
+		return ""
+
+	if OS.has_feature("editor"):
+		if p.begins_with("res://") or p.begins_with("user://"):
+			return ProjectSettings.globalize_path(p)
+		if p.is_relative_path():
+			return ProjectSettings.globalize_path("res://" + p)
+		return p
+
+	var thu_muc_exe := OS.get_executable_path().get_base_dir()
+	if p.begins_with("res://"):
+		return thu_muc_exe.path_join(p.trim_prefix("res://"))
+	if p.is_relative_path():
+		return thu_muc_exe.path_join(p)
+	return p
+
 func load_va_phat_video(duong_dan: String) -> void:
 	if duong_dan == "" or duong_dan == null:
 		return
@@ -18,8 +37,10 @@ func load_va_phat_video(duong_dan: String) -> void:
 	# QUAN TRỌNG 2: Dừng hẳn luồng video hiện tại trước khi nạp luồng mới
 	video.stop()
 	
-	# QUAN TRỌNG 3: Đổi đường dẫn res:// thành đường dẫn thực tế (Absolute Path) để Add-on ngoài đọc được
-	var duong_dan_tuyet_doi = ProjectSettings.globalize_path(duong_dan)
+	var duong_dan_tuyet_doi: String = sang_duong_dan_thuc(duong_dan)
+	if not FileAccess.file_exists(duong_dan_tuyet_doi):
+		push_error("Không tìm thấy tệp video tại: " + duong_dan_tuyet_doi)
+		return
 	
 	var luong_moi = NativeVideoStream.new() 
 	luong_moi.file = duong_dan_tuyet_doi
@@ -30,6 +51,12 @@ func load_va_phat_video(duong_dan: String) -> void:
 	video_dang_chay = true
 	
 	print("Bắt đầu xem trước video tại: ", duong_dan_tuyet_doi)
+
+func _exit_tree() -> void:
+	set_process(false)
+	if is_instance_valid(video):
+		video.stop()
+		video.stream = null
 
 # ----------------- CẬP NHẬT GIAO DIỆN MỖI FRAME -----------------
 func _process(_delta: float) -> void:

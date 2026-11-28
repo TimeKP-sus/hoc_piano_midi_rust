@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 4: Tập chạy 5 ngón tay phải (Chế độ chờ)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-16",
+  "bpm_tuy_chinh": 70.0,
+  "cac_ghi_chu": {
+    "0": "Đặt ngón 1 (cái) tại C4. Bấm đều từng phím đi lên C4 -> D4 -> E4 -> F4.",
+    "4": "Chạm phím G4 bằng ngón 5 (út) rồi đi xuống đều tay về D4.",
+    "8": "Luyện bước nhảy cách phím: C4 (ngón 1) -> E4 (ngón 3) -> G4 (ngón 5) -> E4.",
+    "12": "Chú ý giữ phím D4 trong 1 phách và giữ phím C4 cuối bài trong 2 phách."
+  }
+}

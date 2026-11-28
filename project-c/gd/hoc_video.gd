@@ -6,12 +6,14 @@ extends HocVideo
 @onready var thoi_gian: Label = $panel/thanh_tua/thoi_gian
 @onready var ten_bai_hoc: Label = $panel/ten_bai_hoc
 @onready var nguoi_tao: Label = $panel/nguoi_tao
+@onready var hoan_thanh: Button = $hoan_thanh
 
 var cac_chu_thich:Array[Dictionary]
 
 var dang_keo_thanh: bool = false
 var video_dang_chay: bool = true
 var dang_phat_truoc_khi_tua: bool = true
+var da_xem_xong_luot_nay: bool = false
 
 # Biến đếm thời gian chuột đứng yên
 var thoi_gian_chuot_bat_dong: float = 0.0
@@ -19,18 +21,38 @@ var thoi_gian_chuot_bat_dong: float = 0.0
 var label_tween: Tween
 var panel_tween: Tween
 
+func sang_duong_dan_thuc(duong_dan: String) -> String:
+	var path := duong_dan.strip_edges()
+	if path.begins_with("res://") and not OS.has_feature("editor"):
+		return OS.get_executable_path().get_base_dir().path_join(path.trim_prefix("res://"))
+	return ProjectSettings.globalize_path(path)
+
 func _ready() -> void:
-	var duong_dan = self.get_duong_dan_video()
+	hoan_thanh.visible = false
+	hoan_thanh.disabled = false
+	da_xem_xong_luot_nay = false
+	if not hoan_thanh.pressed.is_connected(_quay_ve_ds):
+		hoan_thanh.pressed.connect(_quay_ve_ds)
+
+	print("[HocVideo] duong_dan_bai_hoc = '", self.duong_dan_bai_hoc, "'")
 	self.khoi_dong_bai_hoc()
 
 	ten_bai_hoc.text = self.get_ten_bai_hoc()
 	nguoi_tao.text = self.get_nguoi_tao()
 	cac_chu_thich = self.get_cac_moc_thoi_gian()
 
-	if duong_dan != null and duong_dan != "":
-		self.duong_dan_video = duong_dan
-		var luong_moi = NativeVideoStream.new() 
-		luong_moi.file = self.duong_dan_video
+	var duong_dan_res: String = self.duong_dan_video.strip_edges()
+	print("[HocVideo] Sau doc JSON -> duong_dan_video = '", duong_dan_res, "'")
+	if not duong_dan_res.is_empty():
+		var duong_dan_thuc: String = sang_duong_dan_thuc(duong_dan_res)
+		print("[HocVideo] Duong dan thuc = '", duong_dan_thuc, "' | Exists = ", FileAccess.file_exists(duong_dan_thuc))
+
+		if not FileAccess.file_exists(duong_dan_thuc):
+			push_error("Không tìm thấy tệp video tại: " + duong_dan_thuc)
+			return
+
+		var luong_moi = NativeVideoStream.new()
+		luong_moi.file = duong_dan_thuc
 
 		video.stream = luong_moi
 		video.play()
@@ -82,8 +104,11 @@ func an_panel():
 # ================= XỬ LÝ VIDEO & THỜI GIAN =================
 
 func _process(delta: float) -> void:
-	var tong_thoi_gian: float = video.get_stream_length()
+	if video.stream == null:
+		printerr("khong thay video")
+		return
 
+	var tong_thoi_gian: float = video.get_stream_length()
 	if tong_thoi_gian > 0 and thanh_tua.max_value != tong_thoi_gian:
 		thanh_tua.max_value = tong_thoi_gian
 		
@@ -98,7 +123,7 @@ func _process(delta: float) -> void:
 
 	thoi_gian.text = dinh_dang_thoi_gian(thoi_gian_hien_thi) + " / " + dinh_dang_thoi_gian(tong_thoi_gian)
 
-	if not dang_keo_thanh:
+	if not dang_keo_thanh and not da_xem_xong_luot_nay:
 		thoi_gian_chuot_bat_dong += delta
 		if thoi_gian_chuot_bat_dong > 1.5:
 			an_panel()
@@ -118,6 +143,12 @@ func _on_thanh_tua_drag_ended(value_changed: bool) -> void:
 	
 	if value_changed:
 		video.stream_position = thanh_tua.value
+		if thanh_tua.value < thanh_tua.max_value - 1.0:
+			da_xem_xong_luot_nay = false
+			hoan_thanh.visible = false
+			hoan_thanh.scale = Vector2.ONE
+			hoan_thanh.modulate.a = 1.0
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		
 	if dang_phat_truoc_khi_tua:
 		video.paused = false
@@ -154,8 +185,41 @@ func dinh_dang_thoi_gian(giay: float) -> String:
 func _on_menu_button_down() -> void:
 	pass # Replace with function body.
 
-@onready var hoan_thanh: Button = $hoan_thanh
 func _on_video_finished() -> void:
+	if da_xem_xong_luot_nay:
+		return
+	da_xem_xong_luot_nay = true
+	video_dang_chay = false
+	self.cap_nhat_tien_do_video(1.0, 1.0)
 	hien_thi_panel()
+
 	hoan_thanh.visible = true
-	pass # Replace with function body.
+	hoan_thanh.pivot_offset = hoan_thanh.size / 2.0
+	hoan_thanh.scale = Vector2(0.8, 0.8)
+	hoan_thanh.modulate.a = 0.0
+
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(hoan_thanh, "modulate:a", 1.0, 0.25)
+	tw.tween_property(hoan_thanh, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _giai_phong_video() -> void:
+	set_process(false)
+	if label_tween:
+		label_tween.kill()
+	if panel_tween:
+		panel_tween.kill()
+	if is_instance_valid(video):
+		video.stop()
+		video.stream = null
+
+func _exit_tree() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_giai_phong_video()
+	print("wtf?")
+
+func _quay_ve_ds() -> void:
+	hoan_thanh.disabled = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_giai_phong_video()
+	await get_tree().process_frame
+	get_tree().change_scene_to_file("res://scene/menu/DanhSachBaiHoc.tscn")

@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 6: Luyện Đoạn B - Rải hợp âm & Cao trào 1 (Nhịp 48-72)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "48-72",
+  "bpm_tuy_chinh": 85.0,
+  "cac_ghi_chu": {
+    "0": "Tay phải rải nhanh hợp âm A4 -> C5-E5 -> A5 (cách nhau 0.25 nhịp), tay trái đệm 3 nốt F3-A3-E4.",
+    "6": "Tay trái có phím đen G#3 ở nhịp 55, giữ đều tiết tấu 1-2-3 của điệu Waltz.",
+    "12": "Chuyển sang hợp âm 4 nốt B4-D5-E5-G5 giữ 2 phách, chú ý nốt D5-D6 chớp nhanh trước đó.",
+    "18": "Tay trái dùng cặp phím đen A#3-C#4; kết đoạn bằng chuỗi quãng tám đi lên G-D-C ở nhịp 69-71."
+  }
+}

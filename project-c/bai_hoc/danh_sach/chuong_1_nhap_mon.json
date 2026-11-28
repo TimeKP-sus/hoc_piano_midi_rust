@@ -2,6 +2,11 @@
   "ten_chuong": "Chương 1: Nhập Môn Piano Cơ Bản",
   "bai_hoc": [
     {
+      "ten_bai_hoc": "Cách đặt tay",
+      "loai_bai_hoc": "xem_video",
+      "duong_dan": "res://bai_hoc/xem_video/cch_t_tay_1795836253.json"
+    },
+    {
       "ten_bai_hoc": "Bài 1: Làm quen 5 nốt cơ bản (C4 - G4)",
       "loai_bai_hoc": "tim_not",
       "duong_dan": "res://bai_hoc/tim_not/nhap_mon_tim_not_01.json"

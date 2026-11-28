@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 8: Tập tay phải bài đầu tiên - Ode to Joy (Chậm)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nguoi_moi_ode_to_joy_01.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-32",
+  "bpm_tuy_chinh": 75.0,
+  "cac_ghi_chu": {
+    "0": "Cả bài không cần dịch tay! Bắt đầu bằng ngón 3 tại Mi4 (E4): E - E - F - G.",
+    "4": "Đi xuống liền mạch G - F - E - D bằng ngón 5 - 4 - 3 - 2.",
+    "8": "Về Đô (ngón 1): C - C - D - E, sau đó giữ Mi4 trong 1.5 phách rồi kết câu ở Rê4.",
+    "16": "Lặp lại câu giai điệu một lần nữa, câu kết sẽ kết trọn vẹn tại nốt Đô (C4) giữ 2 phách."
+  }
+}

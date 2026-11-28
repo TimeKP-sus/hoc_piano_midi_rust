@@ -1,0 +1,16 @@
+{
+  "ten_bai_hoc": "Bài 7: Làm quen 3 hợp âm nền tảng (C, F, G)",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 40 43 36_40_43",
+    "41 45 48 41_45_48",
+    "43 47 50 43_47_50",
+    "36_40_43 41_45_48 43_47_50 36_40_43"
+  ],
+  "cac_ghi_chu": [
+    "Hợp âm Đô trưởng (C): Bấm rời C4 - E4 - G4 bằng ngón 1-3-5, sau đó bấm đồng thời cả 3 phím.",
+    "Hợp âm Pha trưởng (F): Dịch nguyên khung tay 1-3-5 lên phím F4 - A4 - C5 rồi bấm đồng thời.",
+    "Hợp âm Son trưởng (G): Dịch thêm 1 bậc lên G4 - B4 - D5 rồi bấm đồng thời cả 3 phím.",
+    "Ghép vòng hợp âm kinh điển C -> F -> G -> C, thả lỏng cổ tay sau mỗi lần chuyển hợp âm."
+  ]
+}

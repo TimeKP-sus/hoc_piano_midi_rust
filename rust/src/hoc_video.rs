@@ -112,9 +112,7 @@ impl HocVideo {
     pub fn khoi_dong_bai_hoc(&mut self) {
         let path: GString = self.duong_dan_bai_hoc.clone();
         if !path.is_empty() {
-            if self.doc_file_json(path) {
-                self.cap_nhat_tien_do_video(1.0, 1.0);
-            }
+            self.doc_file_json(path);
         }
     }
 }

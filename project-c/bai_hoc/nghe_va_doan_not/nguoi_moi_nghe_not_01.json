@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 3: Tập cảm âm cơ bản trong 5 nốt đầu tiên",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 38",
+    "36 40",
+    "36 38 40",
+    "40 38 36",
+    "36 40 43",
+    "36_40_43"
+  ],
+  "cac_ghi_chu": [
+    "Gợi ý: 2 nốt liền kề đi lên, bắt đầu từ Đô giữa (C4).",
+    "Gợi ý: Bước nhảy cách 1 phím trắng (quãng 3), bắt đầu từ Đô giữa (C4).",
+    "Gợi ý: 3 nốt đi lên liền bậc từ Đô giữa (C4 -> D4 -> E4).",
+    "Gợi ý: 3 nốt đi xuống liền bậc kết thúc tại Đô giữa (E4 -> D4 -> C4).",
+    "Gợi ý: 3 nốt cách quãng tạo nên hợp âm Đô trưởng (C4 -> E4 -> G4).",
+    "Gợi ý: Nghe âm thanh vang tròn của hợp âm Đô trưởng (bấm cùng lúc 3 phím C4-E4-G4)."
+  ]
+}

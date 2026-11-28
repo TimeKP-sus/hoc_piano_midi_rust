@@ -143,8 +143,8 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nen_menu")
 
 [node name="110215" type="Sprite2D" parent="." unique_id=1849311134]
-position = Vector2(983.00006, 518)
-scale = Vector2(1.962, 1.6371813)
+position = Vector2(981, 518)
+scale = Vector2(1.9660002, 1.6371813)
 texture = ExtResource("1_4nvyv")
 
 [node name="CumTieuDe" type="VBoxContainer" parent="." unique_id=347353530]
@@ -251,7 +251,7 @@ layout_mode = 0
 offset_left = 940.0
 offset_top = 280.0
 offset_right = 1800.0
-offset_bottom = 880.0
+offset_bottom = 929.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_khung_anh")
 
 [node name="anh" type="TextureRect" parent="KhungAnhMinhHoa" unique_id=1226762362]
@@ -277,7 +277,7 @@ anchor_top = 0.9166667
 anchor_right = 0.41666666
 anchor_bottom = 0.962963
 grow_vertical = 0
-text = "Ver 0.2 • Godot & Rust Engine • TimeKP"
+text = "Ver 0.5 • Godot & Rust Engine • TimeKP"
 label_settings = SubResource("LabelSettings_prnif")
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -400,6 +400,141 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_pressed")
 text = "✖ Đóng lại"
 
+[node name="KhungNguoiDung" type="Panel" parent="." unique_id=1901000001]
+layout_mode = 0
+offset_left = 1301.0
+offset_top = 83.0
+offset_right = 1800.0
+offset_bottom = 171.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_khung_anh")
+
+[node name="HBox" type="HBoxContainer" parent="KhungNguoiDung" unique_id=1901000002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = -24.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TenNguoiDung_Lbl" type="Label" parent="KhungNguoiDung/HBox" unique_id=1901000003]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "👤 Người chơi"
+label_settings = SubResource("LabelSettings_phu_de")
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Btn_MoDoiTen" type="Button" parent="KhungNguoiDung/HBox" unique_id=1901000004]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_vmede")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+text = "✎ Đổi tên"
+
+[node name="PanelDoiTen" type="Control" parent="." unique_id=1901000005]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NenMo" type="ColorRect" parent="PanelDoiTen" unique_id=1901000006]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="PanelChinh" type="Panel" parent="PanelDoiTen" unique_id=1901000007]
+custom_minimum_size = Vector2(600, 320)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -160.0
+offset_right = 300.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_chon_loai")
+
+[node name="VBox" type="VBoxContainer" parent="PanelDoiTen/PanelChinh" unique_id=1901000008]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 30.0
+offset_right = -35.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="TieuDe" type="Label" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000009]
+layout_mode = 2
+text = "👤 ĐỔI TÊN NGƯỜI DÙNG"
+label_settings = SubResource("LabelSettings_phu_de")
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000010]
+layout_mode = 2
+
+[node name="InputTenMoi" type="LineEdit" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000011]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_vmede")
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Nhập tên người dùng mới..."
+max_length = 30
+
+[node name="ThongBaoLoi_Lbl" type="Label" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000012]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="HBoxNut" type="HBoxContainer" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000013]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="Btn_HuyDoiTen" type="Button" parent="PanelDoiTen/PanelChinh/VBox/HBoxNut" unique_id=1901000014]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_vmede")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_pressed")
+text = "Hủy"
+
+[node name="Btn_LuuTen" type="Button" parent="PanelDoiTen/PanelChinh/VBox/HBoxNut" unique_id=1901000015]
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_vmede")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+text = "💾 Lưu tên"
+
 [connection signal="button_down" from="DanhSachNut/tao_bai_hoc" to="." method="_on_tao_bai_hoc_button_down" flags=3]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoSheetGoc" to="." method="_on_btn_tao_sheet_goc_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoTapLuyen" to="." method="_on_btn_tao_tap_luyen_button_down"]
@@ -408,3 +543,7 @@ text = "✖ Đóng lại"
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoVideo" to="." method="_on_btn_tao_video_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoDanhSach" to="." method="_on_btn_tao_danh_sach_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_DongPanel" to="." method="_on_btn_dong_panel_button_down"]
+[connection signal="pressed" from="KhungNguoiDung/HBox/Btn_MoDoiTen" to="." method="_on_btn_mo_doi_ten_pressed"]
+[connection signal="text_submitted" from="PanelDoiTen/PanelChinh/VBox/InputTenMoi" to="." method="_on_input_ten_moi_text_submitted"]
+[connection signal="pressed" from="PanelDoiTen/PanelChinh/VBox/HBoxNut/Btn_HuyDoiTen" to="." method="_on_btn_huy_doi_ten_pressed"]
+[connection signal="pressed" from="PanelDoiTen/PanelChinh/VBox/HBoxNut/Btn_LuuTen" to="." method="_on_btn_luu_ten_pressed"]

@@ -101,7 +101,7 @@ metadata/_edit_use_anchors_ = true
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1611862171]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "📚 QUẢN LÝ CHƯƠNG & GHÉP DANH SÁCH BÀI HỌC"
+text = "📚 QUẢN LÝ DANH SÁCH BÀI HỌC"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="QuetLai_Btn" type="Button" parent="ThanhTren/HBox" unique_id=652564451]
@@ -265,7 +265,6 @@ label_settings = SubResource("LabelSettings_lbl")
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Chương 1"
 placeholder_text = "Nhập tên chương (VD: Chương 1 - Cơ bản)..."
 
 [node name="BaiTrongChuong_List" type="ItemList" parent="CotPhai/VBox" unique_id=795907541]
@@ -365,4 +364,5 @@ root_subfolder = "bai_hoc/danh_sach"
 filters = PackedStringArray("*.json ; Chapter JSON")
 
 [node name="ThongBao" parent="." unique_id=2034747976 instance=ExtResource("2_mhleg")]
+visible = false
 layout_mode = 1

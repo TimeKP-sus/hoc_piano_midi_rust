@@ -989,6 +989,7 @@ bus = &"Nhac"
 bus = &"Loi"
 
 [node name="ThongBao" parent="." unique_id=2034747976 instance=ExtResource("6_jn0q5")]
+visible = false
 layout_mode = 1
 offset_left = 1.6000366
 offset_top = -5.3999977

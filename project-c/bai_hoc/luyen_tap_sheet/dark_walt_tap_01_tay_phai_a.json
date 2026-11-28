@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A - Chủ đề mở đầu (Nhịp 0-24)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-24",
+  "bpm_tuy_chinh": 85.0,
+  "cac_ghi_chu": {
+    "0": "Bắt đầu bằng E5 rồi thả nhẹ xuống đôi F4-A4, giữ đều nhịp 3 phách kiểu Waltz.",
+    "6": "Chú ý phím đen G#4 ở nhịp 7 (F4-G#4), sau đó chuẩn bị di chuyển song song lên D5.",
+    "12": "Về E5 -> đôi G4-B4, giữ cổ tay thả lỏng khi nhảy xuống D4 ở nhịp 16.",
+    "18": "Chuẩn bị ngón 2-4 cho cặp phím đen A#4-C#5 ở nhịp 19 và lặp lại ở nhịp 22."
+  }
+}

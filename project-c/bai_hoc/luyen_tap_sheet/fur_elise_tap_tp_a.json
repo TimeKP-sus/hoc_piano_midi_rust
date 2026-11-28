@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 3: Tập tay phải - Đoạn A (Mở đầu)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_1795192911.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "2-25",
+  "bpm_tuy_chinh": 80.0,
+  "cac_ghi_chu": {
+    "2": "Đặt ngón 5 ở Mi5 và ngón 4 ở Rê#5, lắc đều tay không gồng.",
+    "6": "Giữ nốt La4 trong 1 phách, thả lỏng cổ tay trước khi sang câu sau.",
+    "10.5": "Chú ý bấm đúng phím đen Son#4 (ID 44) trước khi lên Si4 - Đô5.",
+    "14": "Lặp lại chủ đề mở đầu Mi5 - Rê#5 như lúc đầu.",
+    "22.5": "Câu kết đoạn A: Mi4 -> Đô5 -> Si4 -> giữ nốt La4."
+  }
+}

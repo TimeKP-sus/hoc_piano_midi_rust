@@ -1,5 +1,8 @@
-use godot::classes::{file_access::ModeFlags, DirAccess, FileAccess};
+use godot::builtin::GString;
+use godot::classes::{file_access::ModeFlags, DirAccess, FileAccess, RefCounted};
 use godot::global::godot_print;
+use godot::obj::Base;
+use godot::prelude::{godot_api, GodotClass};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use crate::ham_phu::lay_duong_dan_goc;
@@ -49,7 +52,7 @@ impl DuLieuNguoiDung {
 
     /// Lưu thông tin người chơi vào thư mục dữ liệu cạnh file thực thi khi đã xuất game.
     pub fn luu_thong_tin_nguoi_choi(&self) -> bool {
-        let thu_muc = format!("{}du_lieu_nguoi_dung", lay_duong_dan_goc());
+        let thu_muc: String = format!("{}du_lieu_nguoi_dung", lay_duong_dan_goc());
         let _ = DirAccess::make_dir_recursive_absolute(&thu_muc);
         let duong_dan: String = format!("{}/{}.json", thu_muc, self.ten_nguoi_choi);
         match serde_json::to_string_pretty(self) {
@@ -115,6 +118,8 @@ impl DuLieuNguoiDung {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct CaiDatGameJson {
+    #[serde(default = "macdinh_ten_nguoi_dung")]
+    pub ten_nguoi_dung: String,
     /// Hệ số tốc độ chơi (0.25 -> 2.5, mặc định: 1.0)
     pub toc_do_choi: f32,
     /// Độ trễ phím đầu vào tính bằng mili-giây (-200.0 -> +200.0, mặc định: 0.0)
@@ -154,6 +159,9 @@ pub struct CaiDatGameJson {
     pub do_phan_giai_idx: i32,
     pub hien_thi_fps: bool,
 }
+fn macdinh_ten_nguoi_dung() -> String {
+    "test".to_string()
+}
 fn macdinh_am_luong_100() -> f32 { 100.0 }
 fn macdinh_true() -> bool { true }
 fn macdinh_false() -> bool { false }
@@ -167,6 +175,7 @@ fn macdinh_gan_phim_midi() -> HashMap<i32, i64> {
 impl Default for CaiDatGameJson {
     fn default() -> Self {
         Self {
+            ten_nguoi_dung: macdinh_ten_nguoi_dung(),
             toc_do_choi: 1.0,
             do_tre_phim_ms: 0.0,
             am_luong_chung: 100.0,
@@ -255,5 +264,37 @@ impl CaiDatGameJson {
             3 => (2560, 1440),
             _ => (1920, 1080),
         }
+    }
+}
+
+#[derive(GodotClass)]
+#[class(init, base = RefCounted)]
+pub struct HoSoNguoiDung {
+    #[base]
+    base: Base<RefCounted>,
+}
+
+#[godot_api]
+impl HoSoNguoiDung {
+    #[func]
+    pub fn lay_ten_nguoi_dung(&self) -> GString {
+        let cfg = CaiDatGameJson::doc_cai_dat();
+        let ten = cfg.ten_nguoi_dung.trim();
+        if ten.is_empty() {
+            GString::from("Người chơi")
+        } else {
+            GString::from(ten)
+        }
+    }
+
+    #[func]
+    pub fn doi_ten_nguoi_dung(&self, ten_moi: GString) -> bool {
+        let ten_sach = ten_moi.to_string().trim().to_string();
+        if ten_sach.is_empty() {
+            return false;
+        }
+        let mut cfg = CaiDatGameJson::doc_cai_dat();
+        cfg.ten_nguoi_dung = ten_sach;
+        cfg.luu_cai_dat()
     }
 }

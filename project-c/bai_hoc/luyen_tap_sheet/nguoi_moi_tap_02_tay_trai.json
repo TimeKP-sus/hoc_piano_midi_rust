@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 5: Tập chạy 5 ngón tay trái (Chế độ chờ)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json",
+  "khuong": "2",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-16",
+  "bpm_tuy_chinh": 70.0,
+  "cac_ghi_chu": {
+    "0": "Đặt ngón 5 (út) tay trái tại C3. Đi lên chậm rãi C3 -> D3 -> E3 -> F3.",
+    "4": "Bấm G3 bằng ngón 1 (cái) rồi đi xuống về D3, cố gắng không để ngón út bị gồng.",
+    "8": "Nhảy cách ngón tay trái: C3 (ngón 5) -> E3 (ngón 3) -> G3 (ngón 1) -> E3.",
+    "12": "Giữ phím D3 (1 phách) và giữ đều phím C3 cuối bài trong 2 phách."
+  }
+}

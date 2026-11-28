@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 5: Ghép 2 tay Đoạn A & Cầu nối cao trào (Nhịp 0-48)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/dark_walt_1795745510.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-48",
+  "bpm_tuy_chinh": 90.0,
+  "cac_ghi_chu": {
+    "0": "Ghép chậm 2 tay theo đúng phách 1 (nốt đơn + bass) và phách 2 (đôi nốt cả 2 tay).",
+    "24": "Lặp lại chủ đề A nhưng tay phải ở nhịp 36 vươn cao lên G5 và bấm hợp âm 3 nốt G4-B4-E5.",
+    "42": "Chú ý vạch chuyển miền -3 ở nhịp 43: giữ hợp âm B3-E4-G4 trong 2 phách.",
+    "45": "Bước nối đi lên quãng tám (E4-E5 -> F4-F5 -> G4-G5) mở đường vào đoạn cao trào."
+  }
+}

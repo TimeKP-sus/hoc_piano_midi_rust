@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 4: Tập tay phải - Đoạn B (Chuyển đoạn)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_1795192911.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "25-39",
+  "bpm_tuy_chinh": 80.0,
+  "cac_ghi_chu": {
+    "25.5": "Chạy liền 4 nốt đi lên Si4 - Đô5 - Rê5 - Mi5.",
+    "28.5": "Bước nhảy rộng: từ Son4 (ngón 1) vươn ngón 5 lên Pha5 rồi đi xuống.",
+    "31.5": "Tương tự: Pha4 nhảy lên Mi5 rồi đi xuống Rê5 - Đô5.",
+    "34.5": "Mi4 nhảy lên Rê5 -> Đô5 -> giữ dài nốt Si4 để kết đoạn B."
+  }
+}

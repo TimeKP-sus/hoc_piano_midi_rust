@@ -1,0 +1,18 @@
+{
+  "ten_bai_hoc": "Bài 1: Nhận diện phím Đô (C) theo cụm 2 phím đen",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 36 36",
+    "24 36 48",
+    "37 39 36",
+    "41 42 44 46",
+    "24 29 36 41"
+  ],
+  "cac_ghi_chu": [
+    "Mẹo nhớ nhanh: Phím trắng nằm ngay bên TRÁI cụm 2 phím đen luôn là nốt Đô (C). Hãy bấm Đô giữa (C4).",
+    "Tìm các nốt Đô ở 3 quãng tám liên tiếp: C3 (trầm), C4 (giữa) và C5 (cao).",
+    "Làm quen cụm 2 phím đen ở quãng 4: Đô#4 (37), Rê#4 (39), rồi bấm lại nốt Đô giữa (C4).",
+    "Phím trắng nằm ngay bên TRÁI cụm 3 phím đen luôn là nốt Pha (F4). Hãy bấm F4 cùng 3 phím đen kế bên.",
+    "Ôn tập 2 mốc định vị quan trọng nhất trên đàn: Đô (C3, C4) và Pha (F3, F4)."
+  ]
+}

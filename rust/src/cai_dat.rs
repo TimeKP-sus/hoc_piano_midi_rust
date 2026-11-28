@@ -1,15 +1,16 @@
 use godot::{
-    builtin::{varray, Callable, GString, StringName, Variant, Vector2i},
+    builtin::{Callable, GString, StringName, Variant, Vector2i, varray},
     classes::{
-        AudioServer, Button, CheckButton, Control, DisplayServer, Engine, HSlider, IControl,
-        InputEvent, InputEventKey, Label, OptionButton, Os, Panel, VBoxContainer, HBoxContainer,
-        control::SizeFlags,
+        AudioServer, Button, CheckButton, ConfirmationDialog, Control, DisplayServer, Engine,
+        HBoxContainer, HSlider, IControl, InputEvent, InputEventKey, Label, OptionButton, Os,
+        Panel, VBoxContainer, control::SizeFlags,
     },
     global::Key,
     obj::{Base, EngineEnum, Gd, NewAlloc, WithBaseField},
-    prelude::{godot_api, GodotClass},
+    prelude::{GodotClass, godot_api},
 };
 
+use crate::du_lieu_lich_su::DuLieuLichSu;
 use crate::du_lieu_nguoi_dung::{CaiDatGameJson, duong_dan_cai_dat};
 
 const DANH_SACH_FPS: [i32; 6] = [0, 60, 90,120, 144, 240];
@@ -511,6 +512,31 @@ impl ManHinhCaiDat {
         self.not_dang_cho_gan = None;
         self.tao_danh_sach_gan_phim();
     }
+
+    #[func]
+    fn _khi_bam_xoa_lich_su(&mut self) {
+        if let Some(mut dialog) = self
+            .base_mut()
+            .try_get_node_as::<ConfirmationDialog>("HopThoaiXoaLichSu")
+        {
+            dialog.popup_centered();
+        }
+    }
+
+    #[func]
+    fn _khi_xac_nhan_xoa_lich_su(&mut self) {
+        let ok = DuLieuLichSu::default().luu_lich_su();
+        if let Some(mut lbl) = self
+            .base_mut()
+            .try_get_node_as::<Label>("KhungChinh/TrangThai_Label")
+        {
+            if ok {
+                lbl.set_text("✔ Đã xóa toàn bộ lịch sử học tập và đặt lại thành tích.");
+            } else {
+                lbl.set_text("❌ Lỗi: Không thể xóa file lịch sử học tập!");
+            }
+        }
+    }
 }
 
 #[godot_api]
@@ -618,6 +644,24 @@ impl IControl for ManHinhCaiDat {
             chk.connect(
                 "toggled",
                 &Callable::from_object_method(&obj, "_khi_bam_hien_fps"),
+            );
+        }
+        if let Some(mut btn) = self
+            .base_mut()
+            .try_get_node_as::<Button>("KhungChinh/HBox/CotDoHoa/VBox/XoaLichSu_Btn")
+        {
+            btn.connect(
+                "pressed",
+                &Callable::from_object_method(&obj, "_khi_bam_xoa_lich_su"),
+            );
+        }
+        if let Some(mut dialog) = self
+            .base_mut()
+            .try_get_node_as::<ConfirmationDialog>("HopThoaiXoaLichSu")
+        {
+            dialog.connect(
+                "confirmed",
+                &Callable::from_object_method(&obj, "_khi_xac_nhan_xoa_lich_su"),
             );
         }
 
