@@ -14,6 +14,9 @@ var dang_keo_thanh: bool = false
 var video_dang_chay: bool = true
 var dang_phat_truoc_khi_tua: bool = true
 var da_xem_xong_luot_nay: bool = false
+var thoi_gian_xem_lon_nhat: float = 0.0
+var tong_thoi_gian_video: float = 0.0
+var da_luu_tien_do: bool = false
 
 # Biến đếm thời gian chuột đứng yên
 var thoi_gian_chuot_bat_dong: float = 0.0
@@ -31,8 +34,15 @@ func _ready() -> void:
 	hoan_thanh.visible = false
 	hoan_thanh.disabled = false
 	da_xem_xong_luot_nay = false
+	thoi_gian_xem_lon_nhat = 0.0
+	tong_thoi_gian_video = 0.0
+	da_luu_tien_do = false
 	if not hoan_thanh.pressed.is_connected(_quay_ve_ds):
 		hoan_thanh.pressed.connect(_quay_ve_ds)
+
+	var nut_quay_lai := get_node_or_null("NutMenu/Menu/quay_lai") as BaseButton
+	if nut_quay_lai and not nut_quay_lai.button_down.is_connected(_luu_tien_do_truoc_khi_thoat):
+		nut_quay_lai.button_down.connect(_luu_tien_do_truoc_khi_thoat)
 
 	print("[HocVideo] duong_dan_bai_hoc = '", self.duong_dan_bai_hoc, "'")
 	self.khoi_dong_bai_hoc()
@@ -106,11 +116,15 @@ func an_panel():
 func _process(delta: float) -> void:
 	if video.stream == null:
 		printerr("khong thay video")
+		ten_bai_hoc.text = "Không tìm thấy video hãy quay trở lại danh sách"
+		set_process(false)
 		return
 
 	var tong_thoi_gian: float = video.get_stream_length()
-	if tong_thoi_gian > 0 and thanh_tua.max_value != tong_thoi_gian:
-		thanh_tua.max_value = tong_thoi_gian
+	if tong_thoi_gian > 0:
+		tong_thoi_gian_video = tong_thoi_gian
+		if thanh_tua.max_value != tong_thoi_gian:
+			thanh_tua.max_value = tong_thoi_gian
 		
 	var thoi_gian_hien_thi: float = 0.0
 	
@@ -120,6 +134,9 @@ func _process(delta: float) -> void:
 		if video.is_playing() and not video.paused:
 			thanh_tua.value = video.stream_position
 		thoi_gian_hien_thi = video.stream_position
+
+	if thoi_gian_hien_thi > thoi_gian_xem_lon_nhat:
+		thoi_gian_xem_lon_nhat = thoi_gian_hien_thi
 
 	thoi_gian.text = dinh_dang_thoi_gian(thoi_gian_hien_thi) + " / " + dinh_dang_thoi_gian(tong_thoi_gian)
 
@@ -185,12 +202,21 @@ func dinh_dang_thoi_gian(giay: float) -> String:
 func _on_menu_button_down() -> void:
 	pass # Replace with function body.
 
+func _luu_tien_do_truoc_khi_thoat() -> void:
+	if da_luu_tien_do:
+		return
+	if tong_thoi_gian_video > 0.0 and thoi_gian_xem_lon_nhat > 0.0:
+		da_luu_tien_do = true
+		self.cap_nhat_tien_do_video(thoi_gian_xem_lon_nhat, tong_thoi_gian_video)
+
 func _on_video_finished() -> void:
 	if da_xem_xong_luot_nay:
 		return
 	da_xem_xong_luot_nay = true
 	video_dang_chay = false
-	self.cap_nhat_tien_do_video(1.0, 1.0)
+	if not da_luu_tien_do:
+		da_luu_tien_do = true
+		self.cap_nhat_tien_do_video(1.0, 1.0)
 	hien_thi_panel()
 
 	hoan_thanh.visible = true
@@ -213,6 +239,7 @@ func _giai_phong_video() -> void:
 		video.stream = null
 
 func _exit_tree() -> void:
+	_luu_tien_do_truoc_khi_thoat()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_giai_phong_video()
 	print("wtf?")
