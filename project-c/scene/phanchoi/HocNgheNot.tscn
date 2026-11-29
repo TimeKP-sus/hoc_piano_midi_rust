@@ -127,7 +127,7 @@ shadow_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_fkudg"]
 font = ExtResource("5_0tk1u")
-font_size = 48
+font_size = 40
 font_color = Color(1, 0.92, 0.45, 1)
 outline_size = 8
 outline_color = Color(0.02, 0.1, 0.2, 1)
@@ -375,13 +375,15 @@ script = ExtResource("4_xripp")
 
 [node name="ten" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=380802008]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 64.0
-offset_right = 680.0
-offset_bottom = 130.0
-text = "Tên bài học"
+anchor_left = 0.04960317
+anchor_top = 0.031097105
+anchor_right = 0.94642854
+anchor_bottom = 0.20098947
+text = "Tên bài học
+"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="nguoi_tao" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=973343118]
 layout_mode = 0
@@ -455,10 +457,10 @@ vertical_alignment = 1
 
 [node name="2" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=1275216203]
 layout_mode = 0
-offset_left = 1140.0
-offset_top = 110.0
-offset_right = 1520.0
-offset_bottom = 175.0
+offset_left = 1120.4
+offset_top = 176.88
+offset_right = 1500.4
+offset_bottom = 241.88
 text = "HẠNG"
 label_settings = SubResource("LabelSettings_fkudg")
 horizontal_alignment = 1
@@ -466,10 +468,10 @@ vertical_alignment = 1
 
 [node name="danh_gia" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=543092222]
 layout_mode = 0
-offset_left = 1140.0
-offset_top = 150.0
-offset_right = 1520.0
-offset_bottom = 460.0
+offset_left = 1120.4
+offset_top = 190.88
+offset_right = 1500.4
+offset_bottom = 500.88
 text = "A"
 label_settings = SubResource("LabelSettings_mffsp")
 horizontal_alignment = 1

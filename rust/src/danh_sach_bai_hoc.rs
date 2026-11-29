@@ -85,7 +85,7 @@ impl DanhSachBaiHoc {
                 for bai in du_lieu.bai_hoc {
                     let mut dict: Dictionary = Dictionary::new();
                     let nguoi_tao: String = if bai.nguoi_tao.is_empty() {
-                        String::from("TimeKP")
+                        String::from("không có")
                     } else {
                         bai.nguoi_tao
                     };

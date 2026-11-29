@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 5: Ghép 2 tay Đoạn A chậm rãi (Nhịp 0-16)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/bridge_guard_theme_1795884598.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-16",
+  "bpm_tuy_chinh": 75.0,
+  "cac_ghi_chu": {
+    "0": "Giữ tay trái đánh đều từng phách nguyên (0, 1, 2, 3...) làm trục nhịp cho tay phải.",
+    "2": "Tay phải giữ A4 cùng lúc tay trái vào C3, sau đó lướt qua G4 - F4 - E4.",
+    "8": "Ghép mượt chủ đề lần 2 ở nhịp 8-12, không để tay trái bị chậm lại theo tay phải.",
+    "14": "Giữ đều bass D3 - G2 khi tay phải đánh câu nối D#4 sang Đoạn B."
+  }
+}

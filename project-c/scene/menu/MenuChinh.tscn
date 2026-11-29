@@ -200,7 +200,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
-text = "📝Tạo bài học"
+text = "📝Quản lý bài học"
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = []
 
@@ -381,14 +381,24 @@ text = "🎬 Tạo bài học Video kèm mốc thời gian"
 [node name="Btn_TaoDanhSach" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1833740341]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "📚 Quản lý Chương & Ghép Danh Sách Bài"
+text = "📚 Quản lý danh sách bài  học"
 
 [node name="Space" type="Control" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=52932425]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Btn_QuanLyFile" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1587136346]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_vmede")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+text = "Quản lý các file"
 
 [node name="Btn_DongPanel" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1393039762]
 custom_minimum_size = Vector2(0, 50)
@@ -542,6 +552,7 @@ text = "💾 Lưu tên"
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoTimNot" to="." method="_on_btn_tao_tim_not_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoVideo" to="." method="_on_btn_tao_video_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoDanhSach" to="." method="_on_btn_tao_danh_sach_button_down"]
+[connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_QuanLyFile" to="." method="_on_btn_quan_ly_file_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_DongPanel" to="." method="_on_btn_dong_panel_button_down"]
 [connection signal="pressed" from="KhungNguoiDung/HBox/Btn_MoDoiTen" to="." method="_on_btn_mo_doi_ten_pressed"]
 [connection signal="text_submitted" from="PanelDoiTen/PanelChinh/VBox/InputTenMoi" to="." method="_on_input_ten_moi_text_submitted"]

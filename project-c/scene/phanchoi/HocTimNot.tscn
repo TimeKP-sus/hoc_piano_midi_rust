@@ -307,7 +307,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="nen_tong_ket" type="Panel" parent="." unique_id=734721359]
-visible = false
 z_index = 45
 layout_mode = 0
 offset_right = 1920.0
@@ -326,13 +325,14 @@ script = ExtResource("3_tpj3j")
 
 [node name="ten" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=1771691400]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 64.0
-offset_right = 680.0
-offset_bottom = 130.0
+anchor_left = 0.04960317
+anchor_top = 0.05012505
+anchor_right = 0.94642854
+anchor_bottom = 0.22137655
 text = "Tên bài học"
 label_settings = SubResource("LabelSettings_usfia")
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="nguoi_tao" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=554531222]
 layout_mode = 0
@@ -396,10 +396,10 @@ vertical_alignment = 1
 
 [node name="2" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=752407676]
 layout_mode = 0
-offset_left = 1140.0
-offset_top = 110.0
-offset_right = 1520.0
-offset_bottom = 175.0
+offset_left = 1120.4
+offset_top = 176.88
+offset_right = 1500.4
+offset_bottom = 241.88
 text = "HẠNG"
 label_settings = SubResource("LabelSettings_usfia")
 horizontal_alignment = 1
@@ -407,10 +407,10 @@ vertical_alignment = 1
 
 [node name="danh_gia" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=925594675]
 layout_mode = 0
-offset_left = 1140.0
-offset_top = 150.0
-offset_right = 1520.0
-offset_bottom = 460.0
+offset_left = 1120.4
+offset_top = 204.88
+offset_right = 1500.4
+offset_bottom = 473.88
 text = "A"
 label_settings = SubResource("LabelSettings_y862k")
 horizontal_alignment = 1

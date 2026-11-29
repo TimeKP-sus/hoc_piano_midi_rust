@@ -31,6 +31,7 @@ mod tao_tim_not;
 // mod phim_dan;
 pub mod thong_bao;
 pub mod ham_phu;
+pub mod quan_ly_bai_hoc_json;
 
 use godot::prelude::*;
 

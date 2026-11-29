@@ -1,18 +1,9 @@
 {
   "danh_sach_ket_qua": {
-    "tim_not|res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json": {
+    "tim_not|res://bai_hoc/tim_not/nhap_mon_tim_not_01.json": {
       "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json",
-      "diem_cao_nhat": 845,
-      "ti_le_hoan_thanh": 94.44444,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "A"
-    },
-    "xem_video|res://bai_hoc/xem_video/kiem_thu_video_2_1795573463.json": {
-      "loai_che_do": "xem_video",
-      "duong_dan_bai": "res://bai_hoc/xem_video/kiem_thu_video_2_1795573463.json",
-      "diem_cao_nhat": 100,
+      "duong_dan_bai": "res://bai_hoc/tim_not/nhap_mon_tim_not_01.json",
+      "diem_cao_nhat": 950,
       "ti_le_hoan_thanh": 100.0,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,
@@ -27,10 +18,37 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S"
     },
-    "tim_not|res://bai_hoc/tim_not/nhap_mon_tim_not_01.json": {
+    "tim_not|res://bai_hoc/tim_not/bridge_guard_tim_not_01.json": {
       "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/nhap_mon_tim_not_01.json",
-      "diem_cao_nhat": 950,
+      "duong_dan_bai": "res://bai_hoc/tim_not/bridge_guard_tim_not_01.json",
+      "diem_cao_nhat": 1915,
+      "ti_le_hoan_thanh": 82.97873,
+      "so_lan_choi": 2,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "B"
+    },
+    "xem_video|res://bai_hoc/xem_video/cch_t_tay_1795836253.json": {
+      "loai_che_do": "xem_video",
+      "duong_dan_bai": "res://bai_hoc/xem_video/cch_t_tay_1795836253.json",
+      "diem_cao_nhat": 61,
+      "ti_le_hoan_thanh": 60.742165,
+      "so_lan_choi": 2,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "C"
+    },
+    "tim_not|res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json",
+      "diem_cao_nhat": 845,
+      "ti_le_hoan_thanh": 94.44444,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "A"
+    },
+    "xem_video|res://bai_hoc/xem_video/kiem_thu_video_2_1795573463.json": {
+      "loai_che_do": "xem_video",
+      "duong_dan_bai": "res://bai_hoc/xem_video/kiem_thu_video_2_1795573463.json",
+      "diem_cao_nhat": 100,
       "ti_le_hoan_thanh": 100.0,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,

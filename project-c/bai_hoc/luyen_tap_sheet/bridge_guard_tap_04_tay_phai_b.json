@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 6: Tập tay phải Đoạn B & Rải kết bài (Nhịp 16-32)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/bridge_guard_theme_1795884598.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "16-32",
+  "bpm_tuy_chinh": 70.0,
+  "cac_ghi_chu": {
+    "0": "Chú ý vạch chuyển miền -5 ở nhịp 16.5 (B3), sau đó chạy nhanh E4 - F#4 - G#4 -> giữ A4 (1 phách).",
+    "4": "Đánh gọn câu G#4 - E4 rồi chạy đều lên G#4 - A4 - B4 - C5.",
+    "6": "Đi xuống đều tay C5 - B4 - A4 - G4 chuẩn bị sang đoạn rải kết.",
+    "8": "Rải chắc từng phách: F#4 - A4 - C#5 - D5 rồi mở rộng lên G4 - B4 - D5 - G5 kết bài."
+  }
+}

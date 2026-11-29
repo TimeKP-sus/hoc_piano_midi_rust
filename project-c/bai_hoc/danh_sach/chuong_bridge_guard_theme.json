@@ -1,0 +1,45 @@
+{
+  "ten_chuong": "Chương: Luyện Tập Bridge Guard Theme (ONAF)",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen giai điệu chính, phím đen & đệm tay trái (Bridge Guard Theme)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/bridge_guard_tim_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Cảm âm nét giai điệu & rải hợp âm (Bridge Guard Theme)",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/bridge_guard_nghe_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A - Chủ đề mở đầu (Nhịp 0-16)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_01_tay_phai_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Tập tay trái nhịp hành khúc Đoạn A (Nhịp 0-16)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_02_tay_trai_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Ghép 2 tay Đoạn A chậm rãi (Nhịp 0-16)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_03_ghep_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Tập tay phải Đoạn B & Rải kết bài (Nhịp 16-32)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_04_tay_phai_b.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Ghép 2 tay Đoạn B & Kết bài (Nhịp 16-32)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_05_ghep_b.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 8: Chơi hoàn chỉnh 2 tay - Bridge Guard Theme",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/bridge_guard_theme_1795884598.json"
+    }
+  ]
+}

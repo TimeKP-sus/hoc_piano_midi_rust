@@ -1,0 +1,297 @@
+[gd_scene format=3 uid="uid://b1dg405asaxee"]
+
+[ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
+[ext_resource type="Script" uid="uid://dtnkq4d3oxfq8" path="res://gd/quan_ly_bai_hoc_json.gd" id="1_laoka"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0, 0.36, 0.56, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.2, 0.34, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.78, 1, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("1_font")
+font_size = 28
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.12, 0.46, 0.74, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.55, 0.86, 1, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.15, 0.58, 0.35, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.5, 0.95, 0.68, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.72, 0.18, 0.2, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 0.55, 0.55, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("1_font")
+font_size = 19
+font_color = Color(0.85, 0.95, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_bg"]
+bg_color = Color(0.03, 0.12, 0.22, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.6, 0.85, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="QuanLyBaiHocJson" type="QuanLyBaiHocJson" unique_id=1702640058]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_laoka")
+
+[node name="Nen" type="Panel" parent="." unique_id=426693886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="ThanhTren" type="Panel" parent="." unique_id=1690509848]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.025
+anchor_right = 0.975
+anchor_bottom = 0.11
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=545155775]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1175488905]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "🗂 QUẢN LÝ, XEM, SỬA & XÓA BÀI HỌC JSON"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Btn_TaiLai" type="Button" parent="ThanhTren/HBox" unique_id=404957604]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "🔄 Quét lại"
+
+[node name="Btn_Luu" type="Button" parent="ThanhTren/HBox" unique_id=394118777]
+custom_minimum_size = Vector2(165, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+text = "💾 Lưu thay đổi"
+
+[node name="Btn_Xoa" type="Button" parent="ThanhTren/HBox" unique_id=1575608731]
+custom_minimum_size = Vector2(145, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
+text = "🗑 Xóa file"
+
+[node name="Btn_VeMenu" type="Button" parent="ThanhTren/HBox" unique_id=1224522775]
+custom_minimum_size = Vector2(135, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "✖ Về Menu"
+
+[node name="KhungTrai" type="Panel" parent="." unique_id=173218685]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.135
+anchor_right = 0.435
+anchor_bottom = 0.965
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="KhungTrai" unique_id=928507864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="NhanTrai" type="Label" parent="KhungTrai/VBox" unique_id=121886135]
+layout_mode = 2
+text = "1. Tìm kiếm & chọn tệp bài học:"
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="HangLoc" type="HBoxContainer" parent="KhungTrai/VBox" unique_id=1985368846]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TimKiem_Input" type="LineEdit" parent="KhungTrai/VBox/HangLoc" unique_id=335125800]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+placeholder_text = "🔍 Tìm theo tên bài hoặc tên file..."
+clear_button_enabled = true
+
+[node name="LocLoai_Opt" type="OptionButton" parent="KhungTrai/VBox/HangLoc" unique_id=937334626]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="ThongKe_Lbl" type="Label" parent="KhungTrai/VBox" unique_id=722943474]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.88, 1, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "Tìm thấy 0 tệp bài học"
+
+[node name="DanhSachBai" type="ItemList" parent="KhungTrai/VBox" unique_id=782889809]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
+theme_override_styles/panel = SubResource("StyleBoxFlat_list_bg")
+
+[node name="KhungPhai" type="Panel" parent="." unique_id=1227909811]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.455
+anchor_top = 0.135
+anchor_right = 0.975
+anchor_bottom = 0.965
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="KhungPhai" unique_id=1302035359]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="HangTieuDePhai" type="HBoxContainer" parent="KhungPhai/VBox" unique_id=520290501]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TieuDeChiTiet" type="Label" parent="KhungPhai/VBox/HangTieuDePhai" unique_id=204304973]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2. Xem & chỉnh sửa thông tin bài học"
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="NhanLoai" type="Label" parent="KhungPhai/VBox/HangTieuDePhai" unique_id=1382822452]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 17
+
+[node name="DuongDan_Lbl" type="Label" parent="KhungPhai/VBox" unique_id=1857768287]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.88, 1, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "Hãy chọn một tệp JSON ở danh sách bên trái để xem và chỉnh sửa."
+text_overrun_behavior = 3
+
+[node name="HSeparator" type="HSeparator" parent="KhungPhai/VBox" unique_id=857293177]
+layout_mode = 2
+
+[node name="ScrollForm" type="ScrollContainer" parent="KhungPhai/VBox" unique_id=2103477048]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="FormContainer" type="VBoxContainer" parent="KhungPhai/VBox/ScrollForm" unique_id=1028546273]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TrangThai_Lbl" type="Label" parent="KhungPhai/VBox" unique_id=1930401384]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+[node name="HopThoaiXoa" type="ConfirmationDialog" parent="." unique_id=926979813]
+title = "Xác nhận xóa tệp bài học"
+initial_position = 2
+size = Vector2i(520, 180)
+ok_button_text = "Xóa vĩnh viễn"
+cancel_button_text = "Hủy"

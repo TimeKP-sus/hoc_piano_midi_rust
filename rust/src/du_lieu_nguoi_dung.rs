@@ -158,6 +158,11 @@ pub struct CaiDatGameJson {
     /// 0: 1280x720, 1: 1600x900, 2: 1920x1080, 3: 2560x1440
     pub do_phan_giai_idx: i32,
     pub hien_thi_fps: bool,
+    #[serde(default = "macdinh_ngon_ngu")]
+    pub ngon_ngu: String,
+}
+fn macdinh_ngon_ngu() -> String {
+    "vi".to_string()
 }
 fn macdinh_ten_nguoi_dung() -> String {
     "test".to_string()
@@ -194,6 +199,7 @@ impl Default for CaiDatGameJson {
             gioi_han_fps: 60,
             do_phan_giai_idx: 2,
             hien_thi_fps: false,
+            ngon_ngu: macdinh_ngon_ngu(),
         }
     }
 }
@@ -254,6 +260,12 @@ impl CaiDatGameJson {
     /// Trả về độ trễ phím quy đổi sang giây (VD: -25ms -> -0.025s)
     pub fn get_do_tre_phim_giay(&self) -> f32 {
         self.do_tre_phim_ms / 1000.0
+    }
+    pub fn set_ngon_ngu(&mut self, ngon_ngu: String) {
+        self.ngon_ngu = ngon_ngu;
+    }
+    pub fn get_ngon_ngu(&self) -> String {
+        self.ngon_ngu.clone()
     }
 
     pub fn lay_kich_thuoc_cua_so(&self) -> (i32, i32) {

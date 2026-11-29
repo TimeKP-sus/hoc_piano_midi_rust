@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 7: Ghép 2 tay Đoạn B & Kết bài (Nhịp 16-32)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/bridge_guard_theme_1795884598.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "16-32",
+  "bpm_tuy_chinh": 75.0,
+  "cac_ghi_chu": {
+    "0": "Tay trái chuyển sang E3 - B2 rồi A3 - E3, khớp nhịp với câu chạy F#4 - G#4 - A4 của tay phải.",
+    "4": "Chú ý phím đen G#3 ở tay trái (nhịp 20) khớp đồng thời với G#4 ở tay phải.",
+    "8": "Tay trái đánh phím đen F#3 - D3 đều nhịp cùng câu rải F#4 - A4 - C#5 - D5.",
+    "12": "Kết bài mạnh mẽ với G3 - D3 ở tay trái và câu rải G4 - B4 - D5 - G5 ở tay phải."
+  }
+}
