@@ -280,7 +280,7 @@ offset_top = 82.0
 offset_right = 1896.0
 offset_bottom = 148.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_diem")
-text = "Điểm: 0"
+text = "CHOISHEET_SCORE"
 label_settings = SubResource("LabelSettings_0iuma")
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -291,7 +291,7 @@ offset_left = 200.0
 offset_top = 82.0
 offset_right = 1560.0
 offset_bottom = 148.0
-text = "Tên bài hát"
+text = "CHOISHEET_SONG_NAME"
 label_settings = SubResource("LabelSettings_0iuma")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -330,7 +330,7 @@ offset_left = 80.0
 offset_top = 64.0
 offset_right = 680.0
 offset_bottom = 130.0
-text = "Tên bài hát"
+text = "CHOISHEET_SONG_NAME"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
 
@@ -340,7 +340,7 @@ offset_left = 80.0
 offset_top = 148.0
 offset_right = 560.0
 offset_bottom = 198.0
-text = "Tác giả"
+text = "CHOISHEET_AUTHOR"
 label_settings = SubResource("LabelSettings_wryo6")
 vertical_alignment = 1
 
@@ -350,7 +350,7 @@ offset_left = 80.0
 offset_top = 204.0
 offset_right = 560.0
 offset_bottom = 256.0
-text = "Người tạo"
+text = "CHOISHEET_CREATOR"
 label_settings = SubResource("LabelSettings_wryo6")
 vertical_alignment = 1
 
@@ -360,7 +360,7 @@ offset_left = 182.40002
 offset_top = 275.88
 offset_right = 642.4
 offset_bottom = 335.88
-text = "Điểm kỷ lục: 0"
+text = "CHOISHEET_RECORD_SCORE"
 label_settings = SubResource("LabelSettings_7d2hr")
 vertical_alignment = 1
 
@@ -370,7 +370,7 @@ offset_left = 182.40002
 offset_top = 345.88
 offset_right = 642.4
 offset_bottom = 410.88
-text = "Tổng điểm: 0"
+text = "CHOISHEET_TOTAL_SCORE"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
 
@@ -389,7 +389,7 @@ offset_left = 182.40002
 offset_top = 445.88
 offset_right = 482.40002
 offset_bottom = 497.88
-text = "Tốt: 0"
+text = "CHOISHEET_GOOD"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -399,7 +399,7 @@ offset_left = 182.40002
 offset_top = 493.88
 offset_right = 482.40002
 offset_bottom = 545.88
-text = "Khá: 0"
+text = "CHOISHEET_OK"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -409,7 +409,7 @@ offset_left = 182.40002
 offset_top = 541.88
 offset_right = 482.40002
 offset_bottom = 593.88
-text = "Trượt: 0"
+text = "CHOISHEET_MISSED"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -419,7 +419,7 @@ offset_left = 1140.0
 offset_top = 110.0
 offset_right = 1520.0
 offset_bottom = 175.0
-text = "HẠNG"
+text = "CHOISHEET_RANK"
 label_settings = SubResource("LabelSettings_fkudg")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -441,7 +441,7 @@ offset_left = 1060.0
 offset_top = 450.0
 offset_right = 1580.0
 offset_bottom = 510.0
-text = "Mức độ hoàn thành: 0%"
+text = "CHOISHEET_COMPLETION"
 label_settings = SubResource("LabelSettings_78yj5")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -458,7 +458,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
-text = "📚 Về danh sách"
+text = "CHOISHEET_BACK_LIST"
 
 [node name="choi_lai" type="Button" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1727917396]
 layout_mode = 0
@@ -472,7 +472,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
-text = "↻ Chơi lại"
+text = "CHOISHEET_REPLAY"
 
 [node name="thoat_choi_thu" type="Button" parent="." unique_id=1977084999]
 z_index = 42
@@ -487,7 +487,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "⬅ Thoát chơi thử"
+text = "CHOISHEET_EXIT_TRIAL"
 
 [node name="NutMenu" type="Control" parent="." unique_id=52198437]
 z_index = 40
@@ -527,7 +527,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "↻ Chơi lại bài"
+text = "CHOISHEET_REPLAY_LESSON"
 
 [node name="quay_lai" parent="NutMenu/Menu" unique_id=1391915915 instance=ExtResource("9_btn1")]
 layout_mode = 0
@@ -543,7 +543,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "📚 Danh sách bài học"
+text = "CHOISHEET_LESSON_LIST"
 path_scene_den = ExtResource("11_2qjue")
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = [&"loai_nut"]
@@ -558,7 +558,7 @@ theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 19
 button_pressed = true
-text = "🥁 Âm thanh nhịp"
+text = "CHOISHEET_RHYTHM_SOUND"
 
 [node name="che_do_cho" type="CheckButton" parent="NutMenu/Menu" unique_id=591124188]
 layout_mode = 0
@@ -569,7 +569,7 @@ offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 19
-text = "⏸ Chờ bấm phím"
+text = "CHOISHEET_WAIT_FOR_KEY"
 
 [node name="hien_ten_khac" type="CheckButton" parent="NutMenu/Menu" unique_id=591124189]
 layout_mode = 0
@@ -580,7 +580,7 @@ offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 19
-text = "🏷 Tên gợi ý"
+text = "CHOISHEET_NOTE_HINTS"
 
 [node name="to_mau_phim" type="CheckButton" parent="NutMenu/Menu" unique_id=591124190]
 layout_mode = 0
@@ -592,7 +592,7 @@ theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 18
 button_pressed = true
-text = "🎹 Tô phím"
+text = "CHOISHEET_HIGHLIGHT_KEYS"
 
 [node name="bat_tat_nhac" type="CheckButton" parent="NutMenu/Menu" unique_id=591124191]
 layout_mode = 0
@@ -604,7 +604,7 @@ theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 18
 button_pressed = true
-text = "🎵 Nhạc"
+text = "CHOISHEET_MUSIC"
 
 [node name="bat_tat_loi" type="CheckButton" parent="NutMenu/Menu" unique_id=591124192]
 layout_mode = 0
@@ -616,7 +616,7 @@ theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 18
 button_pressed = true
-text = "🎤 Vocal"
+text = "CHOISHEET_VOCAL"
 
 [node name="nut_menu" type="Button" parent="NutMenu" unique_id=680074442]
 layout_mode = 0

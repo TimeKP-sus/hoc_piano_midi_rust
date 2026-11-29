@@ -16,6 +16,7 @@ use godot::classes::{
     ProjectSettings,
     ResourceLoader,
     SpinBox,
+    TranslationServer,
     VBoxContainer,
 };
 use godot::classes::object::ConnectFlags;
@@ -287,10 +288,10 @@ impl TaoSheet {
             self.bo_nho_tam_ghi_k2.clear();
 
             if let Some(mut btn_nghe) = self.nghe_thu_btn.clone() {
-                btn_nghe.set_text("▶ Nghe thử");
+                btn_nghe.set_text(&TranslationServer::singleton().translate("TAOSHEET_PREVIEW").to_string());
             }
             if let Some(mut btn_ghi) = self.ghi_hanh_trinh_btn.clone() {
-                btn_ghi.set_text("⏹ Lưu hành trình");
+                btn_ghi.set_text(&TranslationServer::singleton().translate("TAOSHEET_SAVE_PATH").to_string());
             }
 
             // Nếu đang ở đầu bài (<= 0.0), lùi về -2.0 nhịp để người dùng chuẩn bị bắt nhịp
@@ -298,12 +299,15 @@ impl TaoSheet {
                 self.dat_nhip_hien_tai(NHIP_CHO_DAU);
             }
             godot_print!("Bắt đầu ghi hành trình nốt (Zero-Delay)...");
-            self.hien_thong_bao("Bắt đầu ghi hành trình nốt.", "thong_tin");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_RECORDING_STARTED").to_string(),
+                "thong_tin",
+            );
         } else {
             // KẾT THÚC GHI -> CHỐT VÀ LƯU TOÀN BỘ NỐT VỪA ĐÁNH LÊN SHEET
             self.dang_ghi_hanh_trinh = false;
             if let Some(mut btn_ghi) = self.ghi_hanh_trinh_btn.clone() {
-                btn_ghi.set_text("⏺ Ghi hành trình");
+                btn_ghi.set_text(&TranslationServer::singleton().translate("TAOSHEET_RECORD_PATH").to_string());
             }
 
             // Chốt nốt những phím người dùng vẫn còn đang giữ tay khi bấm dừng
@@ -371,7 +375,10 @@ impl TaoSheet {
                 self.cap_nhat_khuong_nhac(2, true);
             }
             godot_print!("Đã lưu hành trình nốt vào Sheet!");
-            self.hien_thong_bao("Đã lưu hành trình nốt vào Sheet.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_RECORDING_SAVED").to_string(),
+                "thanh_cong",
+            );
         }
     }
 
@@ -647,7 +654,8 @@ impl TaoSheet {
             if !text_ht.contains('±') {
                 let id: i32 = (gia_tri as i32).clamp(0, 83);
                 let ten: &str = chuyen_id_thanh_ten(id, false);
-                nhan.set_text(&format!("ID nốt ({}):", ten));
+                let template = TranslationServer::singleton().translate("TAOSHEET_NOTE_ID_LABEL").to_string();
+                nhan.set_text(&template.replace("%s", ten));
             }
         }
     }
@@ -682,16 +690,17 @@ impl TaoSheet {
 
         if la_chuyen_mien {
             if let Some(mut lbl) = self.tieu_de_sua_label.clone() {
-                lbl.set_text(&format!("Sửa Chuyển Miền ({} vạch)", so_luong));
+                let template = TranslationServer::singleton().translate("TAOSHEET_EDIT_RANGE_TITLE").to_string();
+                lbl.set_text(&template.replace("%d", &so_luong.to_string()));
             }
             if let Some(mut spin) = self.sua_chuyen_not_spin.clone() {
                 spin.set_value_no_signal(ds_chon[0].chuyen_not as f64);
             }
             if let Some(mut nhan) = self.nhan_sua_nhip_chuyen.clone() {
                 if so_luong == 1 {
-                    nhan.set_text("Nhịp đích:");
+                    nhan.set_text(&TranslationServer::singleton().translate("TAOSHEET_TARGET_BEAT").to_string());
                 } else {
-                    nhan.set_text("Dịch nhịp (±):");
+                    nhan.set_text(&TranslationServer::singleton().translate("TAOSHEET_SHIFT_BEAT").to_string());
                 }
             }
             if let Some(mut spin) = self.sua_nhip_chuyen_spin.clone() {
@@ -705,16 +714,18 @@ impl TaoSheet {
             }
         } else {
             if let Some(mut lbl) = self.tieu_de_sua_label.clone() {
-                lbl.set_text(&format!("Đang chọn: {} nốt nhạc", so_luong));
+                let template = TranslationServer::singleton().translate("TAOSHEET_SELECTED_NOTES_VALUE").to_string();
+                lbl.set_text(&template.replace("%d", &so_luong.to_string()));
             }
 
             // 1. Thiết lập ô Đổi ID Nốt (Chỉnh trực tiếp ID khi chọn 1 nốt, hoặc Dịch cao độ ± khi chọn nhiều nốt)
             if let Some(mut nhan_id) = self.nhan_sua_id_not.clone() {
                 if so_luong == 1 {
                     let ten = chuyen_id_thanh_ten(ds_chon[0].id_not, false);
-                    nhan_id.set_text(&format!("ID nốt ({}):", ten));
+                    let template = TranslationServer::singleton().translate("TAOSHEET_NOTE_ID_LABEL").to_string();
+                    nhan_id.set_text(&template.replace("%s", ten));
                 } else {
-                    nhan_id.set_text("Dịch ID nốt (±):");
+                    nhan_id.set_text(&TranslationServer::singleton().translate("TAOSHEET_SHIFT_NOTE_ID").to_string());
                 }
             }
             // Thay thế đoạn thiết lập spin_id trong hàm khi_thay_doi_chon_not bằng đoạn này:
@@ -806,9 +817,9 @@ impl TaoSheet {
             // 4. Thiết lập ô Nhịp đích / Dịch nhịp
             if let Some(mut nhan) = self.nhan_sua_nhip_dich.clone() {
                 if so_luong == 1 {
-                    nhan.set_text("Nhịp đích:");
+                    nhan.set_text(&TranslationServer::singleton().translate("TAOSHEET_TARGET_BEAT").to_string());
                 } else {
-                    nhan.set_text("Dịch nhịp (±):");
+                    nhan.set_text(&TranslationServer::singleton().translate("TAOSHEET_SHIFT_BEAT").to_string());
                 }
             }
             if let Some(mut spin) = self.sua_nhip_dich_spin.clone() {
@@ -1268,7 +1279,8 @@ impl TaoSheet {
         self.nhip_hien_tai = nhip_moi.clamp(NHIP_CHO_DAU, max_tua);
 
         if let Some(mut label) = self.nhip_label.clone() {
-            label.set_text(&format!("Nhịp: {:.2}", self.nhip_hien_tai));
+            let template = TranslationServer::singleton().translate("TAOSHEET_BEAT_FORMAT").to_string();
+            label.set_text(&template.replace("%.2f", &format!("{:.2}", self.nhip_hien_tai)));
         }
 
         if let Some(mut slider) = self.thanh_tua.clone() {
@@ -1393,7 +1405,7 @@ impl TaoSheet {
             self.dong_bo_phat_thu_am_thanh();
 
             if let Some(mut btn) = self.nghe_thu_btn.clone() {
-                btn.set_text("⏸ Tạm dừng");
+                btn.set_text(&TranslationServer::singleton().translate("TAOSHEET_PAUSE_PREVIEW").to_string());
             }
         } else {
             if let Some(mut np) = self.nhac_player.clone() {
@@ -1404,7 +1416,7 @@ impl TaoSheet {
             }
 
             if let Some(mut btn) = self.nghe_thu_btn.clone() {
-                btn.set_text("▶ Nghe thử");
+                btn.set_text(&TranslationServer::singleton().translate("TAOSHEET_PREVIEW").to_string());
             }
         }
     }
@@ -1476,7 +1488,10 @@ impl TaoSheet {
         }
 
         let Some(mut thu_muc) = DirAccess::open("res://") else {
-            self.hien_thong_bao("Không thể mở thư mục dự án để lưu file âm thanh!", "canh_bao");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_AUDIO_DIR_ERROR").to_string(),
+                "canh_bao",
+            );
             return duong_dan_goc;
         };
         let _ = thu_muc.make_dir_recursive(thu_muc_dich);
@@ -1487,9 +1502,13 @@ impl TaoSheet {
 
         let err = thu_muc.copy(&duong_dan_goc, &duong_dan_moi_gstring);
         if err == godot::global::Error::OK {
-            self.hien_thong_bao(&format!("Đã nạp file vào hệ thống: {}", ten_file), "thong_tin");
+            let template = TranslationServer::singleton().translate("TAOSHEET_FILE_IMPORTED").to_string();
+            self.hien_thong_bao(&template.replace("%s", &ten_file), "thong_tin");
         } else {
-            self.hien_thong_bao("Lưu file âm thanh nội bộ thất bại!", "canh_bao");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_AUDIO_SAVE_ERROR").to_string(),
+                "canh_bao",
+            );
         }
 
         GString::from(duong_dan_moi)
@@ -1501,7 +1520,10 @@ impl TaoSheet {
         if let Some(mut input) = self.nhac_input.clone() {
             input.set_text(&duong_dan_moi);
         }
-        self.hien_thong_bao("Đã cập nhật nhạc nền.", "thanh_cong");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOSHEET_MUSIC_UPDATED").to_string(),
+            "thanh_cong",
+        );
     }
 
     #[func]
@@ -1510,7 +1532,10 @@ impl TaoSheet {
         if let Some(mut input) = self.loi_input.clone() {
             input.set_text(&duong_dan_moi);
         }
-        self.hien_thong_bao("Đã cập nhật lời (vocal).", "thanh_cong");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOSHEET_VOCAL_UPDATED").to_string(),
+            "thanh_cong",
+        );
     }
 
     #[func]
@@ -1523,7 +1548,10 @@ impl TaoSheet {
             np.stop();
             np.set_stream(None::<&Gd<AudioStream>>);
         }
-        self.hien_thong_bao("Đã xóa nhạc nền.", "thanh_cong");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOSHEET_MUSIC_REMOVED").to_string(),
+            "thanh_cong",
+        );
     }
 
     #[func]
@@ -1536,7 +1564,10 @@ impl TaoSheet {
             lp.stop();
             lp.set_stream(None::<&Gd<AudioStream>>);
         }
-        self.hien_thong_bao("Đã xóa lời (vocal).", "thanh_cong");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOSHEET_VOCAL_REMOVED").to_string(),
+            "thanh_cong",
+        );
     }
 
     fn dong_bo_phat_thu_am_thanh(&mut self) {
@@ -1582,7 +1613,10 @@ impl TaoSheet {
         let ds_chon = ql.bind_mut().lay_thong_tin_da_chon();
         
         if ds_chon.is_empty() {
-            self.hien_thong_bao("Vui lòng chọn nốt để sao chép!", "canh_bao");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_COPY_SELECT_NOTES").to_string(),
+                "canh_bao",
+            );
             return;
         }
 
@@ -1611,14 +1645,18 @@ impl TaoSheet {
         }
 
         if so_luong_copy > 0 {
-            self.hien_thong_bao(&format!("Đã sao chép {} nốt.", so_luong_copy), "thanh_cong");
+            let template = TranslationServer::singleton().translate("TAOSHEET_COPIED_NOTES").to_string();
+            self.hien_thong_bao(&template.replace("%d", &so_luong_copy.to_string()), "thanh_cong");
         }
     }
 
     #[func]
     pub fn dan_not(&mut self) {
         if self.bo_nho_dem_copy.is_empty() {
-            self.hien_thong_bao("Chưa có nốt nào trong bộ nhớ tạm!", "canh_bao");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_CLIPBOARD_EMPTY").to_string(),
+                "canh_bao",
+            );
             return;
         }
 
@@ -1641,7 +1679,10 @@ impl TaoSheet {
 
         if co_thay_doi {
             self.cap_nhat_khuong_nhac(0, true);
-            self.hien_thong_bao("Đã dán nốt thành công.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_NOTES_PASTED").to_string(),
+                "thanh_cong",
+            );
         }
     }
 
@@ -1713,13 +1754,22 @@ impl TaoSheet {
         };
 
         if luu_file_json(&duong_dan.to_string(), &bai_hat) {
-            let mut thong_bao_text = String::from("Đã lưu bài nhạc thành công!");
+            let mut thong_bao_text = TranslationServer::singleton()
+                .translate("TAOSHEET_SAVE_SUCCESS")
+                .to_string();
             if !duong_dan_nhac.is_empty() || !duong_dan_loi.is_empty() {
-                thong_bao_text.push_str("\n(Bao gồm file âm thanh đính kèm)");
+                let audio_suffix = TranslationServer::singleton()
+                    .translate("TAOSHEET_SAVE_WITH_AUDIO")
+                    .to_string()
+                    .replace("\\n", "\n");
+                thong_bao_text.push_str(&audio_suffix);
             }
             self.hien_thong_bao(&thong_bao_text, "thanh_cong");
         } else {
-            self.hien_thong_bao("Có lỗi xảy ra khi lưu file JSON.", "loi");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_SAVE_JSON_ERROR").to_string(),
+                "loi",
+            );
         }
     }
 
@@ -1775,10 +1825,16 @@ impl TaoSheet {
 
             self.dat_nhip_hien_tai(0.0);
             self.ve_lai_sheet_tuy_chon(true);
-            self.hien_thong_bao("Đã mở file bài nhạc thành công!", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_OPEN_JSON_SUCCESS").to_string(),
+                "thanh_cong",
+            );
         }
         else {
-            self.hien_thong_bao("Có lỗi xảy ra khi mở file JSON.", "loi");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_OPEN_JSON_ERROR").to_string(),
+                "loi",
+            );
         }
     }
 
@@ -1829,10 +1885,16 @@ impl TaoSheet {
             self.dat_nhip_hien_tai(0.0);
             self.ve_lai_sheet_tuy_chon(false);
             godot_print!("Nhập file MIDI thành công: {}", midi.ten_bai_hat);
-            self.hien_thong_bao("Đã nhập file MIDI thành công!", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_IMPORT_MIDI_SUCCESS").to_string(),
+                "thanh_cong",
+            );
         } else {
             godot_print!("Nhập file MIDI thất bại: {}", midi.ten_bai_hat);
-            self.hien_thong_bao("Có lỗi xảy ra khi nhập file MIDI.", "loi");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOSHEET_IMPORT_MIDI_ERROR").to_string(),
+                "loi",
+            );
         }
     }
 
@@ -1876,16 +1938,22 @@ impl TaoSheet {
 
             if duong_dan_str.ends_with(".mid") || duong_dan_str.ends_with(".midi") {
                 godot_print!("Đã kéo thả file MIDI: {}", duong_dan);
-                self.hien_thong_bao("Đang nhập file MIDI...", "thong_tin");
+                self.hien_thong_bao(
+                    &TranslationServer::singleton().translate("TAOSHEET_IMPORTING_MIDI").to_string(),
+                    "thong_tin",
+                );
                 self.thuc_hien_nhap_midi(duong_dan);
             } else if duong_dan_str.ends_with(".json") {
                 godot_print!("Đã kéo thả file JSON: {}", duong_dan);
-                self.hien_thong_bao("Đang mở file JSON bài hát...", "thong_tin");
+                self.hien_thong_bao(
+                    &TranslationServer::singleton().translate("TAOSHEET_OPENING_SONG_JSON").to_string(),
+                    "thong_tin",
+                );
                 self.thuc_hien_mo_file(duong_dan);
             } else {
                 godot_print!("Định dạng file không hỗ trợ! Chỉ nhận .mid hoặc .json");
                 self.hien_thong_bao(
-                    "Định dạng file không hỗ trợ. Chỉ nhận MIDI hoặc JSON.",
+                    &TranslationServer::singleton().translate("TAOSHEET_UNSUPPORTED_FILE").to_string(),
                     "canh_bao",
                 );
             }
@@ -2357,7 +2425,7 @@ impl IControl for TaoSheet {
                 lp.stop();
             }
             if let Some(mut btn) = self.nghe_thu_btn.clone() {
-                btn.set_text("▶ Nghe thử");
+                btn.set_text(&TranslationServer::singleton().translate("TAOSHEET_PREVIEW").to_string());
             }
         }
     }

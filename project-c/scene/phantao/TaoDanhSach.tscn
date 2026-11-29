@@ -101,7 +101,7 @@ metadata/_edit_use_anchors_ = true
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1611862171]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "📚 QUẢN LÝ DANH SÁCH BÀI HỌC"
+text = "TAODANHSACH_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="QuetLai_Btn" type="Button" parent="ThanhTren/HBox" unique_id=652564451]
@@ -113,7 +113,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "↻ Quét kho bài"
+text = "TAODANHSACH_SCAN"
 
 [node name="ChonFileLe_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1986037971]
 custom_minimum_size = Vector2(180, 60)
@@ -124,7 +124,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "📁 Chọn file bài lẻ"
+text = "TAODANHSACH_SELECT_LESSON"
 
 [node name="MoChuong_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1497226184]
 custom_minimum_size = Vector2(150, 60)
@@ -135,7 +135,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "📂 Mở Chương"
+text = "TAODANHSACH_OPEN_CHAPTER"
 
 [node name="LuuChuong_Btn" type="Button" parent="ThanhTren/HBox" unique_id=479973031]
 custom_minimum_size = Vector2(160, 60)
@@ -146,7 +146,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "💾 Lưu Chương"
+text = "TAODANHSACH_SAVE_CHAPTER"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=733744992]
 custom_minimum_size = Vector2(120, 60)
@@ -157,7 +157,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✖ Về Menu"
+text = "TAODANHSACH_BACK_MENU"
 
 [node name="CotTrai" type="Panel" parent="." unique_id=1378726590]
 layout_mode = 1
@@ -187,14 +187,14 @@ theme_override_constants/separation = 12
 
 [node name="NhanKho" type="Label" parent="CotTrai/VBox/HangLoc" unique_id=1817190411]
 layout_mode = 2
-text = "1. Kho bài học có sẵn:"
+text = "TAODANHSACH_AVAILABLE_LESSONS"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TimKiem_Input" type="LineEdit" parent="CotTrai/VBox/HangLoc" unique_id=1507014208]
 custom_minimum_size = Vector2(250, 40)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "🔍 Tìm tên bài học..."
+placeholder_text = "TAODANHSACH_SEARCH"
 clear_button_enabled = true
 
 [node name="LocLoai_Option" type="OptionButton" parent="CotTrai/VBox/HangLoc" unique_id=2028397378]
@@ -202,7 +202,7 @@ custom_minimum_size = Vector2(220, 40)
 layout_mode = 2
 selected = 0
 item_count = 6
-popup/item_0/text = "Tất cả loại bài học"
+popup/item_0/text = "TAODANHSACH_ALL_TYPES"
 popup/item_0/id = 0
 popup/item_1/text = "choi_sheet"
 popup/item_1/id = 1
@@ -227,7 +227,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "➕ Đưa bài đang chọn sang Chương  ➔"
+text = "TAODANHSACH_ADD_TO_CHAPTER"
 
 [node name="CotPhai" type="Panel" parent="." unique_id=666104419]
 layout_mode = 1
@@ -258,14 +258,14 @@ theme_override_constants/separation = 12
 [node name="NhanTC" type="Label" parent="CotPhai/VBox/HangTenChuong" unique_id=723829474]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
-text = "Tên Chương:"
+text = "TAODANHSACH_CHAPTER_NAME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TenChuong_Input" type="LineEdit" parent="CotPhai/VBox/HangTenChuong" unique_id=1055710121]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Nhập tên chương (VD: Chương 1 - Cơ bản)..."
+placeholder_text = "TAODANHSACH_CHAPTER_PLACEHOLDER"
 
 [node name="BaiTrongChuong_List" type="ItemList" parent="CotPhai/VBox" unique_id=795907541]
 layout_mode = 2
@@ -280,7 +280,7 @@ theme_override_constants/separation = 10
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Sửa tên hiển thị của bài học..."
+placeholder_text = "TAODANHSACH_DISPLAY_NAME_PLACEHOLDER"
 
 [node name="LoaiBai_Option" type="OptionButton" parent="CotPhai/VBox/HangSuaNhanh" unique_id=2065742272]
 custom_minimum_size = Vector2(190, 42)
@@ -304,7 +304,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✎ Sửa bài"
+text = "TAODANHSACH_EDIT_LESSON"
 
 [node name="HangDieuKhien" type="HBoxContainer" parent="CotPhai/VBox" unique_id=623012818]
 layout_mode = 2
@@ -317,7 +317,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "▲ Đẩy lên trên"
+text = "TAODANHSACH_MOVE_UP"
 
 [node name="Xuong_Btn" type="Button" parent="CotPhai/VBox/HangDieuKhien" unique_id=2055179762]
 custom_minimum_size = Vector2(170, 44)
@@ -325,7 +325,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "▼ Đẩy xuống dưới"
+text = "TAODANHSACH_MOVE_DOWN"
 
 [node name="XoaBai_Btn" type="Button" parent="CotPhai/VBox/HangDieuKhien" unique_id=907726225]
 custom_minimum_size = Vector2(190, 44)
@@ -333,20 +333,20 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "🗑 Gỡ khỏi chương"
+text = "TAODANHSACH_REMOVE_FROM_CHAPTER"
 
 [node name="HopThoaiChonBaiLe" type="FileDialog" parent="." unique_id=1472131777]
-title = "Open a File"
+title = "TAODANHSACH_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
-ok_button_text = "Open"
+ok_button_text = "TAODANHSACH_OPEN"
 file_mode = 0
 access = 2
 root_subfolder = "bai_hoc"
 filters = PackedStringArray("*.json ; Lesson JSON")
 
 [node name="HopThoaiLuuChuong" type="FileDialog" parent="." unique_id=2016854856]
-title = "Lưu file Danh Sách Chương JSON"
+title = "TAODANHSACH_SAVE_FILE_TITLE"
 initial_position = 2
 size = Vector2i(750, 500)
 access = 2
@@ -354,10 +354,10 @@ root_subfolder = "bai_hoc/danh_sach"
 filters = PackedStringArray("*.json ; Chapter JSON")
 
 [node name="HopThoaiMoChuong" type="FileDialog" parent="." unique_id=418952808]
-title = "Open a File"
+title = "TAODANHSACH_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
-ok_button_text = "Open"
+ok_button_text = "TAODANHSACH_OPEN"
 file_mode = 0
 access = 2
 root_subfolder = "bai_hoc/danh_sach"

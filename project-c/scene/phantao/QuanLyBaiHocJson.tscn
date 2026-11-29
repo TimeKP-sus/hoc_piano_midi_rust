@@ -128,7 +128,7 @@ alignment = 1
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1562531256]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "🗂 QUẢN LÝ, XEM, SỬA & XÓA BÀI HỌC JSON"
+text = "QUANLYJSON_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="Btn_TaiLai" type="Button" parent="ThanhTren/HBox" unique_id=646031373]
@@ -138,7 +138,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "🔄 Quét lại"
+text = "QUANLYJSON_SCAN"
 
 [node name="Btn_Luu" type="Button" parent="ThanhTren/HBox" unique_id=2076530080]
 custom_minimum_size = Vector2(165, 48)
@@ -147,7 +147,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "💾 Lưu thay đổi"
+text = "QUANLYJSON_SAVE"
 
 [node name="Btn_Xoa" type="Button" parent="ThanhTren/HBox" unique_id=957003155]
 custom_minimum_size = Vector2(145, 48)
@@ -156,7 +156,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-text = "🗑 Xóa file"
+text = "QUANLYJSON_DELETE"
 
 [node name="Btn_VeMenu" type="Button" parent="ThanhTren/HBox" unique_id=592468]
 custom_minimum_size = Vector2(135, 48)
@@ -165,7 +165,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✖ Về Menu"
+text = "QUANLYJSON_BACK_MENU"
 
 [node name="KhungTrai" type="Panel" parent="." unique_id=1934382343]
 anchors_preset = -1
@@ -190,7 +190,7 @@ theme_override_constants/separation = 12
 
 [node name="NhanTrai" type="Label" parent="KhungTrai/VBox" unique_id=950648021]
 layout_mode = 2
-text = "1. Tìm kiếm & chọn tệp bài học:"
+text = "QUANLYJSON_SEARCH_LABEL"
 label_settings = SubResource("LabelSettings_sub")
 
 [node name="HangLoc" type="HBoxContainer" parent="KhungTrai/VBox" unique_id=1617828063]
@@ -202,7 +202,7 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 17
-placeholder_text = "🔍 Tìm theo tên bài hoặc tên file..."
+placeholder_text = "QUANLYJSON_SEARCH_PLACEHOLDER"
 clear_button_enabled = true
 
 [node name="LocLoai_Opt" type="OptionButton" parent="KhungTrai/VBox/HangLoc" unique_id=748166195]
@@ -214,7 +214,7 @@ theme_override_font_sizes/font_size = 16
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.88, 1, 0.9)
 theme_override_font_sizes/font_size = 15
-text = "Tìm thấy 0 tệp bài học"
+text = "QUANLYJSON_FILE_COUNT_ZERO"
 
 [node name="DanhSachBai" type="ItemList" parent="KhungTrai/VBox" unique_id=479399041]
 layout_mode = 2
@@ -250,7 +250,7 @@ theme_override_constants/separation = 12
 [node name="TieuDeChiTiet" type="Label" parent="KhungPhai/VBox/HangTieuDePhai" unique_id=2098838573]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "2. Xem & chỉnh sửa thông tin bài học"
+text = "QUANLYJSON_DETAILS_TITLE"
 label_settings = SubResource("LabelSettings_sub")
 
 [node name="NhanLoai" type="Label" parent="KhungPhai/VBox/HangTieuDePhai" unique_id=2051765645]
@@ -263,7 +263,7 @@ theme_override_font_sizes/font_size = 17
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.88, 1, 0.85)
 theme_override_font_sizes/font_size = 14
-text = "Hãy chọn một tệp JSON ở danh sách bên trái để xem và chỉnh sửa."
+text = "QUANLYJSON_DETAILS_HINT"
 text_overrun_behavior = 3
 
 [node name="HSeparator" type="HSeparator" parent="KhungPhai/VBox" unique_id=1463113387]
@@ -287,8 +287,8 @@ theme_override_font_sizes/font_size = 16
 vertical_alignment = 1
 
 [node name="HopThoaiXoa" type="ConfirmationDialog" parent="." unique_id=52732718]
-title = "Xác nhận xóa tệp bài học"
+title = "QUANLYJSON_DELETE_CONFIRM_TITLE"
 initial_position = 2
 size = Vector2i(520, 180)
-ok_button_text = "Xóa vĩnh viễn"
-cancel_button_text = "Hủy"
+ok_button_text = "QUANLYJSON_DELETE_CONFIRM"
+cancel_button_text = "QUANLYJSON_CANCEL"

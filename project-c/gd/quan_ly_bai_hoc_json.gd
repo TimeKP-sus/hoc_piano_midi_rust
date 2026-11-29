@@ -17,13 +17,13 @@ extends QuanLyBaiHocJson
 @onready var hop_thoai_xoa: ConfirmationDialog = $HopThoaiXoa
 
 const BO_LOC_LOAI := [
-	{"ma": "", "ten": "Tất cả loại bài"},
-	{"ma": "choi_sheet", "ten": "🎹 Chơi Sheet"},
-	{"ma": "luyen_tap_sheet", "ten": "🎯 Luyện tập tách đoạn"},
-	{"ma": "tim_not", "ten": "🎼 Tìm nốt"},
-	{"ma": "nghe_va_doan_not", "ten": "👂 Nghe & đoán nốt"},
-	{"ma": "xem_video", "ten": "🎬 Học qua video"},
-	{"ma": "danh_sach", "ten": "📚 Danh mục chương"},
+	{"ma": "", "key": "QUANLYJSON_TYPE_ALL"},
+	{"ma": "choi_sheet", "key": "QUANLYJSON_TYPE_SHEET"},
+	{"ma": "luyen_tap_sheet", "key": "QUANLYJSON_TYPE_PRACTICE"},
+	{"ma": "tim_not", "key": "QUANLYJSON_TYPE_FIND"},
+	{"ma": "nghe_va_doan_not", "key": "QUANLYJSON_TYPE_LISTEN"},
+	{"ma": "xem_video", "key": "QUANLYJSON_TYPE_VIDEO"},
+	{"ma": "danh_sach", "key": "QUANLYJSON_TYPE_CHAPTERS"},
 ]
 
 var tat_ca_file: Array = []
@@ -34,7 +34,7 @@ var cac_control: Dictionary = {}
 func _ready() -> void:
 	loc_loai_opt.clear()
 	for i in range(BO_LOC_LOAI.size()):
-		loc_loai_opt.add_item(BO_LOC_LOAI[i]["ten"], i)
+		loc_loai_opt.add_item(tr(BO_LOC_LOAI[i]["key"]), i)
 
 	tim_kiem_input.text_changed.connect(func(_t): _cap_nhat_danh_sach())
 	loc_loai_opt.item_selected.connect(func(_i): _cap_nhat_danh_sach())
@@ -50,12 +50,18 @@ func _ready() -> void:
 	btn_xoa.disabled = true
 	_tai_lai_danh_sach()
 
+func _ten_loai_dich(ma: String) -> String:
+	for loai in BO_LOC_LOAI:
+		if loai["ma"] == ma:
+			return tr(loai["key"])
+	return tr("QUANLYJSON_TYPE_UNKNOWN")
+
 # ================= QUÉT & LỌC DANH SÁCH (GỌI RUST) =================
 
 func _tai_lai_danh_sach() -> void:
 	tat_ca_file = self.quet_tat_ca_bai_hoc()
 	_cap_nhat_danh_sach()
-	_bao_trang_thai("Đã quét xong %d tệp JSON bài học." % tat_ca_file.size(), Color(0.7, 0.92, 1))
+	_bao_trang_thai(tr("QUANLYJSON_SCAN_DONE") % tat_ca_file.size(), Color(0.7, 0.92, 1))
 
 func _cap_nhat_danh_sach() -> void:
 	var tu_khoa := tim_kiem_input.text.strip_edges().to_lower()
@@ -70,9 +76,9 @@ func _cap_nhat_danh_sach() -> void:
 		if not tu_khoa.is_empty() and not (tu_khoa in item["ten_hien_thi"].to_lower() or tu_khoa in item["ten_file"].to_lower()):
 			continue
 		ds_hien_thi.append(item)
-		danh_sach_bai.add_item("[%s] %s  (%s)" % [item["ten_loai"], item["ten_hien_thi"], item["ten_file"]])
+		danh_sach_bai.add_item(tr("QUANLYJSON_FILE_ENTRY") % [_ten_loai_dich(item["loai"]), item["ten_hien_thi"], item["ten_file"]])
 
-	thong_ke_lbl.text = "Hiển thị %d / %d tệp bài học" % [ds_hien_thi.size(), tat_ca_file.size()]
+	thong_ke_lbl.text = tr("QUANLYJSON_FILE_COUNT") % [ds_hien_thi.size(), tat_ca_file.size()]
 
 # ================= HIỂN THỊ FORM THEO LOẠI BÀI =================
 
@@ -85,12 +91,12 @@ func _khi_chon_bai(index: int) -> void:
 		_bao_trang_thai(str(data["_loi"]), Color(1, 0.45, 0.45))
 		return
 
-	nhan_loai.text = muc_dang_chon["ten_loai"]
-	duong_dan_lbl.text = "Tệp: %s" % muc_dang_chon["abs_path"]
+	nhan_loai.text = _ten_loai_dich(muc_dang_chon["loai"])
+	duong_dan_lbl.text = tr("QUANLYJSON_FILE_PATH") % muc_dang_chon["abs_path"]
 	btn_luu.disabled = false
 	btn_xoa.disabled = false
 	_dung_form(muc_dang_chon["loai"], data)
-	_bao_trang_thai("Đã nạp thông tin bài học. Chỉnh sửa xong hãy bấm Lưu thay đổi.", Color(0.75, 0.95, 1))
+	_bao_trang_thai(tr("QUANLYJSON_LOADED"), Color(0.75, 0.95, 1))
 
 func _xoa_form() -> void:
 	cac_control.clear()
@@ -101,48 +107,48 @@ func _dung_form(loai: String, d: Dictionary) -> void:
 	_xoa_form()
 	match loai:
 		"choi_sheet":
-			_them_ghi_chu("ℹ Bản nhạc gồm %d nốt Khuông 1 và %d nốt Khuông 2 (giữ nguyên khi lưu)." % [d.get("so_not_k1", 0), d.get("so_not_k2", 0)])
-			_them_line("ten_bai_hat", "Tên bài hát:", str(d.get("ten_bai_hat", "")))
-			_them_line("tac_gia", "Tác giả:", str(d.get("tac_gia", "")))
-			_them_line("nguoi_tao_sheet", "Người tạo sheet:", str(d.get("nguoi_tao_sheet", "")))
-			_them_opt("loai_vach_nhip", "Loại vạch nhịp:", ["4/4", "3/4", "2/4", "6/8", "3/8"], str(d.get("loai_vach_nhip", "4/4")))
-			_them_spin("bpm", "Tốc độ BPM:", float(d.get("bpm", 120.0)), 20, 300, 1)
-			_them_spin("mien_not_bat_dau_k1", "Miền bắt đầu K1:", float(d.get("mien_not_bat_dau_k1", 36)), 0, 83, 1)
-			_them_spin("mien_not_bat_dau_k2", "Miền bắt đầu K2:", float(d.get("mien_not_bat_dau_k2", 24)), 0, 83, 1)
-			_them_line("duong_dan_nhac", "Đường dẫn nhạc nền:", str(d.get("duong_dan_nhac", "")))
-			_them_line("duong_dan_loi", "Đường dẫn lời hát:", str(d.get("duong_dan_loi", "")))
-			_them_spin("do_tre_nhac_ms", "Độ trễ nhạc (ms):", float(d.get("do_tre_nhac_ms", 0)), -5000, 5000, 10)
-			_them_spin("do_tre_loi_ms", "Độ trễ lời (ms):", float(d.get("do_tre_loi_ms", 0)), -5000, 5000, 10)
+			_them_ghi_chu(tr("QUANLYJSON_SHEET_NOTE") % [d.get("so_not_k1", 0), d.get("so_not_k2", 0)])
+			_them_line("ten_bai_hat", tr("QUANLYJSON_SONG_TITLE"), str(d.get("ten_bai_hat", "")))
+			_them_line("tac_gia", tr("QUANLYJSON_AUTHOR"), str(d.get("tac_gia", "")))
+			_them_line("nguoi_tao_sheet", tr("QUANLYJSON_SHEET_CREATOR"), str(d.get("nguoi_tao_sheet", "")))
+			_them_opt("loai_vach_nhip", tr("QUANLYJSON_BAR_TYPE"), ["4/4", "3/4", "2/4", "6/8", "3/8"], str(d.get("loai_vach_nhip", "4/4")))
+			_them_spin("bpm", tr("QUANLYJSON_BPM"), float(d.get("bpm", 120.0)), 20, 300, 1)
+			_them_spin("mien_not_bat_dau_k1", tr("QUANLYJSON_START_RANGE_K1"), float(d.get("mien_not_bat_dau_k1", 36)), 0, 83, 1)
+			_them_spin("mien_not_bat_dau_k2", tr("QUANLYJSON_START_RANGE_K2"), float(d.get("mien_not_bat_dau_k2", 24)), 0, 83, 1)
+			_them_line("duong_dan_nhac", tr("QUANLYJSON_MUSIC_PATH"), str(d.get("duong_dan_nhac", "")))
+			_them_line("duong_dan_loi", tr("QUANLYJSON_VOCAL_PATH"), str(d.get("duong_dan_loi", "")))
+			_them_spin("do_tre_nhac_ms", tr("QUANLYJSON_MUSIC_DELAY"), float(d.get("do_tre_nhac_ms", 0)), -5000, 5000, 10)
+			_them_spin("do_tre_loi_ms", tr("QUANLYJSON_VOCAL_DELAY"), float(d.get("do_tre_loi_ms", 0)), -5000, 5000, 10)
 
 		"luyen_tap_sheet":
-			_them_line("ten_bai_hoc", "Tên bài học:", str(d.get("ten_bai_hoc", "")))
-			_them_line("duong_dan_sheet", "Sheet nhạc gốc:", str(d.get("duong_dan_sheet", "")))
-			_them_opt("khuong", "Khuông luyện tập:", ["1", "2", "12"], str(d.get("khuong", "12")), ["1 - Chỉ tay phải", "2 - Chỉ tay trái", "12 - Cả hai tay"])
-			_them_line("phan_thoi_gian", "Khoảng nhịp (VD: 0-16):", str(d.get("phan_thoi_gian", "0-16")))
-			_them_spin("bpm_tuy_chinh", "BPM tùy chỉnh:", float(d.get("bpm_tuy_chinh", 90)), 0, 300, 1)
-			_them_spin("do_tre_nhac_ms", "Độ trễ nhạc (ms):", float(d.get("do_tre_nhac_ms", 0)), -5000, 5000, 10)
-			_them_check("cho_phep_cho", "Bật chế độ chờ bấm đúng phím", bool(d.get("cho_phep_cho", true)))
-			_them_check("cho_phep_am_thanh_nhip", "Bật âm thanh gõ nhịp", bool(d.get("cho_phep_am_thanh_nhip", true)))
-			_them_check("hien_thi_ten_khac", "Hiển thị ghi chú riêng của nốt", bool(d.get("hien_thi_ten_khac", true)))
-			_them_check("to_mau_phim", "Tô màu phím gợi ý", bool(d.get("to_mau_phim", true)))
-			_them_check("phat_nhac", "Phát nhạc nền", bool(d.get("phat_nhac", false)))
-			_them_check("phat_loi", "Phát lời hát (Vocal)", bool(d.get("phat_loi", false)))
-			_them_area("cac_ghi_chu_txt", "Ghi chú theo mốc nhịp (mốc_nhịp | nội_dung):", str(d.get("cac_ghi_chu_txt", "")), 170)
+			_them_line("ten_bai_hoc", tr("QUANLYJSON_LESSON_TITLE"), str(d.get("ten_bai_hoc", "")))
+			_them_line("duong_dan_sheet", tr("QUANLYJSON_SOURCE_SHEET"), str(d.get("duong_dan_sheet", "")))
+			_them_opt("khuong", tr("QUANLYJSON_PRACTICE_STAFF"), ["1", "2", "12"], str(d.get("khuong", "12")), [tr("QUANLYJSON_RIGHT_HAND"), tr("QUANLYJSON_LEFT_HAND"), tr("QUANLYJSON_BOTH_HANDS")])
+			_them_line("phan_thoi_gian", tr("QUANLYJSON_BEAT_RANGE"), str(d.get("phan_thoi_gian", "0-16")))
+			_them_spin("bpm_tuy_chinh", tr("QUANLYJSON_CUSTOM_BPM"), float(d.get("bpm_tuy_chinh", 90)), 0, 300, 1)
+			_them_spin("do_tre_nhac_ms", tr("QUANLYJSON_MUSIC_DELAY"), float(d.get("do_tre_nhac_ms", 0)), -5000, 5000, 10)
+			_them_check("cho_phep_cho", tr("QUANLYJSON_WAIT_FOR_KEY"), bool(d.get("cho_phep_cho", true)))
+			_them_check("cho_phep_am_thanh_nhip", tr("QUANLYJSON_METRONOME"), bool(d.get("cho_phep_am_thanh_nhip", true)))
+			_them_check("hien_thi_ten_khac", tr("QUANLYJSON_SHOW_NOTE_HINT"), bool(d.get("hien_thi_ten_khac", true)))
+			_them_check("to_mau_phim", tr("QUANLYJSON_HIGHLIGHT_KEYS"), bool(d.get("to_mau_phim", true)))
+			_them_check("phat_nhac", tr("QUANLYJSON_PLAY_MUSIC"), bool(d.get("phat_nhac", false)))
+			_them_check("phat_loi", tr("QUANLYJSON_PLAY_VOCAL"), bool(d.get("phat_loi", false)))
+			_them_area("cac_ghi_chu_txt", tr("QUANLYJSON_BEAT_NOTES"), str(d.get("cac_ghi_chu_txt", "")), 170)
 
 		"tim_not", "nghe_va_doan_not":
-			_them_line("ten_bai_hoc", "Tên bài học:", str(d.get("ten_bai_hoc", "")))
-			_them_line("nguoi_tao", "Người tạo:", str(d.get("nguoi_tao", "")))
-			_them_area("cau_hoi_txt", "Danh sách câu hỏi (chuỗi_mã_phím | ghi_chú):", str(d.get("cau_hoi_txt", "")), 320)
+			_them_line("ten_bai_hoc", tr("QUANLYJSON_LESSON_TITLE"), str(d.get("ten_bai_hoc", "")))
+			_them_line("nguoi_tao", tr("QUANLYJSON_CREATOR"), str(d.get("nguoi_tao", "")))
+			_them_area("cau_hoi_txt", tr("QUANLYJSON_QUESTION_LIST"), str(d.get("cau_hoi_txt", "")), 320)
 
 		"xem_video":
-			_them_line("ten_bai_hoc", "Tên bài học:", str(d.get("ten_bai_hoc", "")))
-			_them_line("nguoi_tao", "Người tạo:", str(d.get("nguoi_tao", "")))
-			_them_line("duong_dan_video", "Đường dẫn video:", str(d.get("duong_dan_video", "")))
-			_them_area("moc_video_txt", "Mốc thời gian (giây | tiêu_đề):", str(d.get("moc_video_txt", "")), 260)
+			_them_line("ten_bai_hoc", tr("QUANLYJSON_LESSON_TITLE"), str(d.get("ten_bai_hoc", "")))
+			_them_line("nguoi_tao", tr("QUANLYJSON_CREATOR"), str(d.get("nguoi_tao", "")))
+			_them_line("duong_dan_video", tr("QUANLYJSON_VIDEO_PATH"), str(d.get("duong_dan_video", "")))
+			_them_area("moc_video_txt", tr("QUANLYJSON_VIDEO_MARKERS"), str(d.get("moc_video_txt", "")), 260)
 
 		"danh_sach":
-			_them_line("ten_chuong", "Tên chương:", str(d.get("ten_chuong", "")))
-			_them_area("ds_chuong_txt", "Danh sách bài trong chương (loại_bài | tên_bài | đường_dẫn):", str(d.get("ds_chuong_txt", "")), 320)
+			_them_line("ten_chuong", tr("QUANLYJSON_CHAPTER_NAME"), str(d.get("ten_chuong", "")))
+			_them_area("ds_chuong_txt", tr("QUANLYJSON_CHAPTER_LESSONS"), str(d.get("ds_chuong_txt", "")), 320)
 
 # ================= LƯU & XÓA (GỌI RUST) =================
 
@@ -169,14 +175,14 @@ func _khi_bam_luu() -> void:
 				danh_sach_bai.select(i)
 				muc_dang_chon = ds_hien_thi[i]
 				break
-		_bao_trang_thai("✔ Đã lưu thay đổi thành công!", Color(0.45, 1, 0.65))
+		_bao_trang_thai(tr("QUANLYJSON_SAVE_SUCCESS"), Color(0.45, 1, 0.65))
 	else:
-		_bao_trang_thai("Lỗi: Không thể lưu tệp JSON!", Color(1, 0.45, 0.45))
+		_bao_trang_thai(tr("QUANLYJSON_SAVE_ERROR"), Color(1, 0.45, 0.45))
 
 func _khi_bam_xoa() -> void:
 	if muc_dang_chon.is_empty():
 		return
-	hop_thoai_xoa.dialog_text = "Bạn có chắc muốn xóa vĩnh viễn tệp:\n%s\n(%s)?" % [muc_dang_chon["ten_hien_thi"], muc_dang_chon["ten_file"]]
+	hop_thoai_xoa.dialog_text = tr("QUANLYJSON_DELETE_CONFIRM_MESSAGE").replace("\\n", "\n") % [muc_dang_chon["ten_hien_thi"], muc_dang_chon["ten_file"]]
 	hop_thoai_xoa.popup_centered()
 
 func _thuc_hien_xoa() -> void:
@@ -187,13 +193,13 @@ func _thuc_hien_xoa() -> void:
 		muc_dang_chon = {}
 		_xoa_form()
 		nhan_loai.text = ""
-		duong_dan_lbl.text = "Hãy chọn một tệp JSON ở danh sách bên trái để xem và chỉnh sửa."
+		duong_dan_lbl.text = tr("QUANLYJSON_DETAILS_HINT")
 		btn_luu.disabled = true
 		btn_xoa.disabled = true
 		_tai_lai_danh_sach()
-		_bao_trang_thai("🗑 Đã xóa tệp: %s" % ten_file, Color(1, 0.78, 0.45))
+		_bao_trang_thai(tr("QUANLYJSON_FILE_DELETED") % ten_file, Color(1, 0.78, 0.45))
 	else:
-		_bao_trang_thai("Lỗi: Không thể xóa tệp JSON!", Color(1, 0.45, 0.45))
+		_bao_trang_thai(tr("QUANLYJSON_DELETE_ERROR"), Color(1, 0.45, 0.45))
 
 # ================= HELPER DỰNG UI =================
 

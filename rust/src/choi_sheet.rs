@@ -2,6 +2,7 @@ use godot::builtin::{ Callable, Color, GString, NodePath, Variant };
 use godot::classes::{
     AudioStream, AudioStreamMp3, AudioStreamOggVorbis, AudioStreamPlayer2D,
     Button, CheckButton, Control, FileAccess, IControl, Label, Object, ResourceLoader,
+    TranslationServer,
 };
 use godot::obj::{ Gd, GdRef, NewGd, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, godot_api } };
@@ -246,7 +247,10 @@ impl ChoiSheet {
     pub fn cat_nhat_diem_label(&mut self, diem_moi: i32) {
         self.diem = diem_moi;
         if let Some(mut label) = self.base().try_get_node_as::<Label>("diem") {
-            label.set_text(&format!("Điểm: {}", self.diem));
+            let template = TranslationServer::singleton()
+                .translate("CHOISHEET_SCORE_FORMAT")
+                .to_string();
+            label.set_text(&template.replace("%d", &self.diem.to_string()));
         }
     }
 

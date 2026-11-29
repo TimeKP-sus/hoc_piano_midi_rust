@@ -299,7 +299,7 @@ offset_top = 86.0
 offset_right = 980.0
 offset_bottom = 156.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_header")
-text = "Tên bài học"
+text = "HOCNGHE_LESSON_NAME"
 label_settings = SubResource("LabelSettings_0iuma")
 vertical_alignment = 1
 
@@ -335,7 +335,7 @@ offset_top = 795.0
 offset_right = 1480.0
 offset_bottom = 895.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_header")
-text = "Hãy lắng nghe âm thanh mẫu và bấm phím tương ứng trên đàn"
+text = "HOCNGHE_INSTRUCTION"
 label_settings = SubResource("LabelSettings_00h7s")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -353,7 +353,7 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nghe_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_nghe_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nghe_hover")
-text = "🔊 Nghe lại"
+text = "HOCNGHE_LISTEN_AGAIN"
 
 [node name="nen_tong_ket" type="Panel" parent="." unique_id=70579161]
 visible = false
@@ -379,8 +379,7 @@ anchor_left = 0.04960317
 anchor_top = 0.031097105
 anchor_right = 0.94642854
 anchor_bottom = 0.20098947
-text = "Tên bài học
-"
+text = "HOCNGHE_LESSON_NAME"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -391,7 +390,7 @@ offset_left = 80.0
 offset_top = 148.0
 offset_right = 560.0
 offset_bottom = 204.0
-text = "Người tạo"
+text = "HOCNGHE_CREATOR"
 label_settings = SubResource("LabelSettings_wryo6")
 vertical_alignment = 1
 
@@ -401,7 +400,7 @@ offset_left = 182.40002
 offset_top = 232.88
 offset_right = 642.4
 offset_bottom = 292.88
-text = "Điểm cũ: 0"
+text = "HOCNGHE_PREVIOUS_SCORE"
 label_settings = SubResource("LabelSettings_7d2hr")
 vertical_alignment = 1
 
@@ -411,7 +410,7 @@ offset_left = 182.40002
 offset_top = 302.88
 offset_right = 642.4
 offset_bottom = 367.88
-text = "Tổng điểm: 0"
+text = "HOCNGHE_TOTAL_SCORE"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
 
@@ -421,7 +420,7 @@ offset_left = 182.40002
 offset_top = 392.88
 offset_right = 562.4
 offset_bottom = 444.88
-text = "✔ Số lần đúng: 0"
+text = "HOCNGHE_CORRECT_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -431,7 +430,7 @@ offset_left = 182.40002
 offset_top = 442.88
 offset_right = 562.4
 offset_bottom = 494.88
-text = "✖ Số lần sai: 0"
+text = "HOCNGHE_INCORRECT_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -441,7 +440,7 @@ offset_left = 182.40002
 offset_top = 492.88
 offset_right = 562.4
 offset_bottom = 544.88
-text = "🔊 Số lần nghe lại: 0"
+text = "HOCNGHE_LISTEN_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -451,7 +450,7 @@ offset_left = 182.40002
 offset_top = 542.88
 offset_right = 562.4
 offset_bottom = 594.88
-text = "🎯 Số lần đoán:"
+text = "HOCNGHE_GUESS_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
@@ -461,7 +460,7 @@ offset_left = 1120.4
 offset_top = 176.88
 offset_right = 1500.4
 offset_bottom = 241.88
-text = "HẠNG"
+text = "HOCNGHE_RANK"
 label_settings = SubResource("LabelSettings_fkudg")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -483,7 +482,7 @@ offset_left = 1060.0
 offset_top = 450.0
 offset_right = 1580.0
 offset_bottom = 510.0
-text = "Mức độ hoàn thành: 0%"
+text = "HOCNGHE_COMPLETION"
 label_settings = SubResource("LabelSettings_78yj5")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -500,7 +499,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nghe_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_nghe_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nghe_hover")
-text = "📚 Về danh sách"
+text = "HOCNGHE_BACK_LIST"
 
 [node name="choi_lai" type="Button" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=2136608503]
 layout_mode = 0
@@ -514,7 +513,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green")
-text = "↻ Chơi lại"
+text = "HOCNGHE_REPLAY"
 
 [node name="NutMenu" type="Control" parent="." unique_id=52198437]
 z_index = 40
@@ -554,7 +553,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "↻ Làm lại bài"
+text = "HOCNGHE_RESTART"
 
 [node name="quay_lai" parent="NutMenu/Menu" unique_id=1391915915 instance=ExtResource("9_btn1")]
 layout_mode = 0
@@ -570,7 +569,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "📚 Danh sách bài học"
+text = "HOCNGHE_LESSON_LIST"
 path_scene_den = ExtResource("10_aporw")
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = [&"loai_nut"]
@@ -587,7 +586,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "🔊 Nghe lại mẫu"
+text = "HOCNGHE_REPLAY_SAMPLE"
 
 [node name="thoat_choi_thu" type="Button" parent="NutMenu/Menu" unique_id=1998877666]
 visible = false
@@ -602,7 +601,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "⬅ Về tạo bài"
+text = "HOCNGHE_BACK_TO_CREATE"
 
 [node name="nut_menu" type="Button" parent="NutMenu" unique_id=680074442]
 layout_mode = 0

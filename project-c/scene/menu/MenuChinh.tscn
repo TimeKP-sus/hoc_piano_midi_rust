@@ -165,7 +165,7 @@ label_settings = SubResource("LabelSettings_f281m")
 
 [node name="phu_de" type="Label" parent="CumTieuDe" unique_id=602216550]
 layout_mode = 2
-text = "Trình tập luyện phím piano"
+text = "MENU_SUBTITLE"
 label_settings = SubResource("LabelSettings_phu_de")
 
 [node name="DanhSachNut" type="VBoxContainer" parent="." unique_id=1259215025]
@@ -186,7 +186,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
-text = "▶ Bắt đầu"
+text = "MENU_START"
 path_scene_den = ExtResource("4_4nvyv")
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = [&"path_scene_den"]
@@ -200,7 +200,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
-text = "📝Quản lý bài học"
+text = "MENU_MANAGE_LESSONS"
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = []
 
@@ -213,7 +213,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
-text = "🎹 Phím tự do"
+text = "MENU_FREE_PLAY"
 path_scene_den = ExtResource("6_6g7ni")
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = [&"path_scene_den"]
@@ -227,7 +227,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
-text = "⚙ Cài đặt"
+text = "MENU_SETTINGS"
 path_scene_den = ExtResource("8_6g7ni")
 loai_nut = "chuyen scene"
 metadata/_edit_pinned_properties_ = [&"path_scene_den"]
@@ -241,7 +241,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
-text = "Thoát"
+text = "MENU_QUIT"
 path_scene_den = ExtResource("8_6g7ni")
 loai_nut = "thoat"
 metadata/_edit_pinned_properties_ = [&"path_scene_den"]
@@ -332,7 +332,7 @@ theme_override_constants/separation = 16
 
 [node name="TieuDePanel" type="Label" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=64530207]
 layout_mode = 2
-text = "🛠️ CHỌN LOẠI BÀI HỌC MUỐN TẠO"
+text = "MENU_CREATE_LESSON_TITLE"
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1920319110]
@@ -344,7 +344,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "🎹 Tạo Sheet nhạc gốc"
+text = "MENU_CREATE_SHEET"
 
 [node name="Btn_TaoTapLuyen" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1503505311]
 custom_minimum_size = Vector2(0, 55)
@@ -352,7 +352,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "🎯 Tạo bài tập luyện theo đoạn Sheet"
+text = "MENU_CREATE_PRACTICE"
 
 [node name="Btn_TaoNgheNot" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1542691691]
 custom_minimum_size = Vector2(0, 55)
@@ -360,7 +360,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "👂 Tạo bài học Nghe & Đoán Nốt"
+text = "MENU_CREATE_LISTEN"
 
 [node name="Btn_TaoTimNot" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=2131312554]
 custom_minimum_size = Vector2(0, 55)
@@ -368,7 +368,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "🎹 Tạo bài học Tìm & Đánh Nốt"
+text = "MENU_CREATE_FIND_NOTES"
 
 [node name="Btn_TaoVideo" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1582373176]
 custom_minimum_size = Vector2(0, 55)
@@ -376,7 +376,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "🎬 Tạo bài học Video kèm mốc thời gian"
+text = "MENU_CREATE_VIDEO"
 
 [node name="Btn_TaoDanhSach" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1833740341]
 custom_minimum_size = Vector2(0, 55)
@@ -385,7 +385,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "📚 Quản lý danh sách bài  học"
+text = "MENU_MANAGE_LISTS"
 
 [node name="Space" type="Control" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=52932425]
 layout_mode = 2
@@ -398,7 +398,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
-text = "Quản lý các file"
+text = "MENU_MANAGE_FILES"
 
 [node name="Btn_DongPanel" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1393039762]
 custom_minimum_size = Vector2(0, 50)
@@ -408,7 +408,7 @@ size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_pressed")
-text = "✖ Đóng lại"
+text = "MENU_CLOSE"
 
 [node name="KhungNguoiDung" type="Panel" parent="." unique_id=1901000001]
 layout_mode = 0
@@ -435,7 +435,7 @@ alignment = 1
 [node name="TenNguoiDung_Lbl" type="Label" parent="KhungNguoiDung/HBox" unique_id=1901000003]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "👤 Người chơi"
+text = "MENU_PLAYER"
 label_settings = SubResource("LabelSettings_phu_de")
 vertical_alignment = 1
 text_overrun_behavior = 3
@@ -451,7 +451,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
-text = "✎ Đổi tên"
+text = "MENU_CHANGE_NAME"
 
 [node name="PanelDoiTen" type="Control" parent="." unique_id=1901000005]
 visible = false
@@ -502,7 +502,7 @@ theme_override_constants/separation = 16
 
 [node name="TieuDe" type="Label" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000009]
 layout_mode = 2
-text = "👤 ĐỔI TÊN NGƯỜI DÙNG"
+text = "MENU_RENAME_TITLE"
 label_settings = SubResource("LabelSettings_phu_de")
 horizontal_alignment = 1
 
@@ -514,7 +514,7 @@ custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 22
-placeholder_text = "Nhập tên người dùng mới..."
+placeholder_text = "MENU_USERNAME_PLACEHOLDER"
 max_length = 30
 
 [node name="ThongBaoLoi_Lbl" type="Label" parent="PanelDoiTen/PanelChinh/VBox" unique_id=1901000012]
@@ -534,7 +534,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_pressed")
-text = "Hủy"
+text = "MENU_CANCEL"
 
 [node name="Btn_LuuTen" type="Button" parent="PanelDoiTen/PanelChinh/VBox/HBoxNut" unique_id=1901000015]
 custom_minimum_size = Vector2(160, 50)
@@ -543,7 +543,7 @@ theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
-text = "💾 Lưu tên"
+text = "MENU_SAVE_NAME"
 
 [connection signal="button_down" from="DanhSachNut/tao_bai_hoc" to="." method="_on_tao_bai_hoc_button_down" flags=3]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoSheetGoc" to="." method="_on_btn_tao_sheet_goc_button_down"]

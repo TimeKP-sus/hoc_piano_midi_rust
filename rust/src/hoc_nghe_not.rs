@@ -1,5 +1,5 @@
 use godot::builtin::{ Callable, GString };
-use godot::classes::{ Button, Control, FileAccess, Label };
+use godot::classes::{ Button, Control, FileAccess, Label, TranslationServer };
 use godot::global::godot_print;
 use godot::obj::{ Gd, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, ToGodot, godot_api } };
@@ -126,7 +126,11 @@ impl HocNgheNot {
             if !noi_dung_ghi_chu.trim().is_empty() {
                 label.set_text(&noi_dung_ghi_chu);
             } else {
-                label.set_text("Hãy lắng nghe âm thanh mẫu và bấm phím tương ứng trên đàn");
+                label.set_text(
+                    &TranslationServer::singleton()
+                        .translate("HOCNGHE_INSTRUCTION")
+                        .to_string(),
+                );
             }
         }
 

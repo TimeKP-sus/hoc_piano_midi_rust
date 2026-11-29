@@ -4,7 +4,7 @@ use godot::{
     builtin::{Callable, Color, GString, Variant},
     classes::{
         Button, CheckButton, Control, FileDialog, IControl, ItemList, Label, LineEdit,
-        PackedScene, VBoxContainer,
+        PackedScene, TranslationServer, VBoxContainer,
     },
     obj::{Base, Gd, NewAlloc, WithBaseField},
     prelude::{godot_api, GodotClass},
@@ -101,7 +101,11 @@ impl TaoNgheNot {
             .base_mut()
             .try_get_node_as::<Button>("KhungSoan/VBox/HangGhiChu/ThemCau_Btn")
         {
-            btn.set_text(if bat { "✎ Lưu sửa câu" } else { "➕ Thêm câu" });
+            btn.set_text(
+                &TranslationServer::singleton()
+                    .translate(if bat { "TAONGHE_SAVE_QUESTION_EDIT" } else { "TAONGHE_ADD_QUESTION" })
+                    .to_string(),
+            );
         }
     }
 
@@ -211,7 +215,8 @@ impl TaoNgheNot {
         let hien_thi = if ten_dich.is_empty() {
             String::from("🎹 Tên nốt tương ứng: (Trống — Hãy gõ số ID 0..83 hoặc bấm phím đàn)")
         } else {
-            format!("🎹 Tên nốt:  {}", ten_dich)
+            let template = TranslationServer::singleton().translate("TAONGHE_NOTE_NAME").to_string();
+            template.replace("%s", &ten_dich)
         };
 
         if let Some(mut lbl) = self
@@ -252,7 +257,10 @@ impl TaoNgheNot {
             self.cac_ghi_chu.push(gc);
         }
         self.lam_moi_danh_sach_ui();
-        self.hien_thong_bao("Đã cập nhật danh sách câu hỏi.", "thanh_cong");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAONGHE_QUESTIONS_UPDATED").to_string(),
+            "thanh_cong",
+        );
     }
 
     #[func]
@@ -331,7 +339,10 @@ impl TaoNgheNot {
                 }
                 self.set_che_do_sua(false);
                 self.lam_moi_danh_sach_ui();
-                self.hien_thong_bao("Đã xóa câu hỏi.", "thanh_cong");
+                self.hien_thong_bao(
+                    &TranslationServer::singleton().translate("TAONGHE_QUESTION_DELETED").to_string(),
+                    "thanh_cong",
+                );
             }
         }
     }
@@ -400,8 +411,13 @@ impl TaoNgheNot {
             cac_ghi_chu: self.cac_ghi_chu.clone(),
         };
         let ket_qua = luu_file_nghe_tim_json(&path.to_string(), &data);
+        let thong_bao = if ket_qua {
+            TranslationServer::singleton().translate("TAONGHE_SAVE_SUCCESS").to_string()
+        } else {
+            TranslationServer::singleton().translate("TAONGHE_SAVE_ERROR").to_string()
+        };
         self.hien_thong_bao(
-            if ket_qua { "Đã lưu bài nghe nốt." } else { "Không thể lưu bài nghe nốt." },
+            &thong_bao,
             if ket_qua { "thanh_cong" } else { "loi" },
         );
         ket_qua
@@ -416,10 +432,16 @@ impl TaoNgheNot {
             self.cac_ghi_chu = data.cac_ghi_chu;
             self.set_che_do_sua(false);
             self.lam_moi_danh_sach_ui();
-            self.hien_thong_bao("Đã mở bài nghe nốt thành công.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAONGHE_OPEN_SUCCESS").to_string(),
+                "thanh_cong",
+            );
             return true;
         }
-        self.hien_thong_bao("Không thể mở bài nghe nốt từ file JSON.", "loi");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAONGHE_OPEN_ERROR").to_string(),
+            "loi",
+        );
         false
     }
 
@@ -429,7 +451,10 @@ impl TaoNgheNot {
             self._khi_bam_them_cau();
         }
         if self.danh_sach_bai.is_empty() {
-            self.hien_thong_bao("Vui lòng thêm ít nhất 1 câu trước khi chơi thử!", "canh_bao");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAONGHE_TEST_REQUIRES_QUESTION").to_string(),
+                "canh_bao",
+            );
             return;
         }
         let temp_path = GString::from("user://temp_nghe_not_test.json");
@@ -534,7 +559,11 @@ impl IControl for TaoNgheNot {
             if let Some(mut vbox) = self.base_mut().try_get_node_as::<VBoxContainer>("KhungSoan/VBox") {
                 let mut lbl = Label::new_alloc();
                 lbl.set_name("NhanXemTruocNot");
-                lbl.set_text("🎹 Tên nốt tương ứng: (Trống — Hãy gõ số ID 0..83 hoặc bấm phím đàn)");
+                lbl.set_text(
+                    &TranslationServer::singleton()
+                        .translate("TAONGHE_NOTE_PREVIEW_HINT")
+                        .to_string(),
+                );
                 lbl.add_theme_color_override("font_color", Color::from_rgba(0.45, 0.9, 1.0, 1.0));
                 lbl.add_theme_font_size_override("font_size", 20);
                 vbox.add_child(&lbl);

@@ -12,6 +12,7 @@ use godot::{
         LineEdit,
         ProjectSettings,
         SpinBox,
+        TranslationServer,
     }, global::{ Error, godot_print }, meta::ToGodot, obj::{ Base, WithBaseField }, prelude::{ GodotClass, godot_api },
 };
 
@@ -168,9 +169,9 @@ impl TaoVideo {
                 .try_get_node_as::<Button>("KhungChinh/VBox/HangThemMoc/ThemMoc_Btn")
         {
             if dang_sua {
-                btn.set_text("✎ Lưu sửa mốc");
+                btn.set_text(&TranslationServer::singleton().translate("TAOVIDEO_SAVE_MARKER_EDIT").to_string());
             } else {
-                btn.set_text("➕ Thêm mốc");
+                btn.set_text(&TranslationServer::singleton().translate("TAOVIDEO_ADD_MARKER").to_string());
             }
         }
     }
@@ -252,7 +253,10 @@ impl TaoVideo {
         {
             list.clear();
             for m in &cac_moc {
-                let hien_thi = format!("⏱ {} giây  —  {}", m.thoi_gian, m.tieu_de);
+                let template = TranslationServer::singleton().translate("TAOVIDEO_MARKER_ENTRY").to_string();
+                let hien_thi = template
+                    .replacen("%s", &m.thoi_gian.to_string(), 1)
+                    .replacen("%s", &m.tieu_de, 1);
                 list.add_item(&hien_thi);
             }
         }
@@ -323,7 +327,10 @@ impl TaoVideo {
                 duong_dan_str.ends_with(".webm")
             {
                 godot_print!("Đã kéo thả file Video: {}", duong_dan);
-                self.hien_thong_bao("Đã chọn file video.", "thanh_cong");
+                self.hien_thong_bao(
+                    &TranslationServer::singleton().translate("TAOVIDEO_FILE_SELECTED").to_string(),
+                    "thanh_cong",
+                );
                 self.set_duong_dan_video(duong_dan.clone());
                 self.base_mut().call("load_va_phat_video", &[duong_dan.to_variant()]);
             } else if
@@ -331,14 +338,17 @@ impl TaoVideo {
                 duong_dan_str.ends_with(".json")
             {
                 godot_print!("Đã kéo thả file JSON bài học video: {}", duong_dan);
-                self.hien_thong_bao("Đang mở bài học video từ file JSON...", "thong_tin");
+                self.hien_thong_bao(
+                    &TranslationServer::singleton().translate("TAOVIDEO_OPENING_JSON").to_string(),
+                    "thong_tin",
+                );
                 self.mo_bai_hoc_json(duong_dan);
             } else {
                 godot_print!(
                     "Định dạng file không hỗ trợ! Vui lòng thả file Video (.mp4) hoặc JSON (.json)."
                 );
                 self.hien_thong_bao(
-                    "Định dạng file không hỗ trợ. Hãy chọn Video hoặc JSON.",
+                    &TranslationServer::singleton().translate("TAOVIDEO_UNSUPPORTED_FILE").to_string(),
                     "canh_bao"
                 );
             }
@@ -371,7 +381,10 @@ impl TaoVideo {
         let duong_dan_goc: String = self.get_duong_dan_video().to_string().trim().to_string();
 
         if duong_dan_goc.is_empty() {
-            self.hien_thong_bao("Vui lòng chọn tệp video trước khi lưu.", "canh_bao");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOVIDEO_SELECT_VIDEO_FIRST").to_string(),
+                "canh_bao",
+            );
             return false;
         }
 
@@ -388,7 +401,10 @@ impl TaoVideo {
             return self.thuc_hien_luu_json(path, GString::from(duong_dan_chuan));
         }
 
-        self.hien_thong_bao("Đang sao chép video vào thư mục bài học...", "thong_tin");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOVIDEO_COPYING_VIDEO").to_string(),
+            "thong_tin",
+        );
 
         let id_ngau_nhien: u64 = SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -424,7 +440,7 @@ impl TaoVideo {
                 err
             );
             self.hien_thong_bao(
-                "Sao chép video thất bại! Vui lòng kiểm tra lại tệp nguồn.",
+                &TranslationServer::singleton().translate("TAOVIDEO_COPY_ERROR").to_string(),
                 "loi"
             );
             false
@@ -445,12 +461,13 @@ impl TaoVideo {
         };
 
         let ket_qua = luu_file_video_json(&path_json.to_string(), &data);
+        let thong_bao = if ket_qua {
+            TranslationServer::singleton().translate("TAOVIDEO_SAVE_SUCCESS").to_string()
+        } else {
+            TranslationServer::singleton().translate("TAOVIDEO_SAVE_ERROR").to_string()
+        };
         self.hien_thong_bao(
-            if ket_qua {
-                "Đã lưu bài học video thành công."
-            } else {
-                "Lỗi không thể lưu file JSON bài học video!"
-            },
+            &thong_bao,
             if ket_qua {
                 "thanh_cong"
             } else {
@@ -475,10 +492,16 @@ impl TaoVideo {
 
             self.base_mut().call("load_va_phat_video", &[path_video.to_variant()]);
             godot_print!("Đã mở bài học từ file JSON: {}", path);
-            self.hien_thong_bao("Đã mở bài học video thành công.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOVIDEO_OPEN_SUCCESS").to_string(),
+                "thanh_cong",
+            );
             return true;
         }
-        self.hien_thong_bao("Không thể mở bài học video từ file JSON.", "loi");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOVIDEO_OPEN_ERROR").to_string(),
+            "loi",
+        );
         false
     }
 

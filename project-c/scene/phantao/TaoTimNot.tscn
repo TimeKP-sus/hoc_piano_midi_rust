@@ -100,7 +100,7 @@ theme_override_constants/separation = 14
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1642938572]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "🎹 TẠO BÀI HỌC TÌM & ĐÁNH NỐT TRÊN ĐÀN"
+text = "TAOTIM_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="NgheThu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=860727110]
@@ -109,7 +109,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "🔊 Nghe & Tô phím thử"
+text = "TAOTIM_PREVIEW"
 
 [node name="ChoiThuBai_Btn" type="Button" parent="ThanhTren/HBox" unique_id=674548884]
 custom_minimum_size = Vector2(170, 44)
@@ -117,7 +117,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "🎮 Chơi thử bài"
+text = "TAOTIM_PLAY_TEST"
 
 [node name="MoJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1717143907]
 custom_minimum_size = Vector2(130, 44)
@@ -125,7 +125,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "📂 Mở JSON"
+text = "TAOTIM_OPEN_JSON"
 
 [node name="LuuJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1920615056]
 custom_minimum_size = Vector2(140, 44)
@@ -133,7 +133,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "💾 Lưu JSON"
+text = "TAOTIM_SAVE_JSON"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=523432937]
 custom_minimum_size = Vector2(120, 44)
@@ -141,7 +141,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✖ Về Menu"
+text = "TAOTIM_BACK_MENU"
 
 [node name="KhungSoan" type="Panel" parent="." unique_id=892771445]
 layout_mode = 1
@@ -172,19 +172,19 @@ theme_override_constants/separation = 16
 [node name="NhanTen" type="Label" parent="KhungSoan/VBox/HangThongTin" unique_id=1477112468]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
-text = "Tên bài học:"
+text = "TAOTIM_LESSON_NAME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TenBai_Input" type="LineEdit" parent="KhungSoan/VBox/HangThongTin" unique_id=550125672]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "VD: Tìm hợp âm Đô trưởng và La thứ..."
+placeholder_text = "TAOTIM_LESSON_PLACEHOLDER"
 
 [node name="NhanNT" type="Label" parent="KhungSoan/VBox/HangThongTin" unique_id=1935530303]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
-text = "Người tạo:"
+text = "TAOTIM_CREATOR"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="NguoiTao_Input" type="LineEdit" parent="KhungSoan/VBox/HangThongTin" unique_id=149797454]
@@ -199,19 +199,19 @@ theme_override_constants/separation = 14
 [node name="NhanChuoi" type="Label" parent="KhungSoan/VBox/HangSoanCau" unique_id=1124711499]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
-text = "Chuỗi nốt:"
+text = "TAOTIM_NOTE_SEQUENCE"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="ChuoiNot_Input" type="LineEdit" parent="KhungSoan/VBox/HangSoanCau" unique_id=232315586]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Bấm phím trên đàn MIDI để thêm nốt/hợp âm (VD: 36_40_43 36 38)..."
+placeholder_text = "TAOTIM_NOTE_SEQUENCE_PLACEHOLDER"
 
 [node name="GopHopAm_Check" type="CheckButton" parent="KhungSoan/VBox/HangSoanCau" unique_id=358832380]
 layout_mode = 2
 button_pressed = true
-text = "Gộp hợp âm khi giữ phím (_)"
+text = "TAOTIM_MERGE_CHORDS"
 
 [node name="XoaCuoi_Btn" type="Button" parent="KhungSoan/VBox/HangSoanCau" unique_id=1019375728]
 custom_minimum_size = Vector2(130, 42)
@@ -219,7 +219,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "⌫ Xóa 1 nốt"
+text = "TAOTIM_DELETE_NOTE"
 
 [node name="HangGhiChu" type="HBoxContainer" parent="KhungSoan/VBox" unique_id=293758510]
 layout_mode = 2
@@ -228,14 +228,14 @@ theme_override_constants/separation = 14
 [node name="NhanGC" type="Label" parent="KhungSoan/VBox/HangGhiChu" unique_id=2086396095]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
-text = "Ghi chú bước:"
+text = "TAOTIM_STEP_NOTE"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="GhiChu_Input" type="LineEdit" parent="KhungSoan/VBox/HangGhiChu" unique_id=1454284531]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Hướng dẫn ngón tay hoặc vị trí phím cho bước này..."
+placeholder_text = "TAOTIM_STEP_PLACEHOLDER"
 
 [node name="ThemCau_Btn" type="Button" parent="KhungSoan/VBox/HangGhiChu" unique_id=1146286502]
 custom_minimum_size = Vector2(140, 42)
@@ -243,7 +243,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "➕ Thêm bước"
+text = "TAOTIM_ADD_STEP"
 
 [node name="CapNhatCau_Btn" type="Button" parent="KhungSoan/VBox/HangGhiChu" unique_id=1766206064]
 custom_minimum_size = Vector2(140, 42)
@@ -251,7 +251,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✎ Cập nhật"
+text = "TAOTIM_UPDATE"
 
 [node name="XoaCau_Btn" type="Button" parent="KhungSoan/VBox/HangGhiChu" unique_id=2009502841]
 custom_minimum_size = Vector2(130, 42)
@@ -259,7 +259,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "🗑 Xóa bước"
+text = "TAOTIM_DELETE_STEP"
 
 [node name="DanhSachCau" type="ItemList" parent="KhungSoan/VBox" unique_id=1860925128]
 layout_mode = 2
@@ -270,7 +270,7 @@ theme_override_font_sizes/font_size = 20
 layout_mode = 1
 
 [node name="HopThoaiLuuJson" type="FileDialog" parent="." unique_id=465159961]
-title = "Lưu bài Tìm & Đánh Nốt JSON"
+title = "TAOTIM_SAVE_FILE_TITLE"
 initial_position = 2
 size = Vector2i(750, 500)
 access = 2
@@ -278,10 +278,10 @@ root_subfolder = "bai_hoc/tim_not"
 filters = PackedStringArray("*.json ; Find Note Lesson JSON")
 
 [node name="HopThoaiMoJson" type="FileDialog" parent="." unique_id=1849150254]
-title = "Open a File"
+title = "TAOTIM_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
-ok_button_text = "Open"
+ok_button_text = "TAOTIM_OPEN"
 file_mode = 0
 access = 2
 root_subfolder = "bai_hoc/tim_not"

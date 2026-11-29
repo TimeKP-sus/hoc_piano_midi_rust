@@ -145,7 +145,7 @@ func _on_hop_thoai_mo_file_file_selected(path: String):
 	if mo_ban_ghi(path):
 		# Lấy tên file từ đường dẫn (ví dụ: "C:/abc/xyz.json" -> "xyz.json")
 		if lbl_ten_file:
-			lbl_ten_file.text = "🎵 Đang phát: " + path.get_file()
+			lbl_ten_file.text = tr("PHIMTUDO_NOW_PLAYING") % path.get_file()
 	cap_nhat_giao_dien_nut()
 
 func _on_hop_thoai_luu_file_file_selected(path: String):
@@ -157,8 +157,8 @@ func cap_nhat_giao_dien_nut():
 	btn_phat.disabled = (tt != 0)
 	btn_dung.disabled = (tt == 0)
 	
-	btn_ghi_am.text = "🔴 Đang ghi..." if tt == 1 else "⏺ Ghi âm"
-	btn_phat.text = "▶ Đang phát..." if tt == 2 else "▶ Phát lại"
+	btn_ghi_am.text = tr("PHIMTUDO_RECORDING") if tt == 1 else tr("PHIMTUDO_RECORD")
+	btn_phat.text = tr("PHIMTUDO_PLAYING") if tt == 2 else tr("PHIMTUDO_PLAYBACK")
 	
 	# --- CẬP NHẬT HIỂN THỊ TÊN FILE ---
 	# Chỉ hiện tên file (Label) khi trạng thái là 2 (Đang Phát)

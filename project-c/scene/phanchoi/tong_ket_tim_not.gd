@@ -53,11 +53,11 @@ func _on_choi_lai_button_down() -> void:
 func _on_hoc_tim_not_xong_het_bai() -> void:
 	nen_tong_ket.show()
 	if hoc_tim_not.che_do_choi_thu and ve_ds_btn:
-		ve_ds_btn.text = "⬅ Về tạo bài"
+		ve_ds_btn.text = tr("HOCTIM_BACK_TO_CREATE")
 
 	# Lấy thông tin cơ bản
-	ten.text = "Bài học: " + str(hoc_tim_not.get_ten_bai_hoc())
-	nguoi_tao.text = "Người tạo: " + str(hoc_tim_not.get_nguoi_tao())
+	ten.text = tr("HOCTIM_LESSON_VALUE") % str(hoc_tim_not.get_ten_bai_hoc())
+	nguoi_tao.text = tr("HOCTIM_CREATOR_VALUE") % str(hoc_tim_not.get_nguoi_tao())
 
 	# Lấy thống kê
 	var dung = hoc_tim_not.get_so_lan_dung()
@@ -66,23 +66,23 @@ func _on_hoc_tim_not_xong_het_bai() -> void:
 	var diem_so = hoc_tim_not.get_diem()
 	var ky_luc_cu = hoc_tim_not.get_diem_cu()
 
-	so_lan_dung.text = "✔ Đúng: " + str(dung)
-	so_lan_sai.text = "✖ Sai: " + str(sai)
-	so_lan_doan.text = "🎯 Số lần đánh: " + str(doan)
+	so_lan_dung.text = tr("HOCTIM_CORRECT_VALUE") % dung
+	so_lan_sai.text = tr("HOCTIM_INCORRECT_VALUE") % sai
+	so_lan_doan.text = tr("HOCTIM_GUESS_VALUE") % doan
 
 	# Hiển thị điểm và so sánh kỷ lục
-	diem_cu.text = "Điểm kỷ lục: " + str(ky_luc_cu)
+	diem_cu.text = tr("HOCTIM_RECORD_SCORE_VALUE") % ky_luc_cu
 	if diem_so > ky_luc_cu:
-		diem.text = "Tổng điểm: " + str(diem_so) + " (Kỷ lục mới!)"
+		diem.text = tr("HOCTIM_NEW_RECORD") % diem_so
 	else:
-		diem.text = "Tổng điểm: " + str(diem_so)
+		diem.text = tr("HOCTIM_TOTAL_SCORE_VALUE") % diem_so
 
 	# Tính % chính xác
 	var chinh_xac: float = 0.0
 	if doan > 0:
 		chinh_xac = (float(dung) / float(doan)) * 100.0
 		
-	do_chinh_xac.text = "Mức độ hoàn thành: %.2f%%" % chinh_xac
+	do_chinh_xac.text = tr("HOCTIM_COMPLETION_VALUE") % chinh_xac
 
 	# Hiển thị hạng (Grade) tương ứng với tỷ lệ chính xác
 	if chinh_xac >= 100.0:

@@ -19,7 +19,7 @@ var bai_hoc_panel: PackedScene = preload("res://scene/menu/bai_hoc_panel.tscn")
 func _ready() -> void:
 	# Bổ sung mục "Học qua Video" vào OptionButton nếu chưa có
 	if loc_loai_opt and loc_loai_opt.item_count == 5:
-		loc_loai_opt.add_item("🎬 Học qua Video", 5)
+		loc_loai_opt.add_item(tr("DANHSACH_MODE_VIDEO"), 5)
 
 	# Kết nối sự kiện cho các bộ lọc và nút quay lại
 	if loc_loai_opt:
@@ -44,7 +44,7 @@ func cat_nhat_danh_sach_chuong() -> void:
 	var ds = lay_danh_sach_chuong()
 	var chuong_all: ChuongButton = chuong_button.instantiate()
 	chuong_all.name = "all"
-	chuong_all.ten_chuong = "📚 Tất cả bài học"
+	chuong_all.ten_chuong = tr("DANHSACH_ALL_LESSONS")
 	danh_sach_chuong.add_child(chuong_all)
 
 	for i in ds:
@@ -73,7 +73,7 @@ func xoa_danh_sach_bai_hoc() -> void:
 func tao_the_bai_hoc(so_thu_tu: int, du_lieu: Dictionary) -> void:
 	var bh: BaiHocPanel = bai_hoc_panel.instantiate()
 	bh.so = str(so_thu_tu)
-	bh.ten = du_lieu.get("ten_bai_hoc", "Bài học chưa đặt tên")
+	bh.ten = du_lieu.get("ten_bai_hoc", tr("DANHSACH_UNNAMED_LESSON"))
 	bh.loai_bai_hoc = du_lieu.get("loai_bai_hoc", "")
 	bh.bai_hoc_path = du_lieu.get("duong_dan", "")
 	bh.nguoi_tao = du_lieu.get("nguoi_tao", "TimeKP")

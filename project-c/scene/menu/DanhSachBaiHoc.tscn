@@ -209,7 +209,7 @@ theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_quay_lai_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_quay_lai_hover")
-text = "◀  Menu chính"
+text = "DANHSACH_BACK"
 
 [node name="menu_tren" type="Panel" parent="." unique_id=628778533]
 layout_mode = 1
@@ -233,7 +233,7 @@ theme_override_fonts/font = ExtResource("3_irrk0")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_o_tim_kiem")
 theme_override_styles/focus = SubResource("StyleBoxFlat_o_tim_kiem_focus")
-placeholder_text = "🔍 Nhập tên bài học để tìm kiếm..."
+placeholder_text = "DANHSACH_SEARCH"
 
 [node name="BoLoc" type="HBoxContainer" parent="menu_tren" unique_id=125678211]
 layout_mode = 1
@@ -247,7 +247,7 @@ alignment = 2
 
 [node name="NhanLoai" type="Label" parent="menu_tren/BoLoc" unique_id=132743802]
 layout_mode = 2
-text = "Chế độ:"
+text = "DANHSACH_MODE"
 label_settings = SubResource("LabelSettings_nhan_loc")
 
 [node name="LocLoaiBai_Option" type="OptionButton" parent="menu_tren/BoLoc" unique_id=1245596425]
@@ -261,20 +261,20 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_o_tim_kiem_focus")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
 selected = 0
 item_count = 5
-popup/item_0/text = "Tất cả chế độ"
+popup/item_0/text = "DANHSACH_MODE_ALL"
 popup/item_0/id = 0
-popup/item_1/text = "🎼 Chơi Sheet nhạc"
+popup/item_1/text = "DANHSACH_MODE_SHEET"
 popup/item_1/id = 1
-popup/item_2/text = "🎯 Luyện tập theo đoạn"
+popup/item_2/text = "DANHSACH_MODE_PRACTICE"
 popup/item_2/id = 2
-popup/item_3/text = "👂 Nghe và đoán nốt"
+popup/item_3/text = "DANHSACH_MODE_LISTEN"
 popup/item_3/id = 3
-popup/item_4/text = "🎹 Tìm nốt trên đàn"
+popup/item_4/text = "DANHSACH_MODE_FIND"
 popup/item_4/id = 4
 
 [node name="NhanSapXep" type="Label" parent="menu_tren/BoLoc" unique_id=1829024166]
 layout_mode = 2
-text = "Sắp xếp:"
+text = "DANHSACH_SORT"
 label_settings = SubResource("LabelSettings_nhan_loc")
 
 [node name="SapXep_Option" type="OptionButton" parent="menu_tren/BoLoc" unique_id=595848015]
@@ -288,11 +288,11 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_o_tim_kiem_focus")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
 selected = 0
 item_count = 3
-popup/item_0/text = "Thứ tự mặc định"
+popup/item_0/text = "DANHSACH_SORT_DEFAULT"
 popup/item_0/id = 0
-popup/item_1/text = "Tên: A → Z"
+popup/item_1/text = "DANHSACH_SORT_AZ"
 popup/item_1/id = 1
-popup/item_2/text = "Tên: Z → A"
+popup/item_2/text = "DANHSACH_SORT_ZA"
 popup/item_2/id = 2
 
 [node name="DatLaiLoc_Btn" type="Button" parent="menu_tren/BoLoc" unique_id=1352547725]
@@ -304,7 +304,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_nut_loc")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
-text = "↺ Đặt lại"
+text = "DANHSACH_RESET_FILTERS"
 
 [node name="menu_trai" type="Panel" parent="." unique_id=677898717]
 layout_mode = 1
@@ -322,7 +322,7 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 48.0
 grow_horizontal = 2
-text = "📚 DANH MỤC CHƯƠNG"
+text = "DANHSACH_CHAPTERS_TITLE"
 label_settings = SubResource("LabelSettings_tieu_de_cot")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -371,7 +371,7 @@ offset_top = 14.0
 offset_right = -18.0
 offset_bottom = 48.0
 grow_horizontal = 2
-text = "📚 Tất cả bài học"
+text = "DANHSACH_ALL_LESSONS"
 label_settings = SubResource("LabelSettings_tieu_de_cot")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -413,7 +413,7 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 48.0
 grow_horizontal = 2
-text = "ℹ CHI TIẾT BÀI HỌC"
+text = "DANHSACH_DETAILS_TITLE"
 label_settings = SubResource("LabelSettings_tieu_de_cot")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -434,6 +434,6 @@ theme_override_fonts/normal_font = ExtResource("3_irrk0")
 theme_override_font_sizes/normal_font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_khung_thong_tin")
 bbcode_enabled = true
-text = "Hãy di chuột hoặc chọn một bài học ở danh sách bên trái để xem thông tin chi tiết."
+text = "DANHSACH_DETAILS_HINT"
 
 [connection signal="text_changed" from="menu_tren/tim_kiem" to="." method="_on_tim_kiem_text_changed"]

@@ -28,23 +28,23 @@ const PATH_TIM_NOT = "res://scene/phanchoi/HocTimNot.tscn"
 func lay_ten_che_do_hien_thi() -> String:
 	match loai_bai_hoc:
 		"choi_sheet":
-			return "🎼 Chơi Nhạc"
+			return tr("BAIHOC_MODE_SHEET")
 		"tap_luyen_sheet", "luyen_tap_sheet":
-			return "🎯 Luyện Tập"
+			return tr("BAIHOC_MODE_PRACTICE")
 		"nghe_va_doan_not":
-			return "👂 Đoán Nốt"
+			return tr("BAIHOC_MODE_LISTEN")
 		"tim_not":
-			return "🎹 Tìm nốt"
+			return tr("BAIHOC_MODE_FIND")
 		"xem_video":
-			return "🎬 Video"
+			return tr("BAIHOC_MODE_VIDEO")
 		_:
-			return "📌 Khác"
+			return tr("BAIHOC_MODE_OTHER")
 
 
 func _ready() -> void:
 	so_label.text = so
 	ten_label.text = ten
-	nguoi_tao_label.text = "👤 Tác giả: " + (nguoi_tao if not nguoi_tao.is_empty() else "TimeKP")
+	nguoi_tao_label.text = tr("BAIHOC_AUTHOR") % (nguoi_tao if not nguoi_tao.is_empty() else "TimeKP")
 	loai_bai_label.text = lay_ten_che_do_hien_thi()
 
 	cap_nhat_du_lieu_lich_su()
@@ -67,12 +67,12 @@ func cap_nhat_du_lieu_lich_su() -> void:
 	if ket_qua_label:
 		if so_lan_choi > 0:
 			if loai_bai_hoc == "xem_video":
-				ket_qua_label.text = "✅ Đã xem 🎯 %.0f%%" % ti_le_hoan_thanh
+				ket_qua_label.text = tr("BAIHOC_WATCHED_PROGRESS") % ti_le_hoan_thanh
 			else:
-				ket_qua_label.text = "🎯 %.0f%%" % [ ti_le_hoan_thanh]
+				ket_qua_label.text = tr("BAIHOC_PROGRESS") % [ti_le_hoan_thanh]
 			ket_qua_label.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		else:
-			ket_qua_label.text = "🎯 0%"
+			ket_qua_label.text = tr("BAIHOC_PROGRESS_ZERO")
 			ket_qua_label.modulate = Color(0.75, 0.85, 0.95, 0.85)
 
 
@@ -119,21 +119,21 @@ func _on_mouse_entered() -> void:
 	var ten_loai_bai = lay_ten_che_do_hien_thi()
 	var tac_gia_hien_thi = nguoi_tao if not nguoi_tao.is_empty() else "TimeKP"
 	var trang_thai_str = (
-		"[color=#51cf66]Đã chơi (%d lần)[/color]" % so_lan_choi
+		tr("BAIHOC_PLAYED_STATUS") % so_lan_choi
 		if so_lan_choi > 0
-		else "[color=#adb5bd]Chưa từng chơi[/color]"
+		else tr("BAIHOC_NEVER_PLAYED")
 	)
 
 	var bbcode_text = ""
 	bbcode_text += "[center][font_size=26][b][color=#ffe066]%s[/color][/b][/font_size][/center]\n\n" % ten
-	bbcode_text += "[b]• Bài số:[/b] [color=#ffffff]%s[/color]\n\n" % so
-	bbcode_text += "[b]• Chế độ học:[/b]\n  [color=#66d9ff]%s[/color]\n\n" % ten_loai_bai
-	bbcode_text += "[b]• Người biên soạn:[/b]\n  [color=#8ce99a]%s[/color]\n\n" % tac_gia_hien_thi
-	bbcode_text += "[b]• Thành tích cá nhân:[/b]\n"
-	bbcode_text += "  - Trạng thái: %s\n" % trang_thai_str
-	bbcode_text += "  - Điểm cao nhất: [color=#ffd43b][b]%d điểm[/b][/color]\n" % diem_cao_nhat
-	bbcode_text += "  - Hoàn thành: [color=#63e6be][b]%.1f%%[/b][/color] (Hạng: [b]%s[/b])\n\n" % [ti_le_hoan_thanh, hang_tot_nhat]
-	bbcode_text += "[color=#a5d8ff][font_size=15][i]📁 Tệp dữ liệu:\n%s[/i][/font_size][/color]" % bai_hoc_path
+	bbcode_text += tr("BAIHOC_DETAIL_NUMBER").replace("\\n", "\n") % so
+	bbcode_text += tr("BAIHOC_DETAIL_MODE").replace("\\n", "\n") % ten_loai_bai
+	bbcode_text += tr("BAIHOC_DETAIL_AUTHOR").replace("\\n", "\n") % tac_gia_hien_thi
+	bbcode_text += tr("BAIHOC_DETAIL_RECORDS").replace("\\n", "\n")
+	bbcode_text += tr("BAIHOC_DETAIL_STATUS").replace("\\n", "\n") % trang_thai_str
+	bbcode_text += tr("BAIHOC_DETAIL_HIGH_SCORE").replace("\\n", "\n") % diem_cao_nhat
+	bbcode_text += tr("BAIHOC_DETAIL_COMPLETION").replace("\\n", "\n") % [ti_le_hoan_thanh, hang_tot_nhat]
+	bbcode_text += tr("BAIHOC_DETAIL_DATA_FILE").replace("\\n", "\n") % bai_hoc_path
 
 	if thong_tin_label:
 		thong_tin_label.text = bbcode_text

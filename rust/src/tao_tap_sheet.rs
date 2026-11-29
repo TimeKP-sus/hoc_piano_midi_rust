@@ -14,6 +14,7 @@ use godot::{
         PackedScene,
         ProjectSettings,
         SpinBox,
+        TranslationServer,
     }, obj::{ Base, Gd, WithBaseField }, prelude::{ GodotClass, godot_api }, tools::load,
 };
 
@@ -266,7 +267,11 @@ impl TaoTapLuyenSheet {
                 .base_mut()
                 .try_get_node_as::<Button>("KhungChinh/VBox/HangGhiChu/ThemGhiChu_Btn")
         {
-            btn.set_text(if bat { "✎ Lưu sửa nhắc" } else { "➕ Thêm nhắc" });
+            btn.set_text(
+                &TranslationServer::singleton()
+                    .translate(if bat { "TAOTAP_SAVE_NOTE_EDIT" } else { "TAOTAP_ADD_NOTE" })
+                    .to_string(),
+            );
         }
     }
 
@@ -296,15 +301,15 @@ impl TaoTapLuyenSheet {
             }
             bpm_goc = sheet.bpm;
 
-            format!(
-                "🎼 Bài gốc: {} | Tác giả: {} | BPM gốc: {:.0} | Tổng độ dài: {:.2} nhịp",
-                sheet.ten_bai_hat,
-                sheet.tac_gia,
-                sheet.bpm,
-                max_nhip
-            )
+            let template = TranslationServer::singleton().translate("TAOTAP_SOURCE_SHEET_INFO").to_string();
+            template
+                .replacen("%s", &sheet.ten_bai_hat, 1)
+                .replacen("%s", &sheet.tac_gia, 1)
+                .replace("%.0f", &format!("{:.0}", sheet.bpm))
+                .replace("%.2f", &format!("{:.2}", max_nhip))
         } else {
-            format!("⚠ Không đọc được thông tin Sheet tại: {}", p_str)
+            let template = TranslationServer::singleton().translate("TAOTAP_SOURCE_SHEET_ERROR").to_string();
+            template.replace("%s", &p_str)
         };
 
         if
@@ -362,7 +367,8 @@ impl TaoTapLuyenSheet {
         {
             list.clear();
             for (idx, (_, k, v)) in danh_sach.iter().enumerate() {
-                list.add_item(&format!("Nhịp {}  ➔  {}", k, v));
+                let template = TranslationServer::singleton().translate("TAOTAP_NOTE_ENTRY").to_string();
+                list.add_item(&template.replacen("%s", k, 1).replacen("%s", v, 1));
                 list.set_item_metadata(idx as i32, &Variant::from(GString::from(k.clone())));
             }
         }
@@ -549,8 +555,13 @@ impl TaoTapLuyenSheet {
             cac_ghi_chu: self.cac_ghi_chu.clone(),
         };
         let ket_qua = luu_file_luyen_tap(&path.to_string(), &data);
+        let thong_bao = if ket_qua {
+            TranslationServer::singleton().translate("TAOTAP_SAVE_SUCCESS").to_string()
+        } else {
+            TranslationServer::singleton().translate("TAOTAP_SAVE_ERROR").to_string()
+        };
         self.hien_thong_bao(
-            if ket_qua { "Đã lưu bài luyện tập." } else { "Không thể lưu bài luyện tập." },
+            &thong_bao,
             if ket_qua { "thanh_cong" } else { "loi" },
         );
         ket_qua
@@ -592,10 +603,16 @@ impl TaoTapLuyenSheet {
                 self.base_mut().call("cap_nhat_thong_tin_giao_dien", &[]);
             }
             self.base_mut().emit_signal("mo_file", &[]);
-            self.hien_thong_bao("Đã mở bài luyện tập thành công.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAOTAP_OPEN_SUCCESS").to_string(),
+                "thanh_cong",
+            );
             return true;
         }
-        self.hien_thong_bao("Không thể mở bài luyện tập từ file JSON.", "loi");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAOTAP_OPEN_ERROR").to_string(),
+            "loi",
+        );
         false
     }
 

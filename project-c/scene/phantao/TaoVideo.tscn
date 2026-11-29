@@ -127,7 +127,7 @@ alignment = 1
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=316659975]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "🎬 TRÌNH TẠO BÀI HỌC VIDEO"
+text = "TAOVIDEO_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="MoJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=243535048]
@@ -138,7 +138,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "📂 Mở JSON"
+text = "TAOVIDEO_OPEN_JSON"
 
 [node name="LuuJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=84139466]
 custom_minimum_size = Vector2(150, 48)
@@ -148,7 +148,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "💾 Lưu JSON"
+text = "TAOVIDEO_SAVE_JSON"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1639265050]
 custom_minimum_size = Vector2(130, 48)
@@ -158,7 +158,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✖ Về Menu"
+text = "TAOVIDEO_BACK_MENU"
 
 [node name="KhungVideo" type="Panel" parent="." unique_id=1679309206]
 layout_mode = 1
@@ -243,26 +243,26 @@ theme_override_constants/separation = 12
 [node name="NhanTen" type="Label" parent="KhungChinh/VBox/HangTen" unique_id=1044401171]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
-text = "Tên bài:"
+text = "TAOVIDEO_LESSON_NAME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TenBai_Input" type="LineEdit" parent="KhungChinh/VBox/HangTen" unique_id=925317462]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "VD: Rải ngón tay trái..."
+placeholder_text = "TAOVIDEO_LESSON_PLACEHOLDER"
 
 [node name="NhanTG" type="Label" parent="KhungChinh/VBox/HangTen" unique_id=1338190141]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-text = "Tác giả:"
+text = "TAOVIDEO_AUTHOR"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="NguoiTao_Input" type="LineEdit" parent="KhungChinh/VBox/HangTen" unique_id=510008860]
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
 text = "timekp"
-placeholder_text = "Người tạo..."
+placeholder_text = "TAOVIDEO_CREATOR_PLACEHOLDER"
 
 [node name="HangVideo" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=601266088]
 layout_mode = 2
@@ -271,14 +271,14 @@ theme_override_constants/separation = 12
 [node name="NhanVideo" type="Label" parent="KhungChinh/VBox/HangVideo" unique_id=840916073]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
-text = "File Video:"
+text = "TAOVIDEO_VIDEO_FILE"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DuongDanVideo_Input" type="LineEdit" parent="KhungChinh/VBox/HangVideo" unique_id=1026030363]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Đường dẫn video..."
+placeholder_text = "TAOVIDEO_VIDEO_PATH_PLACEHOLDER"
 
 [node name="ChonVideo_Btn" type="Button" parent="KhungChinh/VBox/HangVideo" unique_id=670315394]
 custom_minimum_size = Vector2(140, 44)
@@ -286,7 +286,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "📁 Chọn Video"
+text = "TAOVIDEO_SELECT_VIDEO"
 
 [node name="HangThemMoc" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=498112284]
 layout_mode = 2
@@ -295,7 +295,7 @@ theme_override_constants/separation = 12
 [node name="NhanMoc" type="Label" parent="KhungChinh/VBox/HangThemMoc" unique_id=1605894116]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
-text = "Mốc (s):"
+text = "TAOVIDEO_TIMESTAMP"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="ThoiGian_Spin" type="SpinBox" parent="KhungChinh/VBox/HangThemMoc" unique_id=1595939315]
@@ -308,7 +308,7 @@ suffix = "s"
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "Tiêu đề mốc..."
+placeholder_text = "TAOVIDEO_TIMESTAMP_TITLE_PLACEHOLDER"
 
 [node name="ThemMoc_Btn" type="Button" parent="KhungChinh/VBox/HangThemMoc" unique_id=1174815271]
 custom_minimum_size = Vector2(120, 44)
@@ -316,7 +316,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "➕ Thêm"
+text = "TAOVIDEO_ADD"
 
 [node name="XoaMoc_Btn" type="Button" parent="KhungChinh/VBox/HangThemMoc" unique_id=355574961]
 custom_minimum_size = Vector2(100, 44)
@@ -324,11 +324,11 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "🗑 Xóa"
+text = "TAOVIDEO_DELETE"
 
 [node name="NhanDS" type="Label" parent="KhungChinh/VBox" unique_id=474969989]
 layout_mode = 2
-text = "Danh sách các mốc thời gian trong bài học:"
+text = "TAOVIDEO_TIMESTAMPS"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DanhSachMoc" type="ItemList" parent="KhungChinh/VBox" unique_id=123114044]
@@ -338,16 +338,16 @@ theme_override_font_sizes/font_size = 20
 
 [node name="HopThoaiChonVideo" type="FileDialog" parent="." unique_id=791147683]
 oversampling_override = 1.0
-title = "Open a File"
+title = "TAOVIDEO_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
-ok_button_text = "Open"
+ok_button_text = "TAOVIDEO_OPEN"
 file_mode = 0
 access = 2
 filters = PackedStringArray("*.mp4, *.ogv, *.webm ; Video Files")
 
 [node name="HopThoaiLuuJson" type="FileDialog" parent="." unique_id=1536522516]
-title = "Lưu bài học Video JSON"
+title = "TAOVIDEO_SAVE_FILE_TITLE"
 initial_position = 2
 size = Vector2i(750, 500)
 file_mode = 4
@@ -355,10 +355,10 @@ access = 2
 filters = PackedStringArray("*.json ; Video Lesson JSON")
 
 [node name="HopThoaiMoJson" type="FileDialog" parent="." unique_id=29552521]
-title = "Open a File"
+title = "TAOVIDEO_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
-ok_button_text = "Open"
+ok_button_text = "TAOVIDEO_OPEN"
 file_mode = 0
 access = 2
 filters = PackedStringArray("*.json ; Video Lesson JSON")

@@ -3,7 +3,7 @@ use godot::{
     classes::{
         AudioServer, Button, CheckButton, ConfirmationDialog, Control, DisplayServer, Engine,
         HBoxContainer, HSlider, IControl, InputEvent, InputEventKey, Label, OptionButton, Os,
-        Panel, VBoxContainer, control::SizeFlags,
+        Panel, TranslationServer, VBoxContainer, control::SizeFlags,
     },
     global::Key,
     obj::{Base, EngineEnum, Gd, NewAlloc, WithBaseField},
@@ -14,6 +14,7 @@ use crate::du_lieu_lich_su::DuLieuLichSu;
 use crate::du_lieu_nguoi_dung::{CaiDatGameJson, duong_dan_cai_dat};
 
 const DANH_SACH_FPS: [i32; 6] = [0, 60, 90,120, 144, 240];
+const DANH_SACH_NGON_NGU: [&str; 2] = ["vi", "en"];
 
 #[derive(GodotClass)]
 #[class(base = Control)]
@@ -263,6 +264,28 @@ impl ManHinhCaiDat {
         self.cai_dat.hien_thi_fps
     }
 
+    #[func]
+    pub fn set_ngon_ngu(&mut self, ma_ngon_ngu: GString) {
+        let ma = ma_ngon_ngu.to_string();
+        let idx = DANH_SACH_NGON_NGU.iter().position(|&x| x == ma).unwrap_or(0);
+        self.cai_dat.ngon_ngu = DANH_SACH_NGON_NGU[idx].to_string();
+        if let Some(mut opt) = self.base_mut().try_get_node_as::<OptionButton>(
+            "KhungChinh/HBox/CotDoHoa/VBox/HangNgonNgu/NgonNgu_Option",
+        ) {
+            opt.select(idx as i32);
+        }
+    }
+
+    #[func]
+    pub fn get_ngon_ngu(&self) -> GString {
+        GString::from(&self.cai_dat.ngon_ngu)
+    }
+
+    #[func]
+    pub fn doc_ngon_ngu_luu(&self) -> GString {
+        GString::from(CaiDatGameJson::doc_cai_dat().ngon_ngu)
+    }
+
     // ==================== ÁP DỤNG CÀI ĐẶT VÀO ENGINE ====================
     #[func]
     pub fn ap_dung_cai_dat_he_thong(&mut self) {
@@ -288,6 +311,9 @@ impl ManHinhCaiDat {
                 }
             }
         }
+
+        // 5. Áp dụng ngôn ngữ hiển thị
+        TranslationServer::singleton().set_locale(&self.cai_dat.ngon_ngu);
     }
 
     #[func]
@@ -304,6 +330,7 @@ impl ManHinhCaiDat {
         self.set_gioi_han_fps(cfg.gioi_han_fps);
         self.set_do_phan_giai_idx(cfg.do_phan_giai_idx);
         self.set_hien_thi_fps(cfg.hien_thi_fps);
+        self.set_ngon_ngu(GString::from(&cfg.ngon_ngu));
     }
 
     #[func]
@@ -319,11 +346,20 @@ impl ManHinhCaiDat {
         {
             if ok {
                 lbl.set_text(&format!(
-                    "✔ Đã lưu & áp dụng thành công vào: {} (Tốc độ: {:.2}x | Độ trễ: {:.0}ms)",
-                    duong_dan_cai_dat(), toc_do_choi, do_tre_phim_ms
+                    "{} {} ({}: {:.2}x | {}: {:.0}ms)",
+                    TranslationServer::singleton().translate("CAIDAT_SAVED").to_string(),
+                    duong_dan_cai_dat(),
+                    TranslationServer::singleton().translate("CAIDAT_SPEED").to_string(),
+                    toc_do_choi,
+                    TranslationServer::singleton().translate("CAIDAT_DELAY").to_string(),
+                    do_tre_phim_ms
                 ));
             } else {
-                lbl.set_text("❌ Lỗi: Không thể lưu file cài đặt!");
+                lbl.set_text(
+                    &TranslationServer::singleton()
+                        .translate("CAIDAT_SAVE_ERROR")
+                        .to_string(),
+                );
             }
         }
         ok
@@ -340,11 +376,15 @@ impl ManHinhCaiDat {
     pub fn lay_thong_tin_co_ban(&self) -> GString {
         let (w, h) = self.cai_dat.lay_kich_thuoc_cua_so();
         GString::from(format!(
-            "Tốc độ: {:.2}x | Độ trễ: {:.0}ms | Màn hình: {}x{} | FPS tối đa: {}",
+            "{}: {:.2}x | {}: {:.0}ms | {}: {}x{} | {}: {}",
+            TranslationServer::singleton().translate("CAIDAT_SPEED").to_string(),
             self.cai_dat.toc_do_choi,
+            TranslationServer::singleton().translate("CAIDAT_DELAY").to_string(),
             self.cai_dat.do_tre_phim_ms,
+            TranslationServer::singleton().translate("CAIDAT_DISPLAY").to_string(),
             w,
             h,
+            TranslationServer::singleton().translate("CAIDAT_MAX_FPS").to_string(),
             self.cai_dat.gioi_han_fps
         ))
     }
@@ -395,6 +435,12 @@ impl ManHinhCaiDat {
         self.cai_dat.gioi_han_fps = DANH_SACH_FPS.get(idx as usize).copied().unwrap_or(60);
     }
     #[func]
+    fn _khi_chon_ngon_ngu(&mut self, idx: i64) {
+        let ma = DANH_SACH_NGON_NGU.get(idx as usize).copied().unwrap_or("vi");
+        self.cai_dat.ngon_ngu = ma.to_string();
+        TranslationServer::singleton().set_locale(ma);
+    }
+    #[func]
     fn _ve_menu_chinh(&mut self) {
         if let Some(mut tree) = self.base().get_tree() {
             tree.change_scene_to_file("res://scene/menu/MenuChinh.tscn");
@@ -431,11 +477,15 @@ impl ManHinhCaiDat {
             let mut nut_gan = Button::new_alloc();
             nut_gan.set_custom_minimum_size(godot::builtin::Vector2::new(200.0, 38.0));
             let text_nut = if dang_cho == Some(so_phim) {
-                "Nhấn phím bất kỳ...".to_string()
+                TranslationServer::singleton()
+                    .translate("CAIDAT_PRESS_ANY_KEY")
+                    .to_string()
             } else if let Some(&keycode) = ban_do.get(&so_phim) {
                 Os::singleton().get_keycode_string(Key::from_ord(keycode as i32)).to_string()
             } else {
-                "— Chưa gắn —".to_string()
+                TranslationServer::singleton()
+                    .translate("CAIDAT_UNBOUND_KEY")
+                    .to_string()
             };
             nut_gan.set_text(&text_nut);
             nut_gan.connect(
@@ -531,9 +581,17 @@ impl ManHinhCaiDat {
             .try_get_node_as::<Label>("KhungChinh/TrangThai_Label")
         {
             if ok {
-                lbl.set_text("✔ Đã xóa toàn bộ lịch sử học tập và đặt lại thành tích.");
+                lbl.set_text(
+                    &TranslationServer::singleton()
+                        .translate("CAIDAT_HISTORY_DELETED")
+                        .to_string(),
+                );
             } else {
-                lbl.set_text("❌ Lỗi: Không thể xóa file lịch sử học tập!");
+                lbl.set_text(
+                    &TranslationServer::singleton()
+                        .translate("CAIDAT_HISTORY_DELETE_ERROR")
+                        .to_string(),
+                );
             }
         }
     }
@@ -679,6 +737,14 @@ impl IControl for ManHinhCaiDat {
             opt.connect(
                 "item_selected",
                 &Callable::from_object_method(&obj, "_khi_chon_fps"),
+            );
+        }
+        if let Some(mut opt) = self.base_mut().try_get_node_as::<OptionButton>(
+            "KhungChinh/HBox/CotDoHoa/VBox/HangNgonNgu/NgonNgu_Option",
+        ) {
+            opt.connect(
+                "item_selected",
+                &Callable::from_object_method(&obj, "_khi_chon_ngon_ngu"),
             );
         }
 

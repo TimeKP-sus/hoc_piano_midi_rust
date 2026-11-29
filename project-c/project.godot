@@ -40,6 +40,10 @@ common/snap_controls_to_pixels=false
 theme/default_font_hinting=0
 theme/default_font_subpixel_positioning=0
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://ngon_ngu/dich.vi.translation", "res://ngon_ngu/dich.en.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

@@ -269,7 +269,7 @@ anchor_bottom = 0.143
 offset_left = 27.0
 offset_right = -5.3759766
 offset_bottom = -0.11201477
-text = "Tên bài học"
+text = "HOCVIDEO_LESSON_NAME"
 label_settings = SubResource("LabelSettings_mkm1g")
 vertical_alignment = 1
 
@@ -282,7 +282,7 @@ offset_left = 27.0
 offset_top = 86.0
 offset_right = -5.3759766
 offset_bottom = 30.887985
-text = "Người tạo"
+text = "HOCVIDEO_CREATOR"
 label_settings = SubResource("LabelSettings_l8i2y")
 vertical_alignment = 1
 
@@ -336,7 +336,7 @@ offset_left = 1846.0
 offset_top = 1008.0
 offset_right = 1915.8462
 offset_bottom = 1039.0
-text = "Menu"
+text = "HOCVIDEO_MENU"
 
 [node name="panel_menu" type="Panel" parent="." unique_id=130078151]
 visible = false
@@ -370,7 +370,7 @@ theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_hoan_thanh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hoan_thanh_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hoan_thanh_hover")
-text = "✔  Hoàn thành bài học"
+text = "HOCVIDEO_COMPLETE"
 
 [node name="NutMenu" type="Control" parent="." unique_id=52198437]
 z_index = 40
@@ -410,7 +410,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "⏯ Phát / Tạm dừng"
+text = "HOCVIDEO_PLAY_PAUSE"
 
 [node name="quay_lai" parent="NutMenu/Menu" unique_id=1391915915 instance=ExtResource("3_btn1")]
 layout_mode = 0
@@ -426,7 +426,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
-text = "📚 Danh sách bài học"
+text = "HOCVIDEO_LESSON_LIST"
 loai_nut = "them moi"
 metadata/_edit_pinned_properties_ = [&"loai_nut"]
 

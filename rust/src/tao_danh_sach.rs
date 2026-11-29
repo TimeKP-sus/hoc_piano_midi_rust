@@ -4,7 +4,7 @@ use godot::{
     builtin::{Callable, GString, Variant},
     classes::{
         Button, Control, DirAccess, FileAccess, FileDialog, IControl, ItemList, LineEdit,
-        OptionButton, ProjectSettings,
+        OptionButton, ProjectSettings, TranslationServer,
     },
     obj::{Base, WithBaseField},
     prelude::{godot_api, GodotClass},
@@ -257,7 +257,10 @@ impl TaoDanhSach {
         }
         self.cap_nhat_ui_chuong();
         if so_bai_them > 0 {
-            self.hien_thong_bao("Đã thêm bài học vào chương.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAODANHSACH_LESSON_ADDED").to_string(),
+                "thanh_cong",
+            );
         }
     }
 
@@ -424,12 +427,13 @@ impl TaoDanhSach {
             bai_hoc: self.bai_trong_chuong.clone(),
         };
         let ket_qua: bool = luu_file_chuong_json(&path.to_string(), &data);
+        let thong_bao = if ket_qua {
+            TranslationServer::singleton().translate("TAODANHSACH_SAVE_SUCCESS").to_string()
+        } else {
+            TranslationServer::singleton().translate("TAODANHSACH_SAVE_ERROR").to_string()
+        };
         self.hien_thong_bao(
-            if ket_qua {
-                "Đã lưu danh sách chương thành công."
-            } else {
-                "Không thể lưu danh sách chương."
-            },
+            &thong_bao,
             if ket_qua { "thanh_cong" } else { "loi" },
         );
         ket_qua
@@ -442,10 +446,16 @@ impl TaoDanhSach {
             self.bai_trong_chuong = data.bai_hoc;
             self.set_che_do_sua(false);
             self.cap_nhat_ui_chuong();
-            self.hien_thong_bao("Đã mở danh sách chương thành công.", "thanh_cong");
+            self.hien_thong_bao(
+                &TranslationServer::singleton().translate("TAODANHSACH_OPEN_SUCCESS").to_string(),
+                "thanh_cong",
+            );
             return true;
         }
-        self.hien_thong_bao("Không thể mở file danh sách chương.", "loi");
+        self.hien_thong_bao(
+            &TranslationServer::singleton().translate("TAODANHSACH_OPEN_ERROR").to_string(),
+            "loi",
+        );
         false
     }
 

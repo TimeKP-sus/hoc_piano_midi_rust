@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ct21o8hutpa5"
+
+[deps]
+
+files=["res://ngon_ngu/dich.vi.translation", "res://ngon_ngu/dich.en.translation"]
+
+source_file="res://ngon_ngu/dich.csv"
+dest_files=["res://ngon_ngu/dich.vi.translation", "res://ngon_ngu/dich.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

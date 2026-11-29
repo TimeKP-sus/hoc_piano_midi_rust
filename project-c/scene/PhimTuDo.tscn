@@ -149,7 +149,7 @@ metadata/_edit_use_anchors_ = true
 [node name="TieuDe" type="Label" parent="ThanhThongTin/HBox" unique_id=545074159]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "🎹 CHẾ ĐỘ CHƠI TỰ DO (FREE PLAY)"
+text = "PHIMTUDO_TITLE"
 label_settings = SubResource("LabelSettings_title")
 vertical_alignment = 1
 
@@ -160,7 +160,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-text = "📂 Mở"
+text = "PHIMTUDO_OPEN"
 
 [node name="LuuFile_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=409876789]
 custom_minimum_size = Vector2(110, 46)
@@ -169,7 +169,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-text = "💾 Lưu"
+text = "PHIMTUDO_SAVE"
 
 [node name="GhiAm_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1220161293]
 custom_minimum_size = Vector2(150, 46)
@@ -178,7 +178,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-text = "⏺ Ghi âm"
+text = "PHIMTUDO_RECORD"
 
 [node name="Dung_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=502239572]
 custom_minimum_size = Vector2(120, 46)
@@ -190,7 +190,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 disabled = true
-text = "⏹ Dừng"
+text = "PHIMTUDO_STOP"
 
 [node name="Phat_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=621608894]
 custom_minimum_size = Vector2(150, 46)
@@ -199,7 +199,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "▶ Phát lại"
+text = "PHIMTUDO_PLAYBACK"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1751801296]
 custom_minimum_size = Vector2(140, 46)
@@ -210,7 +210,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-text = "✖ Về Menu"
+text = "PHIMTUDO_BACK_MENU"
 
 [node name="TenFilePhatLai_Label" type="Label" parent="." unique_id=84067417]
 visible = false
@@ -220,13 +220,13 @@ anchor_right = 1.0
 offset_top = 85.0
 offset_bottom = 120.0
 grow_horizontal = 2
-text = "🎵 Đang phát: abc.json"
+text = "PHIMTUDO_NOW_PLAYING_DEFAULT"
 label_settings = SubResource("LabelSettings_filename")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HopThoaiLuuFile" type="FileDialog" parent="." unique_id=5396781]
-title = "Lưu bản ghi"
+title = "PHIMTUDO_SAVE_RECORDING"
 initial_position = 2
 size = Vector2i(750, 500)
 access = 2
@@ -234,7 +234,7 @@ root_subfolder = "ban_ghi"
 filters = PackedStringArray("*.json ; JSON Files")
 
 [node name="HopThoaiMoFile" type="FileDialog" parent="." unique_id=601002248]
-title = "Open a File"
+title = "PHIMTUDO_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
 file_mode = 0

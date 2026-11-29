@@ -61,11 +61,11 @@ func _on_ve_ds_button_down() -> void:
 func _on_quan_ly_sheet_bai_hat_ket_thuc() -> void:
 	nen_tong_ket.show()
 	if choi_sheet.che_do_choi_thu and ve_ds_btn:
-		ve_ds_btn.text = "⬅ Về tạo bài"
+		ve_ds_btn.text = tr("CHOISHEET_BACK_TO_CREATE")
 
 	ten.text = quan_ly_sheet.get_ten_bai_hat()
-	tac_gia.text = "Tác giả: " + quan_ly_sheet.get_tac_gia()
-	nguoi_tao.text = "Người tạo: " + quan_ly_sheet.get_nguoi_tao_sheet()
+	tac_gia.text = tr("CHOISHEET_AUTHOR_VALUE") % quan_ly_sheet.get_tac_gia()
+	nguoi_tao.text = tr("CHOISHEET_CREATOR_VALUE") % quan_ly_sheet.get_nguoi_tao_sheet()
 
 	var so_tot = choi_sheet.get_so_phim_tot()
 	var so_kha = choi_sheet.get_so_phim_kha()
@@ -73,15 +73,15 @@ func _on_quan_ly_sheet_bai_hat_ket_thuc() -> void:
 	var diem_moi = choi_sheet.get_diem()
 	var ky_luc_cu = choi_sheet.lay_diem_cao_nhat_cu()
 
-	tot.text = "Tốt: " + str(so_tot)
-	kha.text = "Khá: " + str(so_kha)
-	trat.text = "Trượt: " + str(so_trat)
+	tot.text = tr("CHOISHEET_GOOD_VALUE") % so_tot
+	kha.text = tr("CHOISHEET_OK_VALUE") % so_kha
+	trat.text = tr("CHOISHEET_MISSED_VALUE") % so_trat
 
-	diem_cu.text = "Điểm kỷ lục: " + str(ky_luc_cu)
+	diem_cu.text = tr("CHOISHEET_RECORD_SCORE_VALUE") % ky_luc_cu
 	if diem_moi > ky_luc_cu:
-		diem.text = "Tổng điểm: " + str(diem_moi) + " (Kỷ lục mới!)"
+		diem.text = tr("CHOISHEET_NEW_RECORD") % diem_moi
 	else:
-		diem.text = "Tổng điểm: " + str(diem_moi)
+		diem.text = tr("CHOISHEET_TOTAL_SCORE_VALUE") % diem_moi
 
 	var tong_not_da_danh = so_tot + so_kha + so_trat
 	var chinh_xac: float = 0.0
@@ -90,7 +90,7 @@ func _on_quan_ly_sheet_bai_hat_ket_thuc() -> void:
 		# Tốt = 100%, Khá = 50%, Trật = 0%
 		chinh_xac = (so_tot * 1.0 + so_kha * 0.5) / float(tong_not_da_danh) * 100.0
 
-	do_chinh_xac.text = "Mức độ hoàn thành: %.2f%%" % chinh_xac
+	do_chinh_xac.text = tr("CHOISHEET_COMPLETION_VALUE") % chinh_xac
 
 	if chinh_xac >= 100.0:
 		danh_gia.text = "S+"

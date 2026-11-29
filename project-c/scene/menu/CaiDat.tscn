@@ -133,7 +133,7 @@ theme_override_constants/separation = 16
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1811726817]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "⚙️ CÀI ĐẶT TRÒ CHƠI & ĐỒ HỌA"
+text = "CAIDAT_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="MacDinh_Btn" type="Button" parent="ThanhTren/HBox" unique_id=804958549]
@@ -144,7 +144,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "↺ Mặc định"
+text = "CAIDAT_RESET"
 
 [node name="LuuCaiDat_Btn" type="Button" parent="ThanhTren/HBox" unique_id=601987941]
 custom_minimum_size = Vector2(190, 48)
@@ -154,7 +154,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "💾 Lưu & Áp dụng"
+text = "CAIDAT_SAVE_APPLY"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=2061483790]
 custom_minimum_size = Vector2(140, 48)
@@ -164,7 +164,7 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "✖ Về Menu"
+text = "CAIDAT_BACK_MENU"
 
 [node name="KhungChinh" type="Panel" parent="." unique_id=1064608043]
 layout_mode = 1
@@ -206,7 +206,7 @@ theme_override_constants/separation = 26
 
 [node name="TieuDeNhac" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1129172392]
 layout_mode = 2
-text = "🎹 CÀI ĐẶT CHƠI NHẠC & ĐẦU VÀO"
+text = "CAIDAT_MUSIC_TITLE"
 label_settings = SubResource("LabelSettings_section")
 
 [node name="HangTocDo" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1278505941]
@@ -216,7 +216,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangTocDo" unique_id=490506509]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-text = "Tốc độ chơi mặc định:"
+text = "CAIDAT_DEFAULT_SPEED"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TocDo_Slider" type="HSlider" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangTocDo" unique_id=1328989342]
@@ -242,7 +242,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangDoTre" unique_id=580405273]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-text = "Độ trễ phím (Offset):"
+text = "CAIDAT_KEY_DELAY"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DoTre_Slider" type="HSlider" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangDoTre" unique_id=964775181]
@@ -266,7 +266,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLuong" unique_id=361418409]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-text = "Âm lượng tổng:"
+text = "CAIDAT_MASTER_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="AmLuong_Slider" type="HSlider" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLuong" unique_id=180116967]
@@ -289,7 +289,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmPiano" unique_id=361418410]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-text = "Âm lượng Piano:"
+text = "CAIDAT_PIANO_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="AmPiano_Slider" type="HSlider" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmPiano" unique_id=180116968]
@@ -312,7 +312,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmNhac" unique_id=361418411]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-text = "Âm lượng Nhạc nền:"
+text = "CAIDAT_MUSIC_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="AmNhac_Slider" type="HSlider" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmNhac" unique_id=180116969]
@@ -335,7 +335,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLoi" unique_id=361418412]
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-text = "Âm lượng Lời (Vocal):"
+text = "CAIDAT_VOCAL_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="AmLoi_Slider" type="HSlider" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLoi" unique_id=180116970]
@@ -353,8 +353,7 @@ horizontal_alignment = 2
 
 [node name="GhiChuDoTre" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=2261701]
 layout_mode = 2
-text = "💡 Gợi ý: Nếu bấm đàn bị nhận trễ hơn nhạc, hãy chỉnh độ trễ phím về số âm và ngược lại
-                                                               (VD: -25 ms)."
+text = "CAIDAT_DELAY_HINT"
 label_settings = SubResource("LabelSettings_lbl")
 autowrap_mode = 2
 
@@ -364,7 +363,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "Gắn phím"
+text = "CAIDAT_BIND_KEYS"
 
 [node name="CotDoHoa" type="Panel" parent="KhungChinh/HBox" unique_id=801978375]
 layout_mode = 2
@@ -386,21 +385,21 @@ theme_override_constants/separation = 22
 
 [node name="TieuDeDoHoa" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=921699913]
 layout_mode = 2
-text = "🖥️ CÀI ĐẶT ĐỒ HỌA & HIỂN THỊ"
+text = "CAIDAT_GRAPHICS_TITLE"
 label_settings = SubResource("LabelSettings_section")
 
 [node name="ToanManHinh_Check" type="CheckButton" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1689744172]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
-text = "Chế độ Toàn màn hình (Fullscreen)"
+text = "CAIDAT_FULLSCREEN"
 
 [node name="VSync_Check" type="CheckButton" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1741654831]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 button_pressed = true
-text = "Đồng bộ dọc (VSync - Chống xé hình)"
+text = "CAIDAT_VSYNC"
 
 [node name="HangPhanGiai" type="HBoxContainer" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1031548556]
 layout_mode = 2
@@ -409,7 +408,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox/HangPhanGiai" unique_id=2067153680]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Độ phân giải cửa sổ:"
+text = "CAIDAT_RESOLUTION"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DoPhanGiai_Option" type="OptionButton" parent="KhungChinh/HBox/CotDoHoa/VBox/HangPhanGiai" unique_id=371385277]
@@ -417,13 +416,13 @@ custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 selected = 2
 item_count = 4
-popup/item_0/text = "1280 x 720 (HD)"
+popup/item_0/text = "CAIDAT_RES_720"
 popup/item_0/id = 0
-popup/item_1/text = "1600 x 900 (HD+)"
+popup/item_1/text = "CAIDAT_RES_900"
 popup/item_1/id = 1
-popup/item_2/text = "1920 x 1080 (Full HD)"
+popup/item_2/text = "CAIDAT_RES_1080"
 popup/item_2/id = 2
-popup/item_3/text = "2560 x 1440 (2K QHD)"
+popup/item_3/text = "CAIDAT_RES_1440"
 popup/item_3/id = 3
 
 [node name="HangFps" type="HBoxContainer" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1151060671]
@@ -433,7 +432,7 @@ theme_override_constants/separation = 14
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox/HangFps" unique_id=1402685197]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Giới hạn khung hình (FPS):"
+text = "CAIDAT_FPS_LIMIT"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="GioiHanFps_Option" type="OptionButton" parent="KhungChinh/HBox/CotDoHoa/VBox/HangFps" unique_id=1347302626]
@@ -441,24 +440,44 @@ custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 selected = 1
 item_count = 6
-popup/item_0/text = "Không giới hạn"
+popup/item_0/text = "CAIDAT_FPS_UNLIMITED"
 popup/item_0/id = 0
-popup/item_1/text = "60 FPS"
+popup/item_1/text = "CAIDAT_FPS_60"
 popup/item_1/id = 1
-popup/item_2/text = "90 FPS"
+popup/item_2/text = "CAIDAT_FPS_90"
 popup/item_2/id = 2
-popup/item_3/text = "120 FPS"
+popup/item_3/text = "CAIDAT_FPS_120"
 popup/item_3/id = 3
-popup/item_4/text = "144 FPS"
+popup/item_4/text = "CAIDAT_FPS_144"
 popup/item_4/id = 4
-popup/item_5/text = "240 FPS"
+popup/item_5/text = "CAIDAT_FPS_240"
 popup/item_5/id = 5
 
 [node name="HienThiFps_Check" type="CheckButton" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1369738850]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
-text = "Hiển thị bộ đếm FPS khi chơi"
+text = "CAIDAT_SHOW_FPS"
+
+[node name="HangNgonNgu" type="HBoxContainer" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1151060679]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Nhan" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox/HangNgonNgu" unique_id=1402685199]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CAIDAT_LANGUAGE"
+label_settings = SubResource("LabelSettings_lbl")
+
+[node name="NgonNgu_Option" type="OptionButton" parent="KhungChinh/HBox/CotDoHoa/VBox/HangNgonNgu" unique_id=1347302629]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "CAIDAT_LANGUAGE_VI"
+popup/item_0/id = 0
+popup/item_1/text = "CAIDAT_LANGUAGE_EN"
+popup/item_1/id = 1
 
 [node name="KhoangTrong" type="Control" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1442143064]
 layout_mode = 2
@@ -470,7 +489,7 @@ layout_mode = 2
 [node name="TieuDeDuLieu" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=611049721]
 visible = false
 layout_mode = 2
-text = "🗂️ DỮ LIỆU NGƯỜI DÙNG"
+text = "CAIDAT_USER_DATA_TITLE"
 label_settings = SubResource("LabelSettings_section")
 
 [node name="XoaLichSu_Btn" type="Button" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=535988443]
@@ -479,7 +498,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-text = "🗑 Xóa toàn bộ lịch sử học tập"
+text = "CAIDAT_DELETE_HISTORY"
 
 [node name="TrangThai_Label" type="Label" parent="KhungChinh" unique_id=957117344]
 layout_mode = 1
@@ -489,7 +508,7 @@ anchor_right = 1.0
 anchor_bottom = 0.99
 offset_left = 30.0
 offset_right = -30.0
-text = "📂 File cấu hình thử nghiệm: res://du_lieu_nguoi_dung/cai_dat.json"
+text = "CAIDAT_CONFIG_PATH"
 label_settings = SubResource("LabelSettings_lbl")
 vertical_alignment = 1
 
@@ -518,7 +537,7 @@ theme_override_constants/separation = 14
 
 [node name="TieuDe" type="Label" parent="PanelGanPhim/VBox" unique_id=1897225606]
 layout_mode = 2
-text = "GẮN PHÍM MÁY TÍNH CHO ĐÀN MIDI"
+text = "CAIDAT_KEYBOARD_BINDING_TITLE"
 label_settings = SubResource("LabelSettings_section")
 horizontal_alignment = 1
 
@@ -527,11 +546,11 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 20
 button_pressed = true
-text = "Cho phép chơi đàn bằng bàn phím máy tính"
+text = "CAIDAT_ALLOW_KEYBOARD"
 
 [node name="HuongDan_Label" type="Label" parent="PanelGanPhim/VBox" unique_id=1569194778]
 layout_mode = 2
-text = "Bấm vào nút của nốt muốn đổi, sau đó nhấn 1 phím trên bàn phím (ESC để hủy)."
+text = "CAIDAT_KEYBOARD_BINDING_HINT"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="Scroll" type="ScrollContainer" parent="PanelGanPhim/VBox" unique_id=1879614530]
@@ -555,7 +574,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "Phím mặc định"
+text = "CAIDAT_DEFAULT_KEYS"
 
 [node name="XoaHetPhim_Btn" type="Button" parent="PanelGanPhim/VBox/HangNut" unique_id=1295414582]
 custom_minimum_size = Vector2(140, 44)
@@ -563,7 +582,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "Xóa hết"
+text = "CAIDAT_CLEAR_KEYS"
 
 [node name="DongPanelPhim_Btn" type="Button" parent="PanelGanPhim/VBox/HangNut" unique_id=1750822936]
 custom_minimum_size = Vector2(140, 44)
@@ -571,12 +590,12 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "Xong"
+text = "CAIDAT_DONE"
 
 [node name="HopThoaiXoaLichSu" type="ConfirmationDialog" parent="." unique_id=1669665262]
-title = "Xác nhận xóa lịch sử"
+title = "CAIDAT_CONFIRM_DELETE_TITLE"
 initial_position = 2
 size = Vector2i(460, 150)
-ok_button_text = "Xóa ngay"
-dialog_text = "Bạn có chắc chắn muốn xóa toàn bộ điểm số, xếp hạng và tiến độ học tập không? Thao tác này không thể hoàn tác."
-cancel_button_text = "Hủy"
+ok_button_text = "CAIDAT_DELETE_NOW"
+dialog_text = "CAIDAT_CONFIRM_DELETE_MESSAGE"
+cancel_button_text = "CAIDAT_CANCEL"

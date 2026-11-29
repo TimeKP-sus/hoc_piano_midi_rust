@@ -13,23 +13,24 @@
   "bam_bang_chuot": true,
   "bam_bang_ban_phim": true,
   "gan_phim_midi": {
-    "46": 85,
-    "45": 72,
     "43": 71,
+    "45": 72,
+    "47": 74,
+    "46": 85,
+    "39": 69,
+    "42": 84,
+    "36": 65,
+    "44": 89,
+    "37": 87,
+    "40": 68,
     "38": 83,
     "41": 70,
-    "37": 87,
-    "39": 69,
-    "36": 65,
-    "48": 75,
-    "44": 89,
-    "42": 84,
-    "40": 68,
-    "47": 74
+    "48": 75
   },
   "toan_man_hinh": true,
   "bat_vsync": false,
   "gioi_han_fps": 90,
   "do_phan_giai_idx": 2,
-  "hien_thi_fps": false
+  "hien_thi_fps": false,
+  "ngon_ngu": "vi"
 }

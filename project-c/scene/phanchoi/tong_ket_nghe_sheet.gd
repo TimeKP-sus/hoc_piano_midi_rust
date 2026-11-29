@@ -55,10 +55,10 @@ func _on_choi_lai_button_down() -> void:
 func _on_hoc_nghe_not_xong_het_bai() -> void:
 	nen_tong_ket.show()
 	if hoc_nghe_not.che_do_choi_thu and ve_ds_btn:
-		ve_ds_btn.text = "⬅ Về tạo bài"
+		ve_ds_btn.text = tr("HOCNGHE_BACK_TO_CREATE")
 
-	ten.text = "Bài học: " + str(hoc_nghe_not.get_ten_bai_hoc())
-	nguoi_tao.text = "Người tạo: " + str(hoc_nghe_not.get_nguoi_tao())
+	ten.text = tr("HOCNGHE_LESSON_VALUE") % str(hoc_nghe_not.get_ten_bai_hoc())
+	nguoi_tao.text = tr("HOCNGHE_CREATOR_VALUE") % str(hoc_nghe_not.get_nguoi_tao())
 
 	# Lấy dữ liệu thống kê từ Node Rust
 	var dung = hoc_nghe_not.get_so_lan_dung()
@@ -69,15 +69,15 @@ func _on_hoc_nghe_not_xong_het_bai() -> void:
 	var ky_luc_cu = hoc_nghe_not.get_diem_cu()
 
 
-	so_lan_dung.text = "Đúng: " + str(dung)
-	so_lan_sai.text = "Sai: " + str(sai)
-	so_lan_doan.text = "Tổng lần đoán: " + str(doan)
-	so_lan_nghe_lai.text = "Nghe lại: " + str(nghe_lai)
+	so_lan_dung.text = tr("HOCNGHE_CORRECT_VALUE") % dung
+	so_lan_sai.text = tr("HOCNGHE_INCORRECT_VALUE") % sai
+	so_lan_doan.text = tr("HOCNGHE_GUESS_VALUE") % doan
+	so_lan_nghe_lai.text = tr("HOCNGHE_LISTEN_VALUE") % nghe_lai
 	diem.text = str(diem_so)
 
-	diem_cu.text = "Điểm kỷ lục: " + str(ky_luc_cu)
+	diem_cu.text = tr("HOCNGHE_RECORD_SCORE_VALUE") % ky_luc_cu
 	if diem_so > ky_luc_cu:
-		diem.text = "Tổng điểm: " + str(diem_so) + " (Kỷ lục mới!)"
+		diem.text = tr("HOCNGHE_NEW_RECORD") % diem_so
 	else:
 		diem.text = str(diem_so)
 

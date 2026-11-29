@@ -17,11 +17,16 @@ var tao_danh_sach_scene: PackedScene = load("res://scene/phantao/TaoDanhSach.tsc
 var quan_ly_file_scene: PackedScene = load("res://scene/phantao/QuanLyBaiHocJson.tscn")
 
 func _ready() -> void:
+	var cai_dat_reader: Object = ClassDB.instantiate("ManHinhCaiDat")
+	if cai_dat_reader:
+		var ngon_ngu: String = cai_dat_reader.call("doc_ngon_ngu_luu")
+		TranslationServer.set_locale(ngon_ngu)
+		cai_dat_reader.free()
 	_cap_nhat_hien_thi_ten()
 
 func _cap_nhat_hien_thi_ten() -> void:
 	var ten: String = ho_so.lay_ten_nguoi_dung()
-	ten_nguoi_dung_lbl.text = "👤 " + ten
+	ten_nguoi_dung_lbl.text = tr("MENU_PLAYER_PREFIX") + ten
 
 func _on_btn_mo_doi_ten_pressed() -> void:
 	input_ten_moi.text = ho_so.lay_ten_nguoi_dung()
@@ -33,13 +38,13 @@ func _on_btn_mo_doi_ten_pressed() -> void:
 func _luu_ten_nguoi_dung() -> void:
 	var ten_moi := input_ten_moi.text.strip_edges()
 	if ten_moi.is_empty():
-		thong_bao_loi_lbl.text = "Tên người dùng không được để trống!"
+		thong_bao_loi_lbl.text = tr("MENU_USERNAME_REQUIRED")
 		return
 	if ho_so.doi_ten_nguoi_dung(ten_moi):
 		_cap_nhat_hien_thi_ten()
 		panel_doi_ten.visible = false
 	else:
-		thong_bao_loi_lbl.text = "Không thể lưu tên người dùng!"
+		thong_bao_loi_lbl.text = tr("MENU_USERNAME_SAVE_ERROR")
 
 func _on_btn_luu_ten_pressed() -> void:
 	_luu_ten_nguoi_dung()

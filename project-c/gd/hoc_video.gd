@@ -116,7 +116,7 @@ func an_panel():
 func _process(delta: float) -> void:
 	if video.stream == null:
 		printerr("khong thay video")
-		ten_bai_hoc.text = "Không tìm thấy video hãy quay trở lại danh sách"
+		ten_bai_hoc.text = tr("HOCVIDEO_NOT_FOUND")
 		set_process(false)
 		return
 
