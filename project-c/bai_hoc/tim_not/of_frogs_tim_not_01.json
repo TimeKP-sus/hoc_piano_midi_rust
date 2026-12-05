@@ -1,0 +1,18 @@
+{
+  "ten_bai_hoc": "Bài 1: Làm quen chủ đề mở đầu & bộ phím đen Giáng (Of Frogs & Lilypads)",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "58 55 56 58 55",
+    "53 51 48 50 51",
+    "55 58 59 62 65 58",
+    "46 48 46 43 41 39",
+    "27 34_38 32 36_39 24 31_39"
+  ],
+  "cac_ghi_chu": [
+    "Mô-típ mở đầu tay phải ở quãng 5: A#5/Bb5 (58) - G5 (55) rồi luyến G#5/Ab5 (56) - A#5 (58) - G5 (55).",
+    "Câu đi xuống cuối câu A: F5 (53) - D#5/Eb5 (51) - C5 (48) rồi bật nhẹ D5 (50) - D#5 (51).",
+    "Câu rải đi lên cao trào đoạn đầu: G5 (55) - A#5 (58) - B5 (59) - D6 (62) - F6 (65) - A#5 (58).",
+    "Đoạn chuyển xuống quãng 4 ở nhịp 48: A#4 (46) - C5 (48) - A#4 (46) - G4 (43) - F4 (41) - D#4 (39).",
+    "Mẫu đệm nhịp 3/4 tay trái đầu bài: D#3 (27) -> A#3+D4, G#3 (32) -> C4+D#4, C3 (24) -> G3+D#4."
+  ]
+}

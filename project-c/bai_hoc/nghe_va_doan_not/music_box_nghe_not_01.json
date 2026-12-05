@@ -1,0 +1,16 @@
+{
+  "ten_bai_hoc": "Bài 3: Cảm âm giai điệu mở đầu Music Box",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "42 47 42",
+    "44 42 39",
+    "42 39 42 39",
+    "42 47 44 42"
+  ],
+  "cac_ghi_chu": [
+    "Gợi ý: Âm thanh hộp nhạc quen thuộc đi từ F#4 nhảy quãng 4 lên B4 rồi trở lại F#4.",
+    "Gợi ý: 3 nốt đi xuống đều nhịp qua các phím đen: G#4 -> F#4 -> D#4.",
+    "Gợi ý: Hai nốt luân phiên F#4 - D#4 - F#4 - D#4 tạo cảm giác đung đưa.",
+    "Gợi ý: Nhớ lại các nốt trụ chính của đoạn đầu: F#4 -> B4 -> G#4 -> F#4."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "ten_chuong": "Chương: Luyện Tập Music Box (FNAF2)",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen 4 nốt mở đầu Music Box (D#4, F#4, G#4, B4)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/music_box_tim_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Làm quen nốt quãng cao & câu kết Music Box (B4 - E5)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/music_box_tim_not_02.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Cảm âm giai điệu mở đầu Music Box",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Cảm âm đoạn cao trào & câu kết Music Box",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_02.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Luyện tập toàn bài Music Box theo màu ngón 1-5",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/music_box_tap_01_full.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Chơi hoàn chỉnh - Music Box",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/music_box_1796401336.json"
+    }
+  ]
+}

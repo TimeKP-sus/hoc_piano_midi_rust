@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 5: Tập Phần 1/4 - Chủ đề mở đầu & chuyển quãng (Nhịp 0-104)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-104",
+  "bpm_tuy_chinh": 80.0,
+  "cac_ghi_chu": {
+    "0": "Mở đầu chủ đề A: Tay phải vào A#5 - G5, G#5 - A#5 - G5; tay trái giữ nhịp Waltz D#3 -> A#3+D4.",
+    "15": "Vươn tay phải lên cao ở đoạn rải G5 - A#5 - B5 - D6 - F6 rồi thả về A#5.",
+    "48": "Chuyển miền khuông 1 xuống quãng 4: Đánh nhẹ nhàng cụm A#4 - C5 - A#4 - G4 - F4 - D#4.",
+    "100": "Kết Phần 1/4: Đánh đôi A#5+G5 rồi chạy A#4 - C5 - D#5 trước khi sang Phần 2/4."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 8: Tập Phần 4/4 - Tái hiện chủ đề & câu kết bài (Nhịp 276-384)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "276-384",
+  "bpm_tuy_chinh": 80.0,
+  "cac_ghi_chu": {
+    "0": "Tái hiện chủ đề chính A#5 - G5, G#5 - A#5 - G5 kết hợp đệm Waltz tay trái giống Phần 1/4.",
+    "15": "Vươn tay phải lên quãng cao G5 - A#5 - B5 - D6 - F6 - A#5 giữ nhịp thật vững.",
+    "86": "Câu chạy đỉnh cuối E5 - F5 - G5 - C6 - D6 - D#6 - F6 rồi giảm lực dần.",
+    "100": "Kết bài nhẹ nhàng: A#4 - C5 - D#5 - A#4 - D#4 cùng hợp âm Eb trầm bên tay trái."
+  }
+}

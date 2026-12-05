@@ -32,7 +32,8 @@ mod tao_tim_not;
 pub mod thong_bao;
 pub mod ham_phu;
 pub mod quan_ly_bai_hoc_json;
-
+pub mod quan_ly_import;
+pub mod quan_ly_export;
 use godot::prelude::*;
 
 pub struct RustExtension;

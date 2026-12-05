@@ -34,6 +34,12 @@ window/vsync/vsync_mode=0
 
 movie_writer/fps=90
 
+[file_customization]
+
+folder_colors={
+"res://bai_hoc/": "yellow"
+}
+
 [gui]
 
 common/snap_controls_to_pixels=false
@@ -42,7 +48,7 @@ theme/default_font_subpixel_positioning=0
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://ngon_ngu/dich.vi.translation", "res://ngon_ngu/dich.en.translation")
+locale/translations=PackedStringArray("res://ngon_ngu/dich.en.translation", "res://ngon_ngu/dich.vi.translation")
 
 [physics]
 

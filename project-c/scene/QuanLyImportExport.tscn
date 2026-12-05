@@ -1,0 +1,624 @@
+[gd_scene format=3 uid="uid://bqo0ehq3uw4ab"]
+
+[ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
+[ext_resource type="Script" uid="uid://de7qo1i37ueu1" path="res://gd/quan_ly_import_export.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://c821nh5k0yc1x" path="res://gd/quan_ly_gg_driver.gd" id="3_drive_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0, 0.36, 0.56, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.2, 0.34, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.78, 1, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("1_font")
+font_size = 28
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.12, 0.46, 0.74, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.55, 0.86, 1, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("1_font")
+font_size = 20
+font_color = Color(0.55, 0.9, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_bg"]
+bg_color = Color(0.03, 0.12, 0.22, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.6, 0.85, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.15, 0.58, 0.35, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.5, 0.95, 0.68, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_orange"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.76, 0.48, 0.12, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 0.84, 0.45, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_x725r"]
+font_size = 20
+
+[node name="QuanLyImportExport" type="Control" unique_id=1925000817]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="Nen" type="Panel" parent="." unique_id=2055833578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="ThanhTren" type="Panel" parent="." unique_id=1468997476]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.025
+anchor_right = 0.975
+anchor_bottom = 0.11
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=918366904]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1428736873]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "IMPORTEXPORT_TITLE"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Btn_MoThuMucApp" type="Button" parent="ThanhTren/HBox" unique_id=1758318819]
+custom_minimum_size = Vector2(215, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_OPEN_APP_FOLDER"
+
+[node name="Btn_VeMenu" type="Button" parent="ThanhTren/HBox" unique_id=1176201711]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_BACK_MENU"
+
+[node name="KhungImport" type="Panel" parent="." unique_id=868760971]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.135
+anchor_right = 0.565
+anchor_bottom = 0.785
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="KhungImport" unique_id=1497673322]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 20.0
+offset_right = -22.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TieuDeImport" type="Label" parent="KhungImport/VBox" unique_id=2123273367]
+layout_mode = 2
+text = "IMPORTEXPORT_IMPORT_TITLE"
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="GoiYImport" type="Label" parent="KhungImport/VBox" unique_id=470429913]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.92, 1, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "IMPORTEXPORT_IMPORT_HINT"
+autowrap_mode = 2
+
+[node name="HangChonNguon" type="HBoxContainer" parent="KhungImport/VBox" unique_id=543870988]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DuongDanImport_Input" type="LineEdit" parent="KhungImport/VBox/HangChonNguon" unique_id=1624253111]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+placeholder_text = "IMPORTEXPORT_IMPORT_PATH_PLACEHOLDER"
+
+[node name="Btn_ChonThuMucImport" type="Button" parent="KhungImport/VBox/HangChonNguon" unique_id=1066801044]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_SELECT_FOLDER"
+
+[node name="Btn_QuetImport" type="Button" parent="KhungImport/VBox/HangChonNguon" unique_id=1121135094]
+custom_minimum_size = Vector2(125, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_CHECK_FOLDER"
+
+[node name="HangTuyChonImport" type="HBoxContainer" parent="KhungImport/VBox" unique_id=953157014]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="GhiDe_Check" type="CheckButton" parent="KhungImport/VBox/HangTuyChonImport" unique_id=1708317365]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+text = "IMPORTEXPORT_OVERWRITE"
+
+[node name="ThongKeImport_Lbl" type="Label" parent="KhungImport/VBox/HangTuyChonImport" unique_id=1870707623]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.9, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+text = "IMPORTEXPORT_NOT_SCANNED"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DanhSachXemTruoc" type="ItemList" parent="KhungImport/VBox" unique_id=1486474519]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/panel = SubResource("StyleBoxFlat_list_bg")
+
+[node name="TrangThaiImport_Lbl" type="Label" parent="KhungImport/VBox" unique_id=1944475500]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+
+[node name="Btn_ThucHienImport" type="Button" parent="KhungImport/VBox" unique_id=1817461578]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+text = "IMPORTEXPORT_START_IMPORT"
+
+[node name="KhungExport" type="Panel" parent="." unique_id=191061260]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.585
+anchor_top = 0.135
+anchor_right = 0.975
+anchor_bottom = 0.785
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="KhungExport" unique_id=1000301718]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 20.0
+offset_right = -22.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="TieuDeExport" type="Label" parent="KhungExport/VBox" unique_id=1067410444]
+layout_mode = 2
+text = "IMPORTEXPORT_EXPORT_TITLE"
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="GoiYExport" type="Label" parent="KhungExport/VBox" unique_id=1343079146]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.92, 1, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "IMPORTEXPORT_EXPORT_HINT"
+autowrap_mode = 2
+
+[node name="NhanCheDo" type="Label" parent="KhungExport/VBox" unique_id=1055193891]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+text = "IMPORTEXPORT_EXPORT_MODE_LABEL"
+
+[node name="CheDoExport_Opt" type="OptionButton" parent="KhungExport/VBox" unique_id=1584572473]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="HangChuong" type="VBoxContainer" parent="KhungExport/VBox" unique_id=462417025]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NhanChuong" type="Label" parent="KhungExport/VBox/HangChuong" unique_id=980061255]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+text = "IMPORTEXPORT_CHAPTER_LABEL"
+
+[node name="ChonChuong_Opt" type="OptionButton" parent="KhungExport/VBox/HangChuong" unique_id=502252614]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="NhanTenGoi" type="Label" parent="KhungExport/VBox" unique_id=834016944]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+text = "IMPORTEXPORT_PACKAGE_NAME_LABEL"
+
+[node name="TenGoi_Input" type="LineEdit" parent="KhungExport/VBox" unique_id=1006361043]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "goi_bai_hoc_piano"
+placeholder_text = "IMPORTEXPORT_PACKAGE_NAME_PLACEHOLDER"
+
+[node name="NhanDich" type="Label" parent="KhungExport/VBox" unique_id=349301738]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+text = "IMPORTEXPORT_DESTINATION_LABEL"
+
+[node name="HangChonDich" type="HBoxContainer" parent="KhungExport/VBox" unique_id=1947784006]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DuongDanExport_Input" type="LineEdit" parent="KhungExport/VBox/HangChonDich" unique_id=802818938]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+placeholder_text = "IMPORTEXPORT_DESTINATION_PLACEHOLDER"
+
+[node name="Btn_ChonThuMucExport" type="Button" parent="KhungExport/VBox/HangChonDich" unique_id=1279318587]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_SELECT_DESTINATION"
+
+[node name="NhatKyExport" type="TextEdit" parent="KhungExport/VBox" unique_id=449368749]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_list_bg")
+placeholder_text = "IMPORTEXPORT_EXPORT_LOG_PLACEHOLDER"
+editable = false
+
+[node name="Btn_ThucHienExport" type="Button" parent="KhungExport/VBox" unique_id=2124948436]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_orange")
+text = "IMPORTEXPORT_START_EXPORT"
+
+[node name="KhungDrive" type="Panel" parent="." unique_id=732198451]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.805
+anchor_right = 0.975
+anchor_bottom = 0.975
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="KhungDrive" unique_id=1883210843]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="HangDrive" type="HBoxContainer" parent="KhungDrive/VBox" unique_id=1986904359]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TieuDeDrive" type="Label" parent="KhungDrive/VBox/HangDrive" unique_id=1952326704]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+text = "IMPORTEXPORT_ONLINE_TITLE"
+
+[node name="Btn_MoPanel" type="Button" parent="KhungDrive/VBox/HangDrive" unique_id=287112950]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+text = "IMPORTEXPORT_ONLINE_OPEN"
+
+[node name="Btn_KiemTraMang" type="Button" parent="KhungDrive/VBox/HangDrive" unique_id=427301911]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_ONLINE_CHECK"
+
+[node name="TrangThaiMang" type="Label" parent="KhungDrive/VBox/HangDrive" unique_id=842003155]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+text = "IMPORTEXPORT_ONLINE_NOT_CHECKED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TienTrinh" type="ProgressBar" parent="KhungDrive/VBox" unique_id=1332925774]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+show_percentage = false
+
+[node name="TrangThai" type="Label" parent="KhungDrive/VBox" unique_id=1592604976]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+
+[node name="HopThoaiImport" type="FileDialog" parent="." unique_id=224455379]
+oversampling_override = 1.0
+title = "Open a Directory"
+initial_position = 2
+size = Vector2i(820, 520)
+ok_button_text = "IMPORTEXPORT_DIALOG_SELECT_IMPORT"
+file_mode = 2
+access = 2
+
+[node name="QuanLyGgDriver" type="Node" parent="." unique_id=916872730]
+script = ExtResource("3_drive_script")
+
+[node name="HopThoaiExport" type="FileDialog" parent="." unique_id=1729232294]
+oversampling_override = 1.0
+title = "Open a Directory"
+initial_position = 2
+size = Vector2i(820, 520)
+ok_button_text = "IMPORTEXPORT_DIALOG_SELECT_EXPORT"
+file_mode = 2
+access = 2
+
+[node name="PanelChonChuong" type="Panel" parent="." unique_id=300000001]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.12
+anchor_right = 0.92
+anchor_bottom = 0.9
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="PanelChonChuong" unique_id=300000002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="HangTieuDe" type="HBoxContainer" parent="PanelChonChuong/VBox" unique_id=300000003]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TieuDe" type="Label" parent="PanelChonChuong/VBox/HangTieuDe" unique_id=300000004]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 22
+text = "IMPORTEXPORT_ONLINE_PANEL_TITLE"
+
+[node name="Btn_DongPanel" type="Button" parent="PanelChonChuong/VBox/HangTieuDe" unique_id=300000005]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_ONLINE_CLOSE"
+
+[node name="HangChonChuong" type="HBoxContainer" parent="PanelChonChuong/VBox" unique_id=300000006]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PanelTaiVe" type="Panel" parent="PanelChonChuong/VBox/HangChonChuong" unique_id=300000007]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiVe" unique_id=300000008]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="NhanTaiVe" type="Label" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiVe/VBox" unique_id=300000009]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+text = "IMPORTEXPORT_ONLINE_DOWNLOAD"
+
+[node name="Btn_LayDanhSach" type="Button" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiVe/VBox" unique_id=300000010]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_ONLINE_REFRESH_DOWNLOAD"
+
+[node name="DanhSachChuongDrive" type="ItemList" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiVe/VBox" unique_id=300000011]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_list_bg")
+
+[node name="Btn_TaiVe" type="Button" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiVe/VBox" unique_id=300000012]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+text = "IMPORTEXPORT_ONLINE_DOWNLOAD_SELECTED"
+
+[node name="PanelTaiLen" type="Panel" parent="PanelChonChuong/VBox/HangChonChuong" unique_id=300000013]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiLen" unique_id=300000014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="NhanTaiLen" type="Label" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiLen/VBox" unique_id=300000015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+text = "IMPORTEXPORT_ONLINE_UPLOAD"
+
+[node name="Btn_LayDanhSachLocal" type="Button" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiLen/VBox" unique_id=300000016]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "IMPORTEXPORT_ONLINE_REFRESH_UPLOAD"
+
+[node name="DanhSachChuongLocal" type="ItemList" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiLen/VBox" unique_id=300000017]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_list_bg")
+
+[node name="Btn_TaiLen" type="Button" parent="PanelChonChuong/VBox/HangChonChuong/PanelTaiLen/VBox" unique_id=300000018]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_orange")
+text = "IMPORTEXPORT_ONLINE_UPLOAD_SELECTED"
+
+[node name="TienTrinh" type="ProgressBar" parent="PanelChonChuong/VBox" unique_id=300000019]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+show_percentage = false
+
+[node name="TrangThai" type="Label" parent="PanelChonChuong/VBox" unique_id=300000020]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "IMPORTEXPORT_ONLINE_HINT"
+label_settings = SubResource("LabelSettings_x725r")
+autowrap_mode = 2

@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 6: Tập Phần 2/4 - Chạy ngón chuyển điệu & đối đáp (Nhịp 105-201.5)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "105-201.5",
+  "bpm_tuy_chinh": 80.0,
+  "cac_ghi_chu": {
+    "0": "Bắt đầu Phần 2/4 bằng câu chạy ngón đi lên: G4 - A#4 - C5 - D5 - D#5 - C5 -> G5 - C6.",
+    "10": "Chú ý phím đen chuyển màu C#6 (61) và C#5 (49) nối tiếp về C5 - G#5.",
+    "49": "Chuyển sang đoạn đối đáp êm dịu quanh F5 - G5 xen kẽ nốt thấp A#4.",
+    "92": "Giữ đều tiết tấu F5 - G5 - F5 -> G5 - A#5 để chuẩn bị bước vào cao trào Phần 3/4."
+  }
+}

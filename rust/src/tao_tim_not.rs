@@ -29,6 +29,7 @@ pub struct TaoTimNot {
     danh_sach_bai: Vec<String>,
     cac_ghi_chu: Vec<String>,
     phim_dang_giu: Vec<i32>,
+    bai_hoc_mo: Option<String>,
 }
 
 #[godot_api]
@@ -403,14 +404,28 @@ impl TaoTimNot {
     }
 
     #[func]
+    pub fn get_bai_hoc_mo(&self) -> GString {
+        GString::from(self.bai_hoc_mo.as_deref().unwrap_or(""))
+    }
+
+    #[func]
+    pub fn dat_lai_bai_hoc_mo(&mut self) {
+        self.bai_hoc_mo = None;
+    }
+
+    #[func]
     pub fn luu_bai_hoc_json(&mut self, path: GString) -> bool {
+        let path_str = path.to_string();
         let data = NgheTimNotJson {
             ten_bai_hoc: self.get_ten_bai_hoc().to_string().trim().to_string(),
             nguoi_tao: self.get_nguoi_tao().to_string().trim().to_string(),
             danh_sach_bai: self.danh_sach_bai.clone(),
             cac_ghi_chu: self.cac_ghi_chu.clone(),
         };
-        let ket_qua = luu_file_nghe_tim_json(&path.to_string(), &data);
+        let ket_qua = luu_file_nghe_tim_json(&path_str, &data);
+        if ket_qua && !path_str.starts_with("user://temp_") {
+            self.bai_hoc_mo = Some(path_str);
+        }
         let thong_bao = if ket_qua {
             TranslationServer::singleton().translate("TAOTIM_SAVE_SUCCESS").to_string()
         } else {
@@ -425,7 +440,11 @@ impl TaoTimNot {
 
     #[func]
     pub fn mo_bai_hoc_json(&mut self, path: GString) -> bool {
-        if let Some(data) = doc_file_nghe_tim_json(&path.to_string()) {
+        let path_str = path.to_string();
+        if let Some(data) = doc_file_nghe_tim_json(&path_str) {
+            if !path_str.starts_with("user://temp_") {
+                self.bai_hoc_mo = Some(path_str);
+            }
             self.set_ten_bai_hoc(GString::from(data.ten_bai_hoc));
             self.set_nguoi_tao(GString::from(data.nguoi_tao));
             self.danh_sach_bai = data.danh_sach_bai;
@@ -493,7 +512,7 @@ impl TaoTimNot {
     }
 
     #[func]
-    fn _mo_popup_luu(&mut self) {
+    pub fn luu_thanh_file_moi(&mut self) {
         let ten_bai = self.get_ten_bai_hoc().to_string().trim().replace(" ", "_").to_lowercase();
 
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuJson") {
@@ -516,6 +535,26 @@ impl TaoTimNot {
             d.set_current_file(&GString::from(&ten_file_moi));
             d.popup_centered();
         }
+    }
+
+    #[func]
+    fn _mo_popup_luu(&mut self) {
+        if let Some(duong_dan_cu) = self.bai_hoc_mo.clone().filter(|p| !p.trim().is_empty()) {
+            if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuJson") {
+                let chuan = duong_dan_cu.replace('\\', "/");
+                if let Some((thu_muc, ten_file)) = chuan.rsplit_once('/') {
+                    if !thu_muc.is_empty() {
+                        d.set_current_dir(&GString::from(thu_muc));
+                    }
+                    d.set_current_file(&GString::from(ten_file));
+                } else {
+                    d.set_current_file(&GString::from(&chuan));
+                }
+                d.popup_centered();
+                return;
+            }
+        }
+        self.luu_thanh_file_moi();
     }
     #[func]
     fn _mo_popup_mo(&mut self) {
@@ -543,6 +582,7 @@ impl IControl for TaoTimNot {
             danh_sach_bai: Vec::new(),
             cac_ghi_chu: Vec::new(),
             phim_dang_giu: Vec::new(),
+            bai_hoc_mo: None,
         }
     }
 

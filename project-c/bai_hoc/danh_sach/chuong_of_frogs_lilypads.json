@@ -1,0 +1,55 @@
+{
+  "ten_chuong": "Chương: Luyện Tập Of Frogs & Lilypads",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen chủ đề mở đầu & bộ phím đen Giáng (Of Frogs & Lilypads)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/of_frogs_tim_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Luyện cụm chạy ngón, chuyển điệu & quãng 8 cao trào (Of Frogs & Lilypads)",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/of_frogs_tim_not_02.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Cảm âm chủ đề chính & câu kết (Of Frogs & Lilypads)",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/of_frogs_nghe_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Cảm âm câu rải cao trào & đệm Waltz (Of Frogs & Lilypads)",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/of_frogs_nghe_not_02.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Tập Phần 1/4 - Chủ đề mở đầu & chuyển quãng (Nhịp 0-104)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/of_frogs_tap_01_phan_1.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Tập Phần 2/4 - Chạy ngón chuyển điệu & đối đáp (Nhịp 105-201.5)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/of_frogs_tap_02_phan_2.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Tập Phần 3/4 - Cao trào rải quãng & quãng 8 song song (Nhịp 202-275.5)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/of_frogs_tap_03_phan_3.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 8: Tập Phần 4/4 - Tái hiện chủ đề & câu kết bài (Nhịp 276-384)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/of_frogs_tap_04_phan_4.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 9: Ghép Full bài theo nhịp đếm (Không chờ nốt - Nhịp 0-384)",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/of_frogs_tap_05_full_nhip.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 10: Chơi hoàn chỉnh 2 tay - Of Frogs & Lilypads",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json"
+    }
+  ]
+}

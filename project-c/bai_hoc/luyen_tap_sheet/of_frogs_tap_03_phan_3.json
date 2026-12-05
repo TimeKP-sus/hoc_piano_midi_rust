@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 7: Tập Phần 3/4 - Cao trào rải quãng & quãng 8 song song (Nhịp 202-275.5)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "202-275.5",
+  "bpm_tuy_chinh": 75.0,
+  "cac_ghi_chu": {
+    "0": "Vào Phần 3/4 ở quãng cao: rải đều tay phải D6 - F6 - A#5 - F5 - A#5 trên nền bass A#2.",
+    "6": "Mở rộng lên C6 - G6 và D6 - G6, thả lỏng cổ tay khi tay trái rải rộng quãng 8-10.",
+    "48": "Đoạn cao trào quãng 8 song song: bấm chắc đôi G5-G6, G#5-G#6, A#5-A#6 rồi lùi về F5-F6, D#5-D#6.",
+    "69": "Ngân đủ 3 phách đôi F5-F6 rồi đặt ngón về A#5 chuẩn bị quay lại chủ đề chính."
+  }
+}

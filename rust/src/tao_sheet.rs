@@ -145,6 +145,7 @@ pub struct TaoSheet {
     nhip_dat_hop_am: f32,
     nhip_giu_max_trong_cum: f32,
     cac_phim_dang_giu: Vec<PhimDangGiu>,
+    bai_hoc_mo: Option<String>,
 }
 
 #[godot_api]
@@ -1422,7 +1423,17 @@ impl TaoSheet {
     }
 
     #[func]
-    pub fn mo_hop_thoai_luu(&mut self) {
+    pub fn get_bai_hoc_mo(&self) -> GString {
+        GString::from(self.bai_hoc_mo.as_deref().unwrap_or(""))
+    }
+
+    #[func]
+    pub fn dat_lai_bai_hoc_mo(&mut self) {
+        self.bai_hoc_mo = None;
+    }
+
+    #[func]
+    pub fn luu_thanh_file_moi(&mut self) {
         let ten_bai = self.ten_input
             .as_ref()
             .map(|i| i.get_text().to_string().trim().replace(" ", "_").to_lowercase())
@@ -1448,6 +1459,26 @@ impl TaoSheet {
             dialog.set_current_file(&GString::from(&ten_file_moi));
             dialog.popup_centered();
         }
+    }
+
+    #[func]
+    pub fn mo_hop_thoai_luu(&mut self) {
+        if let Some(duong_dan_cu) = self.bai_hoc_mo.clone().filter(|p| !p.trim().is_empty()) {
+            if let Some(mut dialog) = self.hop_thoai_luu.clone() {
+                let chuan = duong_dan_cu.replace('\\', "/");
+                if let Some((thu_muc, ten_file)) = chuan.rsplit_once('/') {
+                    if !thu_muc.is_empty() {
+                        dialog.set_current_dir(&GString::from(thu_muc));
+                    }
+                    dialog.set_current_file(&GString::from(ten_file));
+                } else {
+                    dialog.set_current_file(&GString::from(&chuan));
+                }
+                dialog.popup_centered();
+                return;
+            }
+        }
+        self.luu_thanh_file_moi();
     }
 
     #[func]
@@ -1753,7 +1784,9 @@ impl TaoSheet {
             khuong_2,
         };
 
-        if luu_file_json(&duong_dan.to_string(), &bai_hat) {
+        let duong_dan_str = duong_dan.to_string();
+        if luu_file_json(&duong_dan_str, &bai_hat) {
+            self.bai_hoc_mo = Some(duong_dan_str);
             let mut thong_bao_text = TranslationServer::singleton()
                 .translate("TAOSHEET_SAVE_SUCCESS")
                 .to_string();
@@ -1775,7 +1808,9 @@ impl TaoSheet {
 
     #[func]
     pub fn thuc_hien_mo_file(&mut self, duong_dan: GString) {
-        if let Some(bai_hat) = doc_file_json(&duong_dan.to_string()) {
+        let duong_dan_str = duong_dan.to_string();
+        if let Some(bai_hat) = doc_file_json(&duong_dan_str) {
+            self.bai_hoc_mo = Some(duong_dan_str);
             if let Some(mut input) = self.ten_input.clone() {
                 input.set_text(&bai_hat.ten_bai_hat);
             }
@@ -1850,6 +1885,7 @@ impl TaoSheet {
         let mut midi: MIDIRead = MIDIRead::new(&duong_dan.to_string(), "", "", "Tác giả");
 
         if midi.khoi_tao() {
+            self.bai_hoc_mo = None;       
             if let Some(mut input) = self.ten_input.clone() {
                 input.set_text(&midi.ten_bai_hat);
             }

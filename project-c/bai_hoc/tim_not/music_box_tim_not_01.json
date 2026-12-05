@@ -1,0 +1,16 @@
+{
+  "ten_bai_hoc": "Bài 1: Làm quen 4 nốt mở đầu Music Box (D#4, F#4, G#4, B4)",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "42 42 47",
+    "42 42 44 44",
+    "42 39 42 39",
+    "39 42 44 47"
+  ],
+  "cac_ghi_chu": [
+    "Cụm mở đầu: bấm 2 lần phím đen F#4 (42 - ngón 2) rồi nhảy lên phím trắng B4 (47 - ngón 5).",
+    "Cụm tiếp theo: F#4 (42 - ngón 2) rồi sang phím đen G#4 (44 - ngón 3).",
+    "Câu đáp đi xuống: F#4 (42 - ngón 2) về phím đen D#4 (39 - ngón 1) rồi lặp lại.",
+    "Ôn cố định thế tay đoạn 1: D#4 (ngón 1) - F#4 (ngón 2) - G#4 (ngón 3) - B4 (ngón 5)."
+  ]
+}

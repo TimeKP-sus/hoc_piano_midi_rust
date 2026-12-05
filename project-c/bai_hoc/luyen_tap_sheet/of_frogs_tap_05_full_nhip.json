@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 9: Ghép Full bài theo nhịp đếm (Không chờ nốt - Nhịp 0-384)",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json",
+  "khuong": "12",
+  "cho_phep_cho": false,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-384",
+  "bpm_tuy_chinh": 100.0,
+  "cac_ghi_chu": {
+    "0": "Chế độ không chờ nốt: bám sát tiếng nhịp 3/4 ở BPM 100.0 ngay từ chủ đề mở đầu.",
+    "48": "Chuyển mượt xuống quãng 4 khi hết câu chủ đề đầu tiên.",
+    "105": "Vào Phần 2/4: giữ đều nhịp chạy ngón G4 - A#4 - C5 - D5 - D#5 và đoạn đối đáp F5 - G5.",
+    "202": "Vào Phần 3/4: rải đều quãng cao D6 - F6 - A#5 và giữ chắc nhịp khi đánh quãng 8 song song.",
+    "276": "Vào Phần 4/4: tái hiện chủ đề chính và kết thúc êm ái ở phách 382."
+  }
+}

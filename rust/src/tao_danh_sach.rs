@@ -35,6 +35,7 @@ pub struct TaoDanhSach {
 
     kho_bai_hoc: Vec<MucBaiHocChuongJson>,
     bai_trong_chuong: Vec<MucBaiHocChuongJson>,
+    danh_sach_dang_mo: Option<String>,
 }
 
 #[godot_api]
@@ -421,12 +422,26 @@ impl TaoDanhSach {
     // ==================== LƯU & MỞ FILE CHƯƠNG JSON ====================
     // ==================== LƯU & MỞ FILE CHƯƠNG JSON ====================
     #[func]
+    pub fn get_danh_sach_dang_mo(&self) -> GString {
+        GString::from(self.danh_sach_dang_mo.as_deref().unwrap_or(""))
+    }
+
+    #[func]
+    pub fn dat_lai_danh_sach_dang_mo(&mut self) {
+        self.danh_sach_dang_mo = None;
+    }
+
+    #[func]
     pub fn luu_chuong_json(&mut self, path: GString) -> bool {
+        let path_str = path.to_string();
         let data: ChuongJson = ChuongJson {
             ten_chuong: self.get_ten_chuong().to_string().trim().to_string(),
             bai_hoc: self.bai_trong_chuong.clone(),
         };
-        let ket_qua: bool = luu_file_chuong_json(&path.to_string(), &data);
+        let ket_qua: bool = luu_file_chuong_json(&path_str, &data);
+        if ket_qua {
+            self.danh_sach_dang_mo = Some(path_str);
+        }
         let thong_bao = if ket_qua {
             TranslationServer::singleton().translate("TAODANHSACH_SAVE_SUCCESS").to_string()
         } else {
@@ -441,7 +456,9 @@ impl TaoDanhSach {
 
     #[func]
     pub fn mo_chuong_json(&mut self, path: GString) -> bool {
-        if let Some(data) = doc_file_chuong_json(&path.to_string()) {
+        let path_str = path.to_string();
+        if let Some(data) = doc_file_chuong_json(&path_str) {
+            self.danh_sach_dang_mo = Some(path_str);
             self.set_ten_chuong(GString::from(data.ten_chuong));
             self.bai_trong_chuong = data.bai_hoc;
             self.set_che_do_sua(false);
@@ -466,15 +483,15 @@ impl TaoDanhSach {
         }
     }
     #[func]
-    fn _mo_popup_luu(&mut self) {
+    pub fn luu_thanh_file_moi(&mut self) {
         // Lấy tên trước khi mượn mutable self qua base_mut().
         let ten_chuong: String = self.get_ten_chuong().to_string().trim().replace(" ", "_").to_lowercase();
 
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuChuong") {
-            d.set_current_dir(&GString::from(format!("{}bai_hoc", crate::ham_phu::lay_duong_dan_goc())));
-            
+            d.set_current_dir(&GString::from(format!("{}bai_hoc/danh_sach", crate::ham_phu::lay_duong_dan_goc())));
+
             let id_ngau_nhien: u64 = SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs();
-            
+
             let ten_file_moi = if ten_chuong.is_empty() {
                 format!("chuong_{}.json", id_ngau_nhien)
             } else {
@@ -484,6 +501,26 @@ impl TaoDanhSach {
             d.set_current_file(&GString::from(&ten_file_moi));
             d.popup_centered();
         }
+    }
+
+    #[func]
+    fn _mo_popup_luu(&mut self) {
+        if let Some(duong_dan_cu) = self.danh_sach_dang_mo.clone().filter(|p| !p.trim().is_empty()) {
+            if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuChuong") {
+                let chuan = duong_dan_cu.replace('\\', "/");
+                if let Some((thu_muc, ten_file)) = chuan.rsplit_once('/') {
+                    if !thu_muc.is_empty() {
+                        d.set_current_dir(&GString::from(thu_muc));
+                    }
+                    d.set_current_file(&GString::from(ten_file));
+                } else {
+                    d.set_current_file(&GString::from(&chuan));
+                }
+                d.popup_centered();
+                return;
+            }
+        }
+        self.luu_thanh_file_moi();
     }
     #[func]
     fn _mo_popup_mo(&mut self) {
@@ -509,6 +546,7 @@ impl IControl for TaoDanhSach {
             vi_tri_dang_sua: -1,
             kho_bai_hoc: Vec::new(),
             bai_trong_chuong: Vec::new(),
+            danh_sach_dang_mo: None,
         }
     }
 

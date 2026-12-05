@@ -1,0 +1,7847 @@
+{
+  "ten_bai_hat": "of_frogs__lilypads",
+  "tac_gia": "Yuang Chen ",
+  "nguoi_tao_sheet": "Shean San Diego",
+  "loai_vach_nhip": "3/4",
+  "bpm": 100.0,
+  "mien_not_bat_dau_k1": 48,
+  "mien_not_bat_dau_k2": 24,
+  "duong_dan_nhac": "",
+  "duong_dan_loi": "",
+  "do_tre_nhac_ms": 0.0,
+  "do_tre_loi_ms": 0.0,
+  "khuong_1": [
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 0.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 1.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 3.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 3.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 4.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 6.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 6.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 7.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 8.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 9.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 10.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 12.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 12.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 13.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 15.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 15.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 59,
+      "mau_not": "1",
+      "nhip_dich": 16.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 17.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 18.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 19.0,
+      "nhip_giu": 3.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 24.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 25.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 27.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 27.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 28.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 30.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 30.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 31.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 32.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 33.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 34.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 36.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 36.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 37.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 39.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 39.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 59,
+      "mau_not": "1",
+      "nhip_dich": 40.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 41.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 42.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 43.0,
+      "nhip_giu": 3.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 48.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": -15,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 48.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 49.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 49.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 50.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 51.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 52.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "1",
+      "nhip_dich": 52.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 53.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 54.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 55.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "1",
+      "nhip_dich": 56.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 57.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 40,
+      "mau_not": "1",
+      "nhip_dich": 58.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 40,
+      "mau_not": "1",
+      "nhip_dich": 60.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 60.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 60.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 61.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 62.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 63.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 63.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 64.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 65.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 66.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 67.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 69.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 69.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 69.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 70.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 72.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 72.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 72.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 73.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 73.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 74.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 75.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 76.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 76.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 77.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 78.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 79.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 80.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 81.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 52,
+      "mau_not": "1",
+      "nhip_dich": 82.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 52,
+      "mau_not": "1",
+      "nhip_dich": 84.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 84.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 84.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 85.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 86.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 7,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 86.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 87.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 87.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 88.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 89.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 90.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 91.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 92.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 93.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 93.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 93.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 94.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 96.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 96.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 96.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 97.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 99.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 99.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 99.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 100.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 100.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 101.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 102.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 103.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 105.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 105.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 106.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 106.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 107.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 107.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 108.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 108.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 109.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 110.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 111.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 111.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 112.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 112.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 114.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 61,
+      "mau_not": "1",
+      "nhip_dich": 115.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 116.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 117.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 49,
+      "mau_not": "1",
+      "nhip_dich": 117.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 118.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 118.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 120.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 121.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 122.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 123.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 47,
+      "mau_not": "1",
+      "nhip_dich": 123.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 124.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 126.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 127.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 129.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 129.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 130.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 130.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 131.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 131.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 132.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 132.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 133.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 134.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 135.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 135.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 136.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 136.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 138.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 61,
+      "mau_not": "1",
+      "nhip_dich": 139.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 140.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 141.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 49,
+      "mau_not": "1",
+      "nhip_dich": 141.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 142.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 142.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 144.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 145.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 146.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 147.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 147.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 148.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 150.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 42,
+      "mau_not": "1",
+      "nhip_dich": 151.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 42,
+      "mau_not": "1",
+      "nhip_dich": 153.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 154.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 154.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": -9,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 154.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 155.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 156.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 157.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 157.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 158.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 159.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 160.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 160.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 161.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 162.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 163.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 164.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "1",
+      "nhip_dich": 165.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 166.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 166.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 167.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 168.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 169.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 169.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 170.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 171.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 172.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 172.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 173.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 174.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 175.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 176.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 177.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 178.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 178.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 179.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 180.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 181.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 181.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 182.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 183.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 184.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 184.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 185.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 186.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 187.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 188.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 189.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 190.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 190.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 191.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 192.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 193.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 193.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 194.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 195.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 196.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 196.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 197.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 198.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 199.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 200.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 201.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 202.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 10,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 202.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 203.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 203.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 204.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 204.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 205.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 206.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 206.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 207.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 207.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 208.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 209.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 209.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 210.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 210.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 211.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 212.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 212.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 213.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 213.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 214.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 215.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 215.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 216.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 216.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 217.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 218.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 218.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 219.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 219.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 220.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 221.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 221.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 222.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 222.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 223.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 70,
+      "mau_not": "1",
+      "nhip_dich": 224.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 224.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 225.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 225.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 226.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 226.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 68,
+      "mau_not": "1",
+      "nhip_dich": 227.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 227.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 70,
+      "mau_not": "1",
+      "nhip_dich": 228.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 228.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 229.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 229.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 230.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 230.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 231.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 232.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 232.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 68,
+      "mau_not": "1",
+      "nhip_dich": 233.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 233.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 70,
+      "mau_not": "1",
+      "nhip_dich": 234.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 234.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 235.0,
+      "nhip_giu": 2.25,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 235.0,
+      "nhip_giu": 2.25,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 237.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 237.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 237.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 237.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 238.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 238.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 239.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 239.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 240.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 240.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 241.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 242.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 242.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 243.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 243.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 244.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 244.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 245.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 245.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 246.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 247.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 247.0,
+      "nhip_giu": 2.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 249.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 249.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 250.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 250.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 68,
+      "mau_not": "1",
+      "nhip_dich": 251.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 251.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 70,
+      "mau_not": "1",
+      "nhip_dich": 252.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 252.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 253.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 253.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 254.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 254.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 255.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 256.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 256.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 68,
+      "mau_not": "1",
+      "nhip_dich": 257.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 257.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 70,
+      "mau_not": "1",
+      "nhip_dich": 258.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 258.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 67,
+      "mau_not": "1",
+      "nhip_dich": 259.0,
+      "nhip_giu": 2.25,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 259.0,
+      "nhip_giu": 2.25,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 261.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 261.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 261.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 261.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 262.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 262.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 263.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 263.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 264.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 264.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 265.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 266.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 266.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 267.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 267.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 268.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 268.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 269.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 269.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 270.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 271.0,
+      "nhip_giu": 3.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 271.0,
+      "nhip_giu": 3.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 274.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 274.25,
+      "nhip_giu": 1.75,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 276.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 277.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 279.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 279.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 280.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 282.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 282.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 283.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 284.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 285.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 286.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 288.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 288.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 289.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 291.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 291.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 59,
+      "mau_not": "1",
+      "nhip_dich": 292.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 293.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 294.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 295.0,
+      "nhip_giu": 3.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 300.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 301.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 303.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 303.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 304.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 306.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 306.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 307.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 308.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 309.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 310.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 312.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 312.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 313.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 315.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 315.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 59,
+      "mau_not": "1",
+      "nhip_dich": 316.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 317.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 318.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 319.0,
+      "nhip_giu": 3.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 324.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 325.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 325.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 326.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 327.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 328.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 328.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": -8,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "1",
+      "nhip_dich": 328.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 329.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 330.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "1",
+      "nhip_dich": 331.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "1",
+      "nhip_dich": 332.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 333.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 40,
+      "mau_not": "1",
+      "nhip_dich": 334.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 40,
+      "mau_not": "1",
+      "nhip_dich": 336.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "1",
+      "nhip_dich": 336.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 43,
+      "mau_not": "1",
+      "nhip_dich": 336.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 337.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 338.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 339.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 339.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 340.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 341.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 342.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 343.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 345.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 345.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 345.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 346.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 348.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 56,
+      "mau_not": "1",
+      "nhip_dich": 348.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 348.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 349.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 349.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 350.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 351.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 352.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 352.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 353.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 354.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 355.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 50,
+      "mau_not": "1",
+      "nhip_dich": 356.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 357.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 52,
+      "mau_not": "1",
+      "nhip_dich": 358.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 52,
+      "mau_not": "1",
+      "nhip_dich": 360.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 360.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 360.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 60,
+      "mau_not": "1",
+      "nhip_dich": 361.0,
+      "nhip_giu": 1.5,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 362.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 5,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 62,
+      "mau_not": "1",
+      "nhip_dich": 362.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 63,
+      "mau_not": "1",
+      "nhip_dich": 363.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 363.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 65,
+      "mau_not": "1",
+      "nhip_dich": 364.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 365.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 366.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 367.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 368.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 369.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 369.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 369.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 370.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 372.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 372.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 372.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 373.0,
+      "nhip_giu": 2.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 375.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 53,
+      "mau_not": "1",
+      "nhip_dich": 375.25,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 375.75,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 58,
+      "mau_not": "1",
+      "nhip_dich": 376.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 55,
+      "mau_not": "1",
+      "nhip_dich": 376.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 377.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 48,
+      "mau_not": "1",
+      "nhip_dich": 378.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 51,
+      "mau_not": "1",
+      "nhip_dich": 379.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 46,
+      "mau_not": "1",
+      "nhip_dich": 381.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "1",
+      "nhip_dich": 382.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    }
+  ],
+  "khuong_2": [
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 1.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 2.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 2.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 4.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 5.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 5.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 7.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 8.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 8.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 10.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 11.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 11.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 13.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 14.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 14.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 100,
+      "mau_not": "auto",
+      "nhip_dich": 16.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": -10,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 16.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 17.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 17.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 19.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 20.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 20.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 22.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 23.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 23.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 25.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 26.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 26.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 28.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 29.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 29.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 31.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 32.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 32.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 34.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 35.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 35.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 37.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 38.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 38.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 40.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 41.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 41.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 43.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 44.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 44.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 46.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 47.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 47.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 49.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 50.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 50.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 52.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 53.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 53.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 55.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 56.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 56.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 58.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 59.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 28,
+      "mau_not": "3",
+      "nhip_dich": 59.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 61.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 62.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 62.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 64.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 65.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 65.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 67.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 68.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 68.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 70.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 37,
+      "mau_not": "3",
+      "nhip_dich": 71.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 71.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 73.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 74.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 74.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 76.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 77.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 77.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 79.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 80.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 80.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 82.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 83.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 28,
+      "mau_not": "3",
+      "nhip_dich": 83.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 85.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 86.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 86.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 88.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 89.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 89.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 91.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 92.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 92.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 94.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 95.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 95.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 97.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 98.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 98.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 100.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 100.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 102.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 103.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 21,
+      "mau_not": "3",
+      "nhip_dich": 106.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 107.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 107.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 109.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 42,
+      "mau_not": "3",
+      "nhip_dich": 110.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 110.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 112.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "3",
+      "nhip_dich": 113.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 113.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 115.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 40,
+      "mau_not": "3",
+      "nhip_dich": 116.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 116.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 118.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 119.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 119.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 121.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 122.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 122.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 124.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 125.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 125.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 127.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 128.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 128.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 21,
+      "mau_not": "3",
+      "nhip_dich": 130.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 131.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 131.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 133.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 42,
+      "mau_not": "3",
+      "nhip_dich": 134.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 134.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 136.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 41,
+      "mau_not": "3",
+      "nhip_dich": 137.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 137.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 139.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 40,
+      "mau_not": "3",
+      "nhip_dich": 140.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 140.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 142.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 143.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 143.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 145.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 146.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 146.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 148.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 149.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 149.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 30,
+      "mau_not": "3",
+      "nhip_dich": 151.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 152.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 152.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 30,
+      "mau_not": "3",
+      "nhip_dich": 153.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 154.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 155.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 155.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 157.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 158.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 158.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 160.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 161.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 161.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 163.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 164.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 164.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 166.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 167.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 167.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 169.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 170.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 170.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 172.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 173.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 173.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 175.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 176.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 176.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 177.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 178.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 179.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 179.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 180.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 180.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 15,
+      "mau_not": "3",
+      "nhip_dich": 181.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 182.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 182.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 15,
+      "mau_not": "3",
+      "nhip_dich": 183.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 183.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 184.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 185.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 185.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 186.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 186.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 187.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 188.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 188.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 189.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 189.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 190.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 191.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 191.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 192.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 192.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 15,
+      "mau_not": "3",
+      "nhip_dich": 193.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 194.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 194.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 15,
+      "mau_not": "3",
+      "nhip_dich": 195.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 195.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 196.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 197.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 197.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 198.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 198.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 199.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 200.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 200.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 201.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 201.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 202.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 202.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 203.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 15,
+      "mau_not": "3",
+      "nhip_dich": 205.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 205.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 206.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 208.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 208.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 209.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 211.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 211.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 212.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 214.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 214.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 215.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 217.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 217.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 218.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 220.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 220.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 221.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 223.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 223.5,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 224.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 226.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 227.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 227.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 229.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 230.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 230.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 232.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 233.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 233.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 235.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 236.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 236.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 238.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 239.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 239.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 241.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 242.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 242.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 244.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 245.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 245.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 247.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 248.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 248.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 250.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 251.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 251.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 253.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 254.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 254.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 256.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 257.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 257.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 259.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 33,
+      "mau_not": "3",
+      "nhip_dich": 260.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 260.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 17,
+      "mau_not": "3",
+      "nhip_dich": 262.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 263.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 263.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 265.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 266.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 266.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 268.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 269.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 269.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 271.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 272.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 272.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 277.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 278.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 278.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 280.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 281.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 281.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 283.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 284.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 284.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 286.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 287.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 287.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 289.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 290.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 290.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 292.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 293.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 293.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 295.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 296.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 296.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 298.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 299.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 299.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 301.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 302.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 302.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 304.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 305.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 305.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 307.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 39,
+      "mau_not": "3",
+      "nhip_dich": 308.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 31,
+      "mau_not": "3",
+      "nhip_dich": 308.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 310.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 311.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 311.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 313.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 314.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 314.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 316.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 317.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 317.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 319.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 320.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 320.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 322.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 323.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 323.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 325.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 326.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 326.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 328.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 329.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 329.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 331.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 332.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 332.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 334.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 335.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 28,
+      "mau_not": "3",
+      "nhip_dich": 335.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 337.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 338.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 338.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 340.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 341.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 341.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 343.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 344.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 344.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 346.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 37,
+      "mau_not": "3",
+      "nhip_dich": 347.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 347.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 349.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 350.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 350.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 20,
+      "mau_not": "3",
+      "nhip_dich": 352.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 353.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 353.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 19,
+      "mau_not": "3",
+      "nhip_dich": 355.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 356.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 26,
+      "mau_not": "3",
+      "nhip_dich": 356.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 24,
+      "mau_not": "3",
+      "nhip_dich": 358.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 359.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 28,
+      "mau_not": "3",
+      "nhip_dich": 359.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 29,
+      "mau_not": "3",
+      "nhip_dich": 361.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 36,
+      "mau_not": "3",
+      "nhip_dich": 362.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 362.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 364.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 365.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 365.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 367.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 368.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 368.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 370.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 38,
+      "mau_not": "3",
+      "nhip_dich": 371.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 371.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 32,
+      "mau_not": "3",
+      "nhip_dich": 373.0,
+      "nhip_giu": 1.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 35,
+      "mau_not": "3",
+      "nhip_dich": 374.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 374.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 34,
+      "mau_not": "3",
+      "nhip_dich": 376.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 376.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 378.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 27,
+      "mau_not": "3",
+      "nhip_dich": 379.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 22,
+      "mau_not": "3",
+      "nhip_dich": 381.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    },
+    {
+      "id_not": 15,
+      "mau_not": "3",
+      "nhip_dich": 382.0,
+      "nhip_giu": 0.0,
+      "chuyen_not": 0,
+      "dau_hoa": "",
+      "ten_khac": ""
+    }
+  ]
+}

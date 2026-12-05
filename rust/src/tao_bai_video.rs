@@ -51,6 +51,7 @@ pub struct TaoVideo {
     vi_tri_dang_sua: i32,
 
     cac_moc: Vec<MocThoiGianJson>,
+    bai_hoc_mo: Option<String>,
 }
 
 #[godot_api]
@@ -460,7 +461,11 @@ impl TaoVideo {
             cac_moc_thoi_gian: self.cac_moc.clone(),
         };
 
-        let ket_qua = luu_file_video_json(&path_json.to_string(), &data);
+        let path_str = path_json.to_string();
+        let ket_qua = luu_file_video_json(&path_str, &data);
+        if ket_qua {
+            self.bai_hoc_mo = Some(path_str);
+        }
         let thong_bao = if ket_qua {
             TranslationServer::singleton().translate("TAOVIDEO_SAVE_SUCCESS").to_string()
         } else {
@@ -478,8 +483,20 @@ impl TaoVideo {
     }
 
     #[func]
+    pub fn get_bai_hoc_mo(&self) -> GString {
+        GString::from(self.bai_hoc_mo.as_deref().unwrap_or(""))
+    }
+
+    #[func]
+    pub fn dat_lai_bai_hoc_mo(&mut self) {
+        self.bai_hoc_mo = None;
+    }
+
+    #[func]
     pub fn mo_bai_hoc_json(&mut self, path: GString) -> bool {
-        if let Some(data) = doc_file_video_json(&path.to_string()) {
+        let path_str = path.to_string();
+        if let Some(data) = doc_file_video_json(&path_str) {
+            self.bai_hoc_mo = Some(path_str);
             self.set_ten_bai_hoc(GString::from(&data.ten_bai_hoc));
             self.set_nguoi_tao(GString::from(&data.nguoi_tao));
 
@@ -512,7 +529,7 @@ impl TaoVideo {
         }
     }
     #[func]
-    fn _mo_popup_luu(&mut self) {
+    pub fn luu_thanh_file_moi(&mut self) {
         let id_ngau_nhien = SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
@@ -535,6 +552,30 @@ impl TaoVideo {
             d.set_current_file(&GString::from(&ten_file_moi));
             d.popup_centered();
         }
+    }
+
+    #[func]
+    fn _mo_popup_luu(&mut self) {
+        if let Some(duong_dan_cu) = self.bai_hoc_mo.clone().filter(|p| !p.trim().is_empty()) {
+            if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuJson") {
+                d.set_access(Access::FILESYSTEM);
+                let duong_dan_abs = ProjectSettings::singleton()
+                    .globalize_path(&GString::from(&duong_dan_cu))
+                    .to_string()
+                    .replace('\\', "/");
+                if let Some((thu_muc, ten_file)) = duong_dan_abs.rsplit_once('/') {
+                    if !thu_muc.is_empty() {
+                        d.set_current_dir(&GString::from(thu_muc));
+                    }
+                    d.set_current_file(&GString::from(ten_file));
+                } else {
+                    d.set_current_file(&GString::from(&duong_dan_abs));
+                }
+                d.popup_centered();
+                return;
+            }
+        }
+        self.luu_thanh_file_moi();
     }
 
     #[func]
@@ -569,6 +610,7 @@ impl IControl for TaoVideo {
             che_do_sua: false,
             vi_tri_dang_sua: -1,
             cac_moc: Vec::new(),
+            bai_hoc_mo: None,
         }
     }
 

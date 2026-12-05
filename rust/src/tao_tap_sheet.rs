@@ -44,6 +44,7 @@ pub struct TaoTapLuyenSheet {
 
     cac_ghi_chu: BTreeMap<String, String>,
     bpm_tuy_chinh: f32,
+    bai_hoc_mo: Option<String>,
     #[export]
     tu_choi_thu_quay_ve: bool,
 }
@@ -535,7 +536,18 @@ impl TaoTapLuyenSheet {
 
     // ==================== LƯU / MỞ / CHƠI THỬ ĐOẠN LUYỆN TẬP ====================
     #[func]
+    pub fn get_bai_hoc_mo(&self) -> GString {
+        GString::from(self.bai_hoc_mo.as_deref().unwrap_or(""))
+    }
+
+    #[func]
+    pub fn dat_lai_bai_hoc_mo(&mut self) {
+        self.bai_hoc_mo = None;
+    }
+
+    #[func]
     pub fn luu_bai_luyen_tap(&mut self, path: GString) -> bool {
+        let path_str = path.to_string();
         let bpm = self.get_bpm_tuy_chinh();
         let bpm_opt = if bpm > 0.0 { Some(bpm) } else { None };
 
@@ -554,7 +566,10 @@ impl TaoTapLuyenSheet {
             bpm_tuy_chinh: bpm_opt,
             cac_ghi_chu: self.cac_ghi_chu.clone(),
         };
-        let ket_qua = luu_file_luyen_tap(&path.to_string(), &data);
+        let ket_qua = luu_file_luyen_tap(&path_str, &data);
+        if ket_qua && !path_str.starts_with("user://temp_") {
+            self.bai_hoc_mo = Some(path_str);
+        }
         let thong_bao = if ket_qua {
             TranslationServer::singleton().translate("TAOTAP_SAVE_SUCCESS").to_string()
         } else {
@@ -569,7 +584,11 @@ impl TaoTapLuyenSheet {
 
     #[func]
     pub fn mo_bai_luyen_tap(&mut self, path: GString) -> bool {
-        if let Some(data) = doc_file_luyen_tap(&path.to_string()) {
+        let path_str = path.to_string();
+        if let Some(data) = doc_file_luyen_tap(&path_str) {
+            if !path_str.starts_with("user://temp_") {
+                self.bai_hoc_mo = Some(path_str);
+            }
             self.set_ten_bai_hoc(GString::from(data.ten_bai_hoc));
             // Hàm này đã tự động đọc sheet gốc và gán BPM gốc vào Bpm_Spin
             self.set_duong_dan_sheet(GString::from(data.duong_dan_sheet));
@@ -675,14 +694,14 @@ impl TaoTapLuyenSheet {
         }
     }
     #[func]
-    fn _mo_popup_luu(&mut self) {
+    pub fn luu_thanh_file_moi(&mut self) {
         let ten_bai: String = self.get_ten_bai_hoc().to_string().trim().replace(" ", "_").to_lowercase();
 
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuJson") {
-            d.set_current_dir(&GString::from(format!("{}bai_hoc/choi_sheet", crate::ham_phu::lay_duong_dan_goc())));
-            
+            d.set_current_dir(&GString::from(format!("{}bai_hoc/luyen_tap_sheet", crate::ham_phu::lay_duong_dan_goc())));
+
             let id_ngau_nhien: u64 = SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs();
-            
+
             let ten_file_moi = if ten_bai.is_empty() {
                 format!("luyen_tap_{}.json", id_ngau_nhien)
             } else {
@@ -692,6 +711,26 @@ impl TaoTapLuyenSheet {
             d.set_current_file(&GString::from(&ten_file_moi));
             d.popup_centered();
         }
+    }
+
+    #[func]
+    fn _mo_popup_luu(&mut self) {
+        if let Some(duong_dan_cu) = self.bai_hoc_mo.clone().filter(|p| !p.trim().is_empty()) {
+            if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiLuuJson") {
+                let chuan = duong_dan_cu.replace('\\', "/");
+                if let Some((thu_muc, ten_file)) = chuan.rsplit_once('/') {
+                    if !thu_muc.is_empty() {
+                        d.set_current_dir(&GString::from(thu_muc));
+                    }
+                    d.set_current_file(&GString::from(ten_file));
+                } else {
+                    d.set_current_file(&GString::from(&chuan));
+                }
+                d.popup_centered();
+                return;
+            }
+        }
+        self.luu_thanh_file_moi();
     }
     #[func]
     fn _mo_popup_mo(&mut self) {
@@ -727,6 +766,7 @@ impl IControl for TaoTapLuyenSheet {
             khoa_dang_sua: String::new(),
             cac_ghi_chu: BTreeMap::new(),
             bpm_tuy_chinh: 0.0,
+            bai_hoc_mo: None,
             tu_choi_thu_quay_ve: false,
         }
     }

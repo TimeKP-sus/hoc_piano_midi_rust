@@ -15,6 +15,7 @@ var tao_tim_not_scene: PackedScene = load("res://scene/phantao/TaoTimNot.tscn")
 var tao_video_scene: PackedScene = load("res://scene/phantao/TaoVideo.tscn")
 var tao_danh_sach_scene: PackedScene = load("res://scene/phantao/TaoDanhSach.tscn")
 var quan_ly_file_scene: PackedScene = load("res://scene/phantao/QuanLyBaiHocJson.tscn")
+var quan_ly_nhap_xuat:PackedScene = load("res://scene/QuanLyImportExport.tscn")
 
 func _ready() -> void:
 	var cai_dat_reader: Object = ClassDB.instantiate("ManHinhCaiDat")
@@ -100,4 +101,9 @@ func _on_tao_bai_hoc_button_down() -> void:
 
 func _on_btn_quan_ly_file_button_down() -> void:
 	chuyen_scene(quan_ly_file_scene)
+	pass # Replace with function body.
+
+
+func _on_btn_quan_ly_nhap_xuat_button_down() -> void:
+	chuyen_scene(quan_ly_nhap_xuat)
 	pass # Replace with function body.

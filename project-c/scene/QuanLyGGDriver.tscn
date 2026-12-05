@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ckq0r0nngjs2s"]
+
+[ext_resource type="Script" uid="uid://hdaavi8j1v7b" path="res://gd/gg_driver.gd" id="1_ymqp1"]
+
+[node name="QuanLyGgDriver" type="Node" unique_id=62141769]
+script = ExtResource("1_ymqp1")

@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 5: Luyện tập toàn bài Music Box theo màu ngón 1-5",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/music_box_1796401336.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-32",
+  "bpm_tuy_chinh": 85.0,
+  "cac_ghi_chu": {
+    "0": "Đặt cố định 4 ngón đầu bài: D#4 (1-Đỏ), F#4 (2-Xanh lá), G#4 (3-Xanh dương), B4 (5-Tím).",
+    "8": "Lặp lại câu mở đầu lần 2 thật đều tay, chú ý 2 nốt móc đơn liên tiếp ở F#4 và G#4.",
+    "16": "Chuyển thế tay lên cao: đưa ngón 1 (Đỏ) vào F#4 để mở B4(2) - C#5(3) - D#5(4) - E5(5).",
+    "21": "Giữ chắc cụm móc kép nhanh D#5(4) - C#5(3) - D#5(4) - E5(5) -> D#5(4) rồi thả xuống G#4(1).",
+    "24": "Kết bài nhẹ nhàng: C#5(4) -> B4(3) -> A#4(2) -> B4(3)."
+  }
+}

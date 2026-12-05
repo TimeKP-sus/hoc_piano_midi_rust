@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://d3nlqn62vfu1r" path="res://asset/font/ARLRDBD.TTF" id="5_weqhr"]
 [ext_resource type="PackedScene" uid="uid://fl1kx5vr4reu" path="res://scene/PhimTuDo.tscn" id="6_6g7ni"]
 [ext_resource type="PackedScene" uid="uid://c5v7x2m8q4p1n" path="res://scene/menu/CaiDat.tscn" id="8_6g7ni"]
+[ext_resource type="PackedScene" path="res://scene/HuonDan/HuongDanChoi.tscn" id="9_huongdan"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nen_menu"]
 bg_color = Color(1.1551381e-06, 0.6100426, 0.90236866, 1)
@@ -124,6 +125,22 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjnyv"]
+content_margin_left = 28.0
+content_margin_right = 28.0
+bg_color = Color(0, 0, 0, 0.92200005)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 0.8509804)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.01, 0.12, 0.2, 0.4)
+shadow_size = 8
 
 [node name="MenuChinh" type="PhimTuDo" unique_id=1317055463]
 anchors_preset = 15
@@ -391,7 +408,16 @@ text = "MENU_MANAGE_LISTS"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Btn_QuanLyFile" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1587136346]
+[node name="Btn_QuanLyNhapXuat" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1587136346]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_vmede")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+text = "MENU_MANAGE_IMPORT_EXPORT"
+
+[node name="Btn_QuanLyFile2" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=479207779]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 4
@@ -545,6 +571,28 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
 text = "MENU_SAVE_NAME"
 
+[node name="bat_dau" parent="." unique_id=37073340 instance=ExtResource("1_t2k7j")]
+layout_mode = 1
+anchor_left = 0.8364583
+anchor_top = 0.9111112
+anchor_right = 0.9841251
+anchor_bottom = 0.9624445
+offset_top = -6.1035156e-05
+offset_right = -0.5201416
+offset_bottom = -0.44006348
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_cjnyv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
+text = "Hướng dẫn"
+path_scene_den = ExtResource("9_huongdan")
+loai_nut = "chuyen scene"
+metadata/_edit_pinned_properties_ = [&"path_scene_den"]
+metadata/_edit_use_anchors_ = true
+
 [connection signal="button_down" from="DanhSachNut/tao_bai_hoc" to="." method="_on_tao_bai_hoc_button_down" flags=3]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoSheetGoc" to="." method="_on_btn_tao_sheet_goc_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoTapLuyen" to="." method="_on_btn_tao_tap_luyen_button_down"]
@@ -552,7 +600,8 @@ text = "MENU_SAVE_NAME"
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoTimNot" to="." method="_on_btn_tao_tim_not_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoVideo" to="." method="_on_btn_tao_video_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_TaoDanhSach" to="." method="_on_btn_tao_danh_sach_button_down"]
-[connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_QuanLyFile" to="." method="_on_btn_quan_ly_file_button_down"]
+[connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_QuanLyNhapXuat" to="." method="_on_btn_quan_ly_nhap_xuat_button_down"]
+[connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_QuanLyFile2" to="." method="_on_btn_quan_ly_file_button_down"]
 [connection signal="button_down" from="PanelChonLoaiBaiHoc/PanelChinh/VBox/Btn_DongPanel" to="." method="_on_btn_dong_panel_button_down"]
 [connection signal="pressed" from="KhungNguoiDung/HBox/Btn_MoDoiTen" to="." method="_on_btn_mo_doi_ten_pressed"]
 [connection signal="text_submitted" from="PanelDoiTen/PanelChinh/VBox/InputTenMoi" to="." method="_on_input_ten_moi_text_submitted"]

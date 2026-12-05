@@ -1,50 +1,50 @@
 {
   "ten_chuong": "Chương 0: Hướng Dẫn Cho Người Mới Bắt Đầu",
   "bai_hoc": [
-    {
-      "ten_bai_hoc": "Bài 1: Nhận diện phím Đô (C) theo cụm 2 phím đen",
-      "loai_bai_hoc": "tim_not",
-      "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 2: Làm quen thế 5 ngón tay phải (C4-G4) & tay trái (C3-G3)",
-      "loai_bai_hoc": "tim_not",
-      "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_02_5_ngon.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 3: Tập cảm âm cơ bản trong 5 nốt đầu tiên",
-      "loai_bai_hoc": "nghe_va_doan_not",
-      "duong_dan": "res://bai_hoc/nghe_va_doan_not/nguoi_moi_nghe_not_01.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 4: Tập chạy 5 ngón tay phải (Chế độ chờ)",
-      "loai_bai_hoc": "tap_luyen_sheet",
-      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_01_tay_phai.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 5: Tập chạy 5 ngón tay trái (Chế độ chờ)",
-      "loai_bai_hoc": "tap_luyen_sheet",
-      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_02_tay_trai.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 6: Ghép 2 tay song song cơ bản",
-      "loai_bai_hoc": "tap_luyen_sheet",
-      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_03_ghep_2_tay.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 7: Làm quen 3 hợp âm nền tảng (C, F, G)",
-      "loai_bai_hoc": "tim_not",
-      "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_03_hop_am.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 8: Tập tay phải bài đầu tiên - Ode to Joy (Chậm)",
-      "loai_bai_hoc": "tap_luyen_sheet",
-      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_04_ode_to_joy_phai.json"
-    },
-    {
-      "ten_bai_hoc": "Bài 9: Hoàn thành tác phẩm đầu tiên - Ode to Joy (2 tay)",
-      "loai_bai_hoc": "choi_sheet",
-      "duong_dan": "res://bai_hoc/choi_sheet/nguoi_moi_ode_to_joy_01.json"
-    }
+	{
+	  "ten_bai_hoc": "Bài 1: Nhận diện phím Đô (C) theo cụm 2 phím đen",
+	  "loai_bai_hoc": "tim_not",
+	  "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 2: Làm quen thế 5 ngón tay phải (C4-G4) & tay trái (C3-G3)",
+	  "loai_bai_hoc": "tim_not",
+	  "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_02_5_ngon.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 3: Tập cảm âm cơ bản trong 5 nốt đầu tiên",
+	  "loai_bai_hoc": "nghe_va_doan_not",
+	  "duong_dan": "res://bai_hoc/nghe_va_doan_not/nguoi_moi_nghe_not_01.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 4: Tập chạy 5 ngón tay phải (Chế độ chờ)",
+	  "loai_bai_hoc": "tap_luyen_sheet",
+	  "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_01_tay_phai.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 5: Tập chạy 5 ngón tay trái (Chế độ chờ)",
+	  "loai_bai_hoc": "tap_luyen_sheet",
+	  "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_02_tay_trai.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 6: Ghép 2 tay song song cơ bản",
+	  "loai_bai_hoc": "tap_luyen_sheet",
+	  "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_03_ghep_2_tay.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 7: Làm quen 3 hợp âm nền tảng (C, F, G)",
+	  "loai_bai_hoc": "tim_not",
+	  "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_03_hop_am.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 8: Tập tay phải bài đầu tiên - Ode to Joy (Chậm)",
+	  "loai_bai_hoc": "tap_luyen_sheet",
+	  "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_04_ode_to_joy_phai.json"
+	},
+	{
+	  "ten_bai_hoc": "Bài 9: Hoàn thành tác phẩm đầu tiên - Ode to Joy (2 tay)",
+	  "loai_bai_hoc": "choi_sheet",
+	  "duong_dan": "res://bai_hoc/choi_sheet/nguoi_moi_ode_to_joy_01.json"
+	}
   ]
 }

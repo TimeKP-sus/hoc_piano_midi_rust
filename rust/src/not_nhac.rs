@@ -242,6 +242,7 @@ impl NotNhac {
 
         self.base_mut().queue_redraw();
     }
+
     pub fn thiet_lap_giao_dien_not_den(&mut self) {
         if !co_thang_giang(self.id_not) || self.la_vach_canh_bao {
             return;
@@ -250,20 +251,19 @@ impl NotNhac {
         // 1. Lấy node "nen" (Panel) để thu nhỏ chiều cao và làm đậm màu
         if let Some(mut panel) = self.base_mut().try_get_node_as::<Panel>("nen") {
             // Lấy kích thước hiện tại
-            let size = panel.get_size();
+            let size: Vector2 = panel.get_size();
             
             // Ép dẹp trục Y (Ví dụ từ 14px xuống 10px), giữ nguyên trục X
-            let chieu_cao_moi = size.y * 0.7; 
+            let chieu_cao_moi: f32 = size.y * 0.9; 
             panel.set_size(Vector2::new(size.x, chieu_cao_moi));
             
             // Căn giữa lại trục Y sau khi thu nhỏ
-            let pos = panel.get_position();
-            let y_offset = (size.y - chieu_cao_moi) / 2.0;
-            panel.set_position(Vector2::new(pos.x, pos.y + y_offset));
+            let pos: Vector2 = panel.get_position();
+            panel.set_position(Vector2::new(pos.x, pos.y + 3.0));
             
             // Làm đậm màu nền hiện tại lên một chút (giảm độ sáng RGB đi 20%)
-            let mau_cu = panel.get_self_modulate();
-            let mau_dam_hon = Color::from_rgba(
+            let mau_cu: Color = panel.get_self_modulate();
+            let mau_dam_hon: Color = Color::from_rgba(
                 (mau_cu.r * 0.8).max(0.0),
                 (mau_cu.g * 0.8).max(0.0),
                 (mau_cu.b * 0.8).max(0.0),
@@ -272,12 +272,11 @@ impl NotNhac {
             panel.set_self_modulate(mau_dam_hon);
         }
 
-        // 2. Thu nhỏ chữ Label (C#4, D♭4...) một chút để vừa với nốt dẹp
+        // 2. Thu nhỏ chữ
         if let Some(mut label) = self.base_mut().try_get_node_as::<Label>("Label") {
-            label.set_scale(Vector2::new(0.85, 0.85));
-            // Căn chữ dịch xuống 1 chút cho cân đối
-            let lbl_pos = label.get_position();
-            label.set_position(Vector2::new(lbl_pos.x, lbl_pos.y + 1.5));
+            label.set_scale(Vector2::new(0.9, 0.9));
+            let label_pos: Vector2 = label.get_position();
+            label.set_position(Vector2::new(label_pos.x, label_pos.y+2.0));
         }
     }
 }
@@ -306,7 +305,7 @@ impl IArea2D for NotNhac {
             } else {
                 (2.0, Color::from_rgba(0.6, 0.2, 0.9, 0.6))
             };
-            let hinh_chu_nhat = Rect2::new(Vector2::new(0.0, -2.0), Vector2::new(do_rong, 220.0));
+            let hinh_chu_nhat: Rect2 = Rect2::new(Vector2::new(0.0, -2.0), Vector2::new(do_rong, 220.0));
             self.base_mut().draw_rect(hinh_chu_nhat, mau_canh_bao);
         }
     }
