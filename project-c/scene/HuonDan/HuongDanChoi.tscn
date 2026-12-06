@@ -1,8 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://pebqc3ucp37a"]
 
-[ext_resource type="Script" path="res://scene/HuonDan/huong_dan_choi.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://k1qhslspxbyb" path="res://scene/HuonDan/huong_dan_choi.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="2_rdiu1"]
 
-[node name="HuongDanChoi" type="Control"]
+[sub_resource type="LabelSettings" id="LabelSettings_cjnyv"]
+font = ExtResource("2_rdiu1")
+font_size = 35
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="HuongDanChoi" type="Control" unique_id=1524655017]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="NenChinh" type="ColorRect" parent="."]
+[node name="NenChinh" type="ColorRect" parent="." unique_id=356645299]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +28,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.956863, 0.945098, 0.917647, 1)
 
-[node name="KhungNoiDung" type="MarginContainer" parent="."]
+[node name="KhungNoiDung" type="MarginContainer" parent="." unique_id=1680882494]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,80 +40,81 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="KhungNoiDung"]
+[node name="VBox" type="VBoxContainer" parent="KhungNoiDung" unique_id=1308867562]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ThanhTieuDe" type="HBoxContainer" parent="KhungNoiDung/VBox"]
+[node name="ThanhTieuDe" type="HBoxContainer" parent="KhungNoiDung/VBox" unique_id=1583302663]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="NutQuayLai" type="Button" parent="KhungNoiDung/VBox/ThanhTieuDe"]
+[node name="NutQuayLai" type="Button" parent="KhungNoiDung/VBox/ThanhTieuDe" unique_id=1129778118]
 custom_minimum_size = Vector2(180, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "← Quay lại"
 
-[node name="NhanTieuDe" type="Label" parent="KhungNoiDung/VBox/ThanhTieuDe"]
+[node name="NhanTieuDe" type="Label" parent="KhungNoiDung/VBox/ThanhTieuDe" unique_id=1536628158]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.0352941, 0.137255, 0.235294, 1)
 theme_override_font_sizes/font_size = 32
 text = "HƯỚNG DẪN LUYỆN TẬP PIANO"
+label_settings = SubResource("LabelSettings_cjnyv")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ThanhChonMuc" type="HBoxContainer" parent="KhungNoiDung/VBox"]
+[node name="ThanhChonMuc" type="HBoxContainer" parent="KhungNoiDung/VBox" unique_id=337969171]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnTongQuan" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc"]
+[node name="BtnTongQuan" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=1615479710]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "1. Bàn phím & MIDI"
 
-[node name="BtnTimNot" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc"]
+[node name="BtnTimNot" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=145372956]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "2. Tìm nốt"
 
-[node name="BtnNgheNot" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc"]
+[node name="BtnNgheNot" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=642557271]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "3. Nghe đoán nốt"
 
-[node name="BtnChoiSheet" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc"]
+[node name="BtnChoiSheet" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=1299010225]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "4. Tập & Chơi Sheet"
 
-[node name="KhungBoGoc" type="PanelContainer" parent="KhungNoiDung/VBox"]
+[node name="KhungBoGoc" type="PanelContainer" parent="KhungNoiDung/VBox" unique_id=1103587029]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LeTrong" type="MarginContainer" parent="KhungNoiDung/VBox/KhungBoGoc"]
+[node name="LeTrong" type="MarginContainer" parent="KhungNoiDung/VBox/KhungBoGoc" unique_id=1660188995]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="NoiDungHuongDan" type="RichTextLabel" parent="KhungNoiDung/VBox/KhungBoGoc/LeTrong"]
+[node name="NoiDungHuongDan" type="RichTextLabel" parent="KhungNoiDung/VBox/KhungBoGoc/LeTrong" unique_id=1497977259]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_colors/default_color = Color(0.960784, 0.968627, 0.980392, 1)
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 21
 bbcode_enabled = true
-scroll_active = true
-selection_enabled = true
 autowrap_mode = 2
+selection_enabled = true

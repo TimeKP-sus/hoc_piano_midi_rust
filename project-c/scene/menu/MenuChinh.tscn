@@ -9,7 +9,7 @@
 [ext_resource type="FontFile" uid="uid://d3nlqn62vfu1r" path="res://asset/font/ARLRDBD.TTF" id="5_weqhr"]
 [ext_resource type="PackedScene" uid="uid://fl1kx5vr4reu" path="res://scene/PhimTuDo.tscn" id="6_6g7ni"]
 [ext_resource type="PackedScene" uid="uid://c5v7x2m8q4p1n" path="res://scene/menu/CaiDat.tscn" id="8_6g7ni"]
-[ext_resource type="PackedScene" path="res://scene/HuonDan/HuongDanChoi.tscn" id="9_huongdan"]
+[ext_resource type="PackedScene" uid="uid://pebqc3ucp37a" path="res://scene/HuonDan/HuongDanChoi.tscn" id="9_huongdan"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nen_menu"]
 bg_color = Color(1.1551381e-06, 0.6100426, 0.90236866, 1)
@@ -294,7 +294,7 @@ anchor_top = 0.9166667
 anchor_right = 0.41666666
 anchor_bottom = 0.962963
 grow_vertical = 0
-text = "Ver 0.5 • Godot & Rust Engine • TimeKP"
+text = "Test • Godot & Rust Engine • TimeKP"
 label_settings = SubResource("LabelSettings_prnif")
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true

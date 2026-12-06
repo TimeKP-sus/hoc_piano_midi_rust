@@ -30,12 +30,14 @@ position = Vector2(130, 110.5)
 shape = SubResource("RectangleShape2D_tdxtm")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=797989304]
-layout_mode = 0
-offset_left = 128.0
-offset_top = 1.0
-offset_right = 131.0
-offset_bottom = 209.0
-color = Color(0.28118682, 0.28118688, 0.28118682, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0671875
+anchor_top = 0.0045045046
+anchor_right = 0.06822917
+anchor_bottom = 0.990991
+color = Color(0.32272613, 0.32272613, 0.32272613, 0.49500003)
+metadata/_edit_use_anchors_ = true
 
 [connection signal="area_entered" from="NhanDien" to="." method="kiem_tra_not_vao"]
 [connection signal="area_exited" from="NhanDien" to="." method="kiem_tra_not_ra"]

@@ -1882,7 +1882,7 @@ impl TaoSheet {
 
     #[func]
     pub fn thuc_hien_nhap_midi(&mut self, duong_dan: GString) {
-        let mut midi: MIDIRead = MIDIRead::new(&duong_dan.to_string(), "", "", "Tác giả");
+        let mut midi: MIDIRead = MIDIRead::new(&duong_dan.to_string(), "", "", "");
 
         if midi.khoi_tao() {
             self.bai_hoc_mo = None;       
@@ -1935,11 +1935,11 @@ impl TaoSheet {
     }
 
     pub fn cap_nhat_mien_theo_vi_tri_nhip(&mut self) {
-        let mien_k1_goc = self.mien_k1_spin
+        let mien_k1_goc: i32 = self.mien_k1_spin
             .as_ref()
             .map(|s| s.get_value() as i32)
             .unwrap_or(36);
-        let mien_k2_goc = self.mien_k2_spin
+        let mien_k2_goc: i32 = self.mien_k2_spin
             .as_ref()
             .map(|s| s.get_value() as i32)
             .unwrap_or(24);
@@ -1951,7 +1951,7 @@ impl TaoSheet {
             }
         }
 
-        let mut mien_k2_ht = mien_k2_goc;
+        let mut mien_k2_ht: i32 = mien_k2_goc;
         for not in &self.ds_not_k2 {
             if not.id_not == 100 && not.nhip_dich <= self.nhip_hien_tai + 0.01 {
                 mien_k2_ht = (mien_k2_ht + not.chuyen_not).clamp(0, 67);

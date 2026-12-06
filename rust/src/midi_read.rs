@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, vec::IntoIter};
 use godot::classes::FileAccess;
 use godot::global::godot_print;
 use midly::{ MetaMessage, MidiMessage, Smf, Timing, TrackEventKind };
@@ -81,8 +81,8 @@ impl MIDIRead {
                             }
                         }
                         MetaMessage::TimeSignature(tu_so, mau_so_luy_thua, _, _) => {
-                            let mau_so = 2_u32.pow(mau_so_luy_thua as u32);
-                            let chuoi_nhip = format!("{}/{}", tu_so, mau_so);
+                            let mau_so: u32 = 2_u32.pow(mau_so_luy_thua as u32);
+                            let chuoi_nhip: String = format!("{}/{}", tu_so, mau_so);
                             if matches!(chuoi_nhip.as_str(), "4/4" | "3/4" | "3/8" | "2/4" | "6/8") {
                                 self.loai_vach_nhip = chuoi_nhip;
                             }
@@ -121,7 +121,7 @@ impl MIDIRead {
                     },
                     TrackEventKind::Midi { message, .. } => match message {
                         MidiMessage::NoteOn { key, vel } => {
-                            let k = key.as_int();
+                            let k: u8 = key.as_int();
                             if vel.as_int() > 0 {
                                 phim_dang_giu.insert(k, tick_hien_tai);
                             } else if let Some(tick_bat_dau) = phim_dang_giu.remove(&k) {
@@ -176,9 +176,9 @@ impl MIDIRead {
         }
 
         let (mut ds_tho_k1, mut ds_tho_k2) = if cac_track_co_not.len() >= 2 {
-            let mut iter = cac_track_co_not.into_iter();
-            let mut t1 = iter.next().unwrap_or_default();
-            let mut t2 = iter.next().unwrap_or_default();
+            let mut iter: IntoIter<Vec<NotNhacJson>> = cac_track_co_not.into_iter();
+            let mut t1: Vec<NotNhacJson> = iter.next().unwrap_or_default();
+            let mut t2: Vec<NotNhacJson> = iter.next().unwrap_or_default();
 
             let tb_t1: f32 = t1.iter().map(|n| n.id_not as f32).sum::<f32>() / (t1.len() as f32);
             let tb_t2: f32 = t2.iter().map(|n| n.id_not as f32).sum::<f32>() / (t2.len() as f32);
@@ -187,8 +187,8 @@ impl MIDIRead {
             }
             (t1, t2)
         } else {
-            let mut k1 = Vec::new();
-            let mut k2 = Vec::new();
+            let mut k1: Vec<NotNhacJson> = Vec::new();
+            let mut k2: Vec<NotNhacJson> = Vec::new();
             for mut not in cac_track_co_not.into_iter().next().unwrap_or_default() {
                 if not.id_not >= 36 {
                     not.mau_not = String::from("1");

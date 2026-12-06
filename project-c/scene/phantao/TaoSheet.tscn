@@ -637,7 +637,7 @@ filters = PackedStringArray("*.json ; Sheet Music JSON")
 
 [node name="HopThoaiMoFile" type="FileDialog" parent="." unique_id=1251177859]
 oversampling_override = 1.0
-title = "TAOSHEET_OPEN_FILE"
+title = "Open a File"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
@@ -648,7 +648,7 @@ filters = PackedStringArray("*.json ; Sheet Music JSON")
 
 [node name="HopThoaiNhapMid" type="FileDialog" parent="." unique_id=1888820345]
 oversampling_override = 1.0
-title = "TAOSHEET_OPEN_FILE"
+title = "Open a File"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
@@ -964,7 +964,7 @@ text = "TAOSHEET_DONE"
 
 [node name="HopThoaiChonNhac" type="FileDialog" parent="." unique_id=1892347315]
 oversampling_override = 1.0
-title = "TAOSHEET_OPEN_FILE"
+title = "Open a File"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
@@ -973,7 +973,7 @@ access = 2
 filters = PackedStringArray("*.mp3, *.ogg, *.wav ; Audio Files")
 
 [node name="HopThoaiChonLoi" type="FileDialog" parent="." unique_id=1892347316]
-title = "TAOSHEET_OPEN_FILE"
+title = "Open a File"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
