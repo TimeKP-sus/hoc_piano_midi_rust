@@ -13,12 +13,11 @@ font_size = 14
 
 [node name="cum_phim" type="CumPhimDan" unique_id=1052476577]
 anchors_preset = -1
-anchor_right = 0.18300001
-anchor_bottom = 0.13900001
-offset_right = 0.63998413
-offset_bottom = -0.120010376
+anchor_right = 0.18333334
+anchor_bottom = 0.1388889
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="1" parent="." unique_id=1370602249 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -32,6 +31,7 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="3" parent="." unique_id=56781528 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -44,6 +44,7 @@ offset_bottom = 214.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="5" parent="." unique_id=604186716 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -56,6 +57,7 @@ offset_bottom = 214.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="6" parent="." unique_id=1736795912 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -68,6 +70,7 @@ offset_bottom = 214.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="8" parent="." unique_id=282370675 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -80,6 +83,7 @@ offset_bottom = 214.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="10" parent="." unique_id=785926282 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -92,6 +96,7 @@ offset_bottom = 214.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="12" parent="." unique_id=1193145905 instance=ExtResource("1_thw8e")]
 layout_mode = 0
@@ -104,6 +109,7 @@ offset_bottom = 214.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_ln04q")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="2" parent="." unique_id=418213654 instance=ExtResource("1_thw8e")]
 modulate = Color(0, 0, 0, 1)
@@ -118,6 +124,7 @@ offset_bottom = 123.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_thw8e")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="4" parent="." unique_id=928997669 instance=ExtResource("1_thw8e")]
 modulate = Color(0, 0, 0, 1)
@@ -131,6 +138,7 @@ offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_thw8e")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="7" parent="." unique_id=1643584363 instance=ExtResource("1_thw8e")]
 modulate = Color(0, 0, 0, 1)
@@ -144,6 +152,7 @@ offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_thw8e")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="9" parent="." unique_id=1571747214 instance=ExtResource("1_thw8e")]
 modulate = Color(0, 0, 0, 1)
@@ -157,6 +166,7 @@ offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_thw8e")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="11" parent="." unique_id=1275941464 instance=ExtResource("1_thw8e")]
 modulate = Color(0, 0, 0, 1)
@@ -170,6 +180,7 @@ offset_bottom = 122.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_thw8e")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="p1" type="Label" parent="." unique_id=1638694673]
 visible = false

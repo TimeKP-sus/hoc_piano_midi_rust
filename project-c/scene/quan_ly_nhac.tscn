@@ -61,6 +61,7 @@ scale = Vector2(1.4, 1.4)
 metadata/_edit_use_anchors_ = true
 
 [node name="thoi_gian" type="Label" parent="." unique_id=704376125]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.009895833

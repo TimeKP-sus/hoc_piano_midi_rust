@@ -18,6 +18,8 @@ var quan_ly_file_scene: PackedScene = load("res://scene/phantao/QuanLyBaiHocJson
 var quan_ly_nhap_xuat:PackedScene = load("res://scene/QuanLyImportExport.tscn")
 
 func _ready() -> void:
+	if get_tree():
+		get_tree().set_meta("danh_sach_chuong_dang_chon", "all")
 	var cai_dat_reader: Object = ClassDB.instantiate("ManHinhCaiDat")
 	if cai_dat_reader:
 		var ngon_ngu: String = cai_dat_reader.call("doc_ngon_ngu_luu")

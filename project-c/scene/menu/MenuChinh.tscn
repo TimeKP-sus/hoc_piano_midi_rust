@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://fl1kx5vr4reu" path="res://scene/PhimTuDo.tscn" id="6_6g7ni"]
 [ext_resource type="PackedScene" uid="uid://c5v7x2m8q4p1n" path="res://scene/menu/CaiDat.tscn" id="8_6g7ni"]
 [ext_resource type="PackedScene" uid="uid://pebqc3ucp37a" path="res://scene/HuonDan/HuongDanChoi.tscn" id="9_huongdan"]
+[ext_resource type="Theme" path="res://asset/theme/theme_1.tres" id="10_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nen_menu"]
 bg_color = Color(1.1551381e-06, 0.6100426, 0.90236866, 1)
@@ -149,6 +150,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cjnyv")
+theme = ExtResource("10_theme")
 
 [node name="NenMau" type="Panel" parent="." unique_id=297314070]
 layout_mode = 1
@@ -160,8 +162,8 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nen_menu")
 
 [node name="110215" type="Sprite2D" parent="." unique_id=1849311134]
-position = Vector2(981, 518)
-scale = Vector2(1.9660002, 1.6371813)
+position = Vector2(965.49994, 530.5)
+scale = Vector2(1.9350001, 1.6296852)
 texture = ExtResource("1_4nvyv")
 
 [node name="CumTieuDe" type="VBoxContainer" parent="." unique_id=347353530]
@@ -361,6 +363,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CREATE_SHEET"
 
 [node name="Btn_TaoTapLuyen" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1503505311]
@@ -369,6 +374,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CREATE_PRACTICE"
 
 [node name="Btn_TaoNgheNot" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1542691691]
@@ -377,6 +385,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CREATE_LISTEN"
 
 [node name="Btn_TaoTimNot" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=2131312554]
@@ -385,6 +396,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CREATE_FIND_NOTES"
 
 [node name="Btn_TaoVideo" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1582373176]
@@ -393,6 +407,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CREATE_VIDEO"
 
 [node name="Btn_TaoDanhSach" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1833740341]
@@ -402,6 +419,9 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_MANAGE_LISTS"
 
 [node name="Space" type="Control" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=52932425]
@@ -415,6 +435,9 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_MANAGE_IMPORT_EXPORT"
 
 [node name="Btn_QuanLyFile2" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=479207779]
@@ -424,6 +447,9 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_MANAGE_FILES"
 
 [node name="Btn_DongPanel" type="Button" parent="PanelChonLoaiBaiHoc/PanelChinh/VBox" unique_id=1393039762]
@@ -433,7 +459,10 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CLOSE"
 
 [node name="KhungNguoiDung" type="Panel" parent="." unique_id=1901000001]
@@ -477,6 +506,7 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CHANGE_NAME"
 
 [node name="PanelDoiTen" type="Control" parent="." unique_id=1901000005]
@@ -559,7 +589,10 @@ custom_minimum_size = Vector2(140, 50)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_CANCEL"
 
 [node name="Btn_LuuTen" type="Button" parent="PanelDoiTen/PanelChinh/VBox/HBoxNut" unique_id=1901000015]
@@ -568,7 +601,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_vmede")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_menu_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_menu_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_menu_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_menu_focus")
 text = "MENU_SAVE_NAME"
 
 [node name="bat_dau" parent="." unique_id=37073340 instance=ExtResource("1_t2k7j")]

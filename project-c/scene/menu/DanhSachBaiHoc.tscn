@@ -4,9 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://i3s0mud0bk3w" path="res://asset/110215.jpg" id="2_bgimg"]
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="3_irrk0"]
 [ext_resource type="FontFile" uid="uid://dery6xs06a777" path="res://asset/font/ariblk.ttf" id="3_purpp"]
+[ext_resource type="Theme" uid="uid://ca1hsjk8l33k7" path="res://asset/theme/theme_1.tres" id="4_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nen_chinh"]
-bg_color = Color(0, 0.4, 0.6, 1)
+bg_color = Color(0.015, 0.07, 0.13, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_quay_lai_normal"]
 bg_color = Color(0.12, 0.47, 0.74, 0.92)
@@ -99,6 +100,70 @@ font_color = Color(0.9, 0.96, 1, 1)
 outline_size = 4
 outline_color = Color(0.01, 0.14, 0.25, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dropdown_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 30.0
+content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.2, 0.34, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.3, 0.68, 0.9, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.08, 0.16, 0.3)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dropdown_pressed"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 30.0
+content_margin_bottom = 7.0
+bg_color = Color(0.02, 0.14, 0.26, 1)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.78, 0.96, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dropdown_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 30.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.38, 0.58, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.68, 0.92, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.08, 0.45, 0.72, 0.35)
+shadow_size = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dropdown_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.95, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nut_loc"]
 content_margin_left = 14.0
 content_margin_top = 8.0
@@ -152,6 +217,22 @@ font_color = Color(0.88, 0.96, 1, 1)
 outline_size = 5
 outline_color = Color(0.02, 0.16, 0.28, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0nay"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.87857616, 0.58661175, 0.021698663, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.58, 0.88, 1, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khung_thong_tin"]
 content_margin_left = 18.0
 content_margin_top = 18.0
@@ -174,6 +255,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("1_irrk0")
 
 [node name="NenMau" type="Panel" parent="." unique_id=1486517747]
@@ -254,11 +336,14 @@ label_settings = SubResource("LabelSettings_nhan_loc")
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.82, 0.94, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_irrk0")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_nut_loc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_o_tim_kiem_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dropdown_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dropdown_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dropdown_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dropdown_focus")
 selected = 0
 item_count = 5
 popup/item_0/text = "DANHSACH_MODE_ALL"
@@ -281,11 +366,14 @@ label_settings = SubResource("LabelSettings_nhan_loc")
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.82, 0.94, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_irrk0")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_nut_loc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_o_tim_kiem_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dropdown_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dropdown_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dropdown_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dropdown_focus")
 selected = 0
 item_count = 3
 popup/item_0/text = "DANHSACH_SORT_DEFAULT"
@@ -327,6 +415,23 @@ label_settings = SubResource("LabelSettings_tieu_de_cot")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Btn_MoPanelChuong" type="Button" parent="menu_trai" unique_id=1751695438]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 14.0
+offset_top = 56.0
+offset_right = -14.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_c0nay")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
+text = "Tìm chương"
+
 [node name="VScrollBar" type="VScrollBar" parent="menu_trai" unique_id=1625892632]
 visible = false
 layout_mode = 0
@@ -340,7 +445,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 14.0
-offset_top = 58.0
+offset_top = 116.0
 offset_right = -14.0
 offset_bottom = -16.0
 grow_horizontal = 2
@@ -435,5 +540,176 @@ theme_override_font_sizes/normal_font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_khung_thong_tin")
 bbcode_enabled = true
 text = "DANHSACH_DETAILS_HINT"
+
+[node name="PanelTongChuong" type="ColorRect" parent="." unique_id=2100990001]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.06, 0.12, 0.78)
+
+[node name="KhungChinh" type="Panel" parent="PanelTongChuong" unique_id=2100990002]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.07
+anchor_right = 0.92
+anchor_bottom = 0.93
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_khu_vuc")
+
+[node name="VBox" type="VBoxContainer" parent="PanelTongChuong/KhungChinh" unique_id=2100990003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="HangTieuDe" type="HBoxContainer" parent="PanelTongChuong/KhungChinh/VBox" unique_id=2100990004]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TieuDe" type="Label" parent="PanelTongChuong/KhungChinh/VBox/HangTieuDe" unique_id=2100990005]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "📚 TỔNG HỢP TẤT CẢ CÁC CHƯƠNG"
+label_settings = SubResource("LabelSettings_tieu_de_cot")
+vertical_alignment = 1
+
+[node name="ThongKeChuong_Lbl" type="Label" parent="PanelTongChuong/KhungChinh/VBox/HangTieuDe" unique_id=2100990006]
+layout_mode = 2
+text = "0 chương"
+label_settings = SubResource("LabelSettings_nhan_loc")
+vertical_alignment = 1
+
+[node name="Btn_TatCaBaiHoc" type="Button" parent="PanelTongChuong/KhungChinh/VBox/HangTieuDe" unique_id=2100990007]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_nut_loc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
+text = "🌐 Tất cả bài học"
+
+[node name="Btn_DongPanelChuong" type="Button" parent="PanelTongChuong/KhungChinh/VBox/HangTieuDe" unique_id=2100990008]
+custom_minimum_size = Vector2(120, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_quay_lai_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_quay_lai_hover")
+text = "✖ Đóng"
+
+[node name="HangBoLoc" type="HBoxContainer" parent="PanelTongChuong/KhungChinh/VBox" unique_id=2100990009]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimKiemChuong_Input" type="LineEdit" parent="PanelTongChuong/KhungChinh/VBox/HangBoLoc" unique_id=2100990010]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.82, 0.95, 0.75)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_o_tim_kiem")
+theme_override_styles/focus = SubResource("StyleBoxFlat_o_tim_kiem_focus")
+placeholder_text = "🔍 Tìm tên chương hoặc tên bài học trong chương..."
+
+[node name="LocChuong_Opt" type="OptionButton" parent="PanelTongChuong/KhungChinh/VBox/HangBoLoc" unique_id=2100990011]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.82, 0.94, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_dropdown_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dropdown_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dropdown_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dropdown_focus")
+selected = 0
+item_count = 9
+popup/item_0/text = "Tất cả trạng thái & loại"
+popup/item_0/id = 0
+popup/item_1/text = "Chưa học (0%)"
+popup/item_1/id = 1
+popup/item_2/text = "Chưa hoàn thành"
+popup/item_2/id = 2
+popup/item_3/text = "Đã hoàn thành (100%)"
+popup/item_3/id = 3
+popup/item_4/text = "Có Chơi Sheet"
+popup/item_4/id = 4
+popup/item_5/text = "Có Luyện tập"
+popup/item_5/id = 5
+popup/item_6/text = "Có Nghe nốt"
+popup/item_6/id = 6
+popup/item_7/text = "Có Tìm nốt"
+popup/item_7/id = 7
+popup/item_8/text = "Có Video"
+popup/item_8/id = 8
+
+[node name="SapXepChuong_Opt" type="OptionButton" parent="PanelTongChuong/KhungChinh/VBox/HangBoLoc" unique_id=2100990012]
+custom_minimum_size = Vector2(205, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.82, 0.94, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_dropdown_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dropdown_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dropdown_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dropdown_focus")
+selected = 0
+item_count = 5
+popup/item_0/text = "Mặc định"
+popup/item_0/id = 0
+popup/item_1/text = "Tên: A → Z"
+popup/item_1/id = 1
+popup/item_2/text = "Tên: Z → A"
+popup/item_2/id = 2
+popup/item_3/text = "Nhiều bài nhất"
+popup/item_3/id = 3
+popup/item_4/text = "Tiến độ cao nhất"
+popup/item_4/id = 4
+
+[node name="Btn_DatLaiLocChuong" type="Button" parent="PanelTongChuong/KhungChinh/VBox/HangBoLoc" unique_id=2100990013]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_irrk0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_nut_loc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
+text = "↺ Đặt lại"
+
+[node name="ScrollChuong" type="ScrollContainer" parent="PanelTongChuong/KhungChinh/VBox" unique_id=2100990014]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LuoiChuong" type="GridContainer" parent="PanelTongChuong/KhungChinh/VBox/ScrollChuong" unique_id=2100990015]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
 
 [connection signal="text_changed" from="menu_tren/tim_kiem" to="." method="_on_tim_kiem_text_changed"]

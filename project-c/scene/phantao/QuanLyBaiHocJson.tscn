@@ -89,7 +89,6 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="QuanLyBaiHocJson" type="QuanLyBaiHocJson" unique_id=1684451687]
-layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -98,7 +97,7 @@ grow_vertical = 2
 script = ExtResource("2_script")
 
 [node name="Nen" type="Panel" parent="." unique_id=2110088744]
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -106,7 +105,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
 [node name="ThanhTren" type="Panel" parent="." unique_id=609561970]
-anchors_preset = -1
+layout_mode = 0
 anchor_left = 0.025
 anchor_top = 0.025
 anchor_right = 0.975
@@ -168,7 +167,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "QUANLYJSON_BACK_MENU"
 
 [node name="KhungTrai" type="Panel" parent="." unique_id=1934382343]
-anchors_preset = -1
+layout_mode = 0
 anchor_left = 0.025
 anchor_top = 0.135
 anchor_right = 0.435
@@ -223,7 +222,7 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/panel = SubResource("StyleBoxFlat_list_bg")
 
 [node name="KhungPhai" type="Panel" parent="." unique_id=827700125]
-anchors_preset = -1
+layout_mode = 0
 anchor_left = 0.455
 anchor_top = 0.135
 anchor_right = 0.975

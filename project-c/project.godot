@@ -13,7 +13,7 @@ config_version=5
 config/name="ProjectC"
 config/tags=PackedStringArray("main")
 run/main_scene="uid://7e3w2txydrge"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0.11764706, 0.11764706, 0.11764706, 0)
 config/icon="res://icon.svg"
 
@@ -33,6 +33,10 @@ window/vsync/vsync_mode=0
 [editor]
 
 movie_writer/fps=90
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/locguard_lite/plugin.cfg")
 
 [file_customization]
 

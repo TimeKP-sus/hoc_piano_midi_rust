@@ -4,7 +4,6 @@ class_name HuongDanChoi
 const SCENE_MENU_CHINH := "res://scene/menu/MenuChinh.tscn"
 
 @onready var nut_quay_lai: Button = $KhungNoiDung/VBox/ThanhTieuDe/NutQuayLai
-@onready var khung_bo_goc: PanelContainer = $KhungNoiDung/VBox/KhungBoGoc
 @onready var noi_dung_hd: RichTextLabel = $KhungNoiDung/VBox/KhungBoGoc/LeTrong/NoiDungHuongDan
 
 @onready var btn_tong_quan: Button = $KhungNoiDung/VBox/ThanhChonMuc/BtnTongQuan
@@ -13,38 +12,12 @@ const SCENE_MENU_CHINH := "res://scene/menu/MenuChinh.tscn"
 @onready var btn_choi_sheet: Button = $KhungNoiDung/VBox/ThanhChonMuc/BtnChoiSheet
 
 func _ready() -> void:
-	_tao_style_giao_dien()
 	btn_tong_quan.pressed.connect(func(): _hien_thi_muc(0))
 	btn_tim_not.pressed.connect(func(): _hien_thi_muc(1))
 	btn_nghe_not.pressed.connect(func(): _hien_thi_muc(2))
 	btn_choi_sheet.pressed.connect(func(): _hien_thi_muc(3))
 	nut_quay_lai.pressed.connect(_on_quay_lai)
 	_hien_thi_muc(0)
-
-func _tao_style_giao_dien() -> void:
-	var style_khung := StyleBoxFlat.new()
-	style_khung.bg_color = Color("#234666")
-	style_khung.set_corner_radius_all(14)
-	style_khung.shadow_color = Color(0, 0, 0, 0.25)
-	style_khung.shadow_size = 6
-	khung_bo_goc.add_theme_stylebox_override("panel", style_khung)
-
-	for nut in [nut_quay_lai, btn_tong_quan, btn_tim_not, btn_nghe_not, btn_choi_sheet]:
-		var style_nut := StyleBoxFlat.new()
-		style_nut.bg_color = Color("#246FA8")
-		style_nut.set_corner_radius_all(10)
-		style_nut.border_width_bottom = 2
-		style_nut.border_color = Color("#6FA9D1")
-		nut.add_theme_stylebox_override("normal", style_nut)
-
-		var style_hover := StyleBoxFlat.new()
-		style_hover.bg_color = Color("#348BC7")
-		style_hover.set_corner_radius_all(10)
-		nut.add_theme_stylebox_override("hover", style_hover)
-
-	noi_dung_hd.add_theme_color_override("default_color", Color("#F5F7FA"))
-	noi_dung_hd.add_theme_font_size_override("normal_font_size", 20)
-	noi_dung_hd.add_theme_font_size_override("bold_font_size", 22)
 
 func _hien_thi_muc(chi_so: int) -> void:
 	match chi_so:

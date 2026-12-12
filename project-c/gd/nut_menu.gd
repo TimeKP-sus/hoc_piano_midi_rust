@@ -20,6 +20,7 @@ func _ready() -> void:
 		if self.get_parent().phan_luyen_tap == false:
 			get_node_or_null("Menu/bat_tat_nhip").visible = false
 			get_node_or_null("Menu/che_do_cho").visible = false
+			get_node_or_null("Menu/to_mau_phim").visible = false
 
 func _on_nut_menu_button_down() -> void:
 	var tween = create_tween()

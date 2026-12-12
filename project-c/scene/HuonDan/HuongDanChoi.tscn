@@ -2,12 +2,22 @@
 
 [ext_resource type="Script" uid="uid://k1qhslspxbyb" path="res://scene/HuonDan/huong_dan_choi.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="2_rdiu1"]
+[ext_resource type="Theme" uid="uid://ca1hsjk8l33k7" path="res://asset/theme/theme_1.tres" id="3_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cjnyv"]
 font = ExtResource("2_rdiu1")
 font_size = 35
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khung_noi_dung"]
+bg_color = Color(0.137255, 0.27451, 0.4, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 6
 
 [node name="HuongDanChoi" type="Control" unique_id=1524655017]
 layout_mode = 3
@@ -51,6 +61,7 @@ theme_override_constants/separation = 20
 [node name="NutQuayLai" type="Button" parent="KhungNoiDung/VBox/ThanhTieuDe" unique_id=1129778118]
 custom_minimum_size = Vector2(180, 60)
 layout_mode = 2
+theme = ExtResource("3_theme")
 theme_override_font_sizes/font_size = 22
 text = "← Quay lại"
 
@@ -72,6 +83,7 @@ theme_override_constants/separation = 12
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("3_theme")
 theme_override_font_sizes/font_size = 18
 text = "1. Bàn phím & MIDI"
 
@@ -79,6 +91,7 @@ text = "1. Bàn phím & MIDI"
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("3_theme")
 theme_override_font_sizes/font_size = 18
 text = "2. Tìm nốt"
 
@@ -86,6 +99,7 @@ text = "2. Tìm nốt"
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("3_theme")
 theme_override_font_sizes/font_size = 18
 text = "3. Nghe đoán nốt"
 
@@ -93,12 +107,14 @@ text = "3. Nghe đoán nốt"
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("3_theme")
 theme_override_font_sizes/font_size = 18
 text = "4. Tập & Chơi Sheet"
 
 [node name="KhungBoGoc" type="PanelContainer" parent="KhungNoiDung/VBox" unique_id=1103587029]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_khung_noi_dung")
 
 [node name="LeTrong" type="MarginContainer" parent="KhungNoiDung/VBox/KhungBoGoc" unique_id=1660188995]
 layout_mode = 2
@@ -114,7 +130,7 @@ size_flags_vertical = 3
 focus_mode = 2
 theme_override_colors/default_color = Color(0.960784, 0.968627, 0.980392, 1)
 theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/bold_font_size = 21
+theme_override_font_sizes/bold_font_size = 22
 bbcode_enabled = true
 autowrap_mode = 2
 selection_enabled = true

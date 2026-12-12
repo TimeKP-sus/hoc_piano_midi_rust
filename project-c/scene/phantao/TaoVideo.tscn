@@ -350,7 +350,6 @@ filters = PackedStringArray("*.mp4, *.ogv, *.webm ; Video Files")
 title = "TAOVIDEO_SAVE_FILE_TITLE"
 initial_position = 2
 size = Vector2i(750, 500)
-file_mode = 4
 access = 2
 filters = PackedStringArray("*.json ; Video Lesson JSON")
 

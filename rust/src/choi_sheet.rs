@@ -1,3 +1,5 @@
+use std::collections::BTreeMap;
+
 use godot::builtin::{ Callable, Color, GString, NodePath, Variant };
 use godot::classes::{
     AudioStream, AudioStreamMp3, AudioStreamOggVorbis, AudioStreamPlayer2D,
@@ -45,6 +47,7 @@ pub struct ChoiSheet {
     co_stream_loi: bool,
     da_bat_dau_nhac: bool,
     da_bat_dau_loi: bool,
+    cac_ghi_chu: BTreeMap<String, String>,
 
     so_phim_tot: i32,
     so_phim_kha: i32,
@@ -176,7 +179,7 @@ impl ChoiSheet {
     #[func]
     pub fn bat_tat_phat_loi(&mut self, bat: bool) {
         self.cho_phep_phat_loi = bat;
-        let vi_tri = self
+        let vi_tri: f32 = self
             .quan_ly_sheet_node
             .as_ref()
             .map(|q| self.tinh_vi_tri_audio(q.bind().get_do_tre_loi_ms()))
@@ -415,9 +418,39 @@ impl ChoiSheet {
         }
     }
 
+    fn lay_ghi_chu_tai_nhip(cac_ghi_chu: &BTreeMap<String, String>, nhip: f32) -> Option<&str> {
+        cac_ghi_chu
+            .iter()
+            .filter_map(|(khoa, noi_dung)| {
+                let nhip_ghi_chu = khoa.parse::<f32>().ok()?;
+                (nhip_ghi_chu.is_finite() && nhip_ghi_chu <= nhip)
+                    .then_some((nhip_ghi_chu, noi_dung.as_str()))
+            })
+            .max_by(|a, b| {
+                a.0.partial_cmp(&b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            })
+            .map(|(_, noi_dung)| noi_dung)
+    }
+
+    fn cap_nhat_ghi_chu(&mut self, thoi_gian: f32, bpm: f32, nhip_bat_dau: f32) {
+        let noi_dung = if self.phan_luyen_tap && thoi_gian >= 0.0 && bpm > 0.0 {
+            let nhip_hien_tai = nhip_bat_dau + thoi_gian * bpm / 60.0;
+            Self::lay_ghi_chu_tai_nhip(&self.cac_ghi_chu, nhip_hien_tai).unwrap_or("")
+        } else {
+            ""
+        };
+
+        if let Some(mut label) = self.base().try_get_node_as::<Label>("ghi_chu") {
+            if label.get_text().to_string() != noi_dung {
+                label.set_text(&GString::from(noi_dung));
+            }
+        }
+    }
+
     #[func]
     pub fn bat_tat_to_mau_phim(&mut self, bat: bool) {
-        let cho_phep = bat && self.phan_luyen_tap;
+        let cho_phep: bool = bat && self.phan_luyen_tap;
         if let Some(mut qls) = self.quan_ly_sheet_node.clone() {
             qls.bind_mut().bat_tat_to_mau_phim(cho_phep);
         }
@@ -527,7 +560,7 @@ impl IControl for ChoiSheet {
             k2.connect("not_ra_area", &callable_ra);
         }
 
-        // Kết nối các nút bật/tắt trên thanh Menu của ChoiSheet (nếu có)
+        // Kết nối các nút bật/tắt
         let call_to_phim = self.base().callable("bat_tat_to_mau_phim");
         if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/to_mau_phim") {
             if !chk.is_connected("toggled", &call_to_phim) {
@@ -553,6 +586,7 @@ impl IControl for ChoiSheet {
                 if let Some(du_lieu_lt) = doc_sheet_json::doc_file_luyen_tap(&duong_dan.to_string()) {
                     self.cho_phep_phat_nhac = du_lieu_lt.phat_nhac;
                     self.cho_phep_phat_loi = du_lieu_lt.phat_loi;
+                    self.cac_ghi_chu = du_lieu_lt.cac_ghi_chu;
 
                     if let Some(mut quan_ly_sheet) = self.quan_ly_sheet_node.clone() {
                         quan_ly_sheet.bind_mut().set_che_do_luyen_tap(true);
@@ -600,7 +634,6 @@ impl IControl for ChoiSheet {
                     }
                 }
             } else {
-                // Chế độ chơi bình thường: luôn bật nhạc và lời nếu file sheet có gắn
                 self.cho_phep_phat_nhac = true;
                 self.cho_phep_phat_loi = true;
                 if let Some(mut quan_ly_sheet) = self.quan_ly_sheet_node.clone() {
@@ -624,15 +657,19 @@ impl IControl for ChoiSheet {
         let Some(qls) = self.quan_ly_sheet_node.as_ref() else {
             return;
         };
-        let (tg, da_dung, tre_nhac_ms, tre_loi_ms) = {
+        let (tg, da_dung, tre_nhac_ms, tre_loi_ms, bpm, nhip_bat_dau) = {
             let b = qls.bind();
             (
                 b.get_thoi_gian(),
                 b.get_da_dung(),
                 b.get_do_tre_nhac_ms(),
                 b.get_do_tre_loi_ms(),
+                b.bpm,
+                b.get_nhip_bat_dau_luyen_tap(),
             )
         };
+
+        self.cap_nhat_ghi_chu(tg, bpm, nhip_bat_dau);
 
         if tg < 0.0 {
             if self.da_bat_dau_nhac {
@@ -641,12 +678,14 @@ impl IControl for ChoiSheet {
                     np.stop();
                 }
             }
+
             if self.da_bat_dau_loi {
                 self.da_bat_dau_loi = false;
                 if let Some(mut lp) = self.loi_player.clone() {
                     lp.stop();
                 }
             }
+
             return;
         }
 

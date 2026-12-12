@@ -1,10 +1,10 @@
 use godot::builtin::GString;
 use godot::classes::{ AudioStreamPlayer2D, Control, IControl, Label };
 use godot::global::godot_print;
-use godot::obj::{ Gd, WithBaseField };
+use godot::obj::{ Gd, GdMut, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, godot_api } };
 use crate::check_ten_not::chuyen_id_thanh_ten;
-use crate::doc_sheet_json::{ doc_file_json, tien_xu_ly_khuong };
+use crate::doc_sheet_json::{ doc_file_json, tien_xu_ly_khuong, xac_dinh_giang_tai_vi_tri };
 use crate::du_lieu_nguoi_dung::CaiDatGameJson;
 use crate::khuong_nhac::KhuongNhac;
 use crate::not_nhac::NotNhac;
@@ -145,7 +145,7 @@ impl QuanLySheet {
     #[func]
     pub fn bat_tat_hien_thi_ten_khac(&mut self, bat: bool) {
         // Chỉ cho phép bật khi đang ở chế độ tập luyện
-        let cho_phep = bat && self.dang_luyen_tap_mode;
+        let cho_phep: bool = bat && self.dang_luyen_tap_mode;
         self.hien_thi_ten_khac = cho_phep;
 
         if let Some(khuong) = self.khuong_1.as_mut() {
@@ -279,7 +279,7 @@ impl QuanLySheet {
             self.duong_dan_loi = bai_hat.duong_dan_loi;
             self.do_tre_nhac_ms = bai_hat.do_tre_nhac_ms;
             self.do_tre_loi_ms = bai_hat.do_tre_loi_ms;
-            let khoang_cach_nhip = self.toc_do;
+            let khoang_cach_nhip: f32 = self.toc_do;
 
             let nhip_moi_o = match self.loai_vach_nhip.as_str() {
                 "4/4" => 8,
@@ -335,7 +335,7 @@ impl QuanLySheet {
             // Sinh nốt cho Khuông 1
             if khuong_str.contains('1') {
                 if let Some(mut khuong) = self.khuong_1.clone() {
-                    let mut k_bind = khuong.bind_mut();
+                    let mut k_bind: GdMut<'_, KhuongNhac> = khuong.bind_mut();
                     k_bind.nhip_moi_o = nhip_moi_o;
                     if ds_not_k1.is_empty() {
                         k_bind.het_not_trong_khuong();
@@ -343,9 +343,7 @@ impl QuanLySheet {
                         let mut mien_hien_tai_k1 = self.mien_not_k1;
                         for i in 0..ds_not_k1.len() {
                             let not = &ds_not_k1[i];
-
-                            // Gọi hàm mới: Vừa áp dụng Dấu chỉnh tay, vừa Tự động đoán nếu để trống
-                            let dung_giang = crate::doc_sheet_json::xac_dinh_giang_tai_vi_tri(
+                            let dung_giang: bool = xac_dinh_giang_tai_vi_tri(
                                 &ds_not_k1,
                                 i
                             );
@@ -383,10 +381,9 @@ impl QuanLySheet {
                     } else {
                         let mut mien_hien_tai_k2: i32 = self.mien_not_k2;
                         for i in 0..ds_not_k2.len() {
-                            let not = &ds_not_k2[i];
+                            let not: &crate::doc_sheet_json::NotNhacJson = &ds_not_k2[i];
 
-                            // Gọi hàm mới cho khuông 2
-                            let dung_giang = crate::doc_sheet_json::xac_dinh_giang_tai_vi_tri(
+                            let dung_giang: bool = xac_dinh_giang_tai_vi_tri(
                                 &ds_not_k2,
                                 i
                             );
@@ -420,19 +417,19 @@ impl QuanLySheet {
             godot_print!("Lỗi: Không thể phân tích file JSON tại {}", duong_dan.to_string());
         }
     }
-    // Hàm nhận tín hiệu từ Khuông 1
+
     #[func]
     pub fn thay_doi_mien_k1(&mut self, gia_tri_chuyen: i32) {
         self.mien_not_k1 += gia_tri_chuyen;
         self.cap_nhat_hien_thi_mien(self.mien_not_k1, self.mien_not_k2);
     }
 
-    // Hàm nhận tín hiệu từ Khuông 2
     #[func]
     pub fn thay_doi_mien_k2(&mut self, gia_tri_chuyen: i32) {
         self.mien_not_k2 += gia_tri_chuyen;
         self.cap_nhat_hien_thi_mien(self.mien_not_k1, self.mien_not_k2);
     }
+
     pub fn chuyen_doi_ten_mien(so: i32) -> String {
         let dau: &str = chuyen_id_thanh_ten(so, false);
         let hang_dau: i32 = crate::check_ten_not::id_sang_hang_phim_trang(so, false);
@@ -461,7 +458,7 @@ impl QuanLySheet {
         }
 
         let nhip_moi_o: i32 = match self.loai_vach_nhip.as_str() {
-            "4/4" => 4, // Nên dùng số phách thực tế thay vì 8 (như trước kia)
+            "4/4" => 4,
             "3/4" => 3,
             "2/4" => 2,
             "3/8" => 3,
@@ -470,8 +467,7 @@ impl QuanLySheet {
         };
 
         if let Some(am_thanh) = self.am_thanh_nhip.as_mut() {
-            // Xác định phách đầu tiên của ô nhịp (Phách mạnh)
-            let la_phach_manh = phach_hien_tai.rem_euclid(nhip_moi_o) == 0;
+            let la_phach_manh: bool = phach_hien_tai.rem_euclid(nhip_moi_o) == 0;
 
             if la_phach_manh {
                 am_thanh.set_pitch_scale(1.5); // Âm thanh cao hơn cho phách mạnh (Ting!)
@@ -507,7 +503,7 @@ impl IControl for QuanLySheet {
     fn process(&mut self, delta: f64) {
         if self.cho_phep_cho {
             let mut phai_cho: bool = false;
-            let ds_not = self.get_danh_sach_not_trong_area();
+            let ds_not: Vec<Gd<NotNhac>> = self.get_danh_sach_not_trong_area();
 
             for not_node in ds_not {
                 let not_bind = not_node.bind();
@@ -527,12 +523,11 @@ impl IControl for QuanLySheet {
         let nhip_hien_tai: f32 = (self.thoi_gian * self.bpm) / 60.0;
         let nhip_nguyen_ht: i32 = nhip_hien_tai.floor() as i32;
 
-        // Chỉ gọi hàm phát âm thanh nếu đã chuyển sang một nhịp mới (phách mới)
         if nhip_nguyen_ht > self.nhip_nguyen_truoc {
             self.phat_am_thanh_nhip(nhip_nguyen_ht);
             self.nhip_nguyen_truoc = nhip_nguyen_ht;
         }
-        // KIỂM TRA HẾT THỜI GIAN LUYỆN TẬP
+
         if let Some(ket_thuc_da_dich) = self.thoi_gian_ket_thuc_luyen_tap {
             if nhip_hien_tai > ket_thuc_da_dich + 1.5 {
                 self.da_ket_thuc = true;
@@ -542,12 +537,11 @@ impl IControl for QuanLySheet {
             }
         }
 
-        // Khôi phục lại giao diện hiển thị 10 giây chờ
-        if self.hien_thi_thoi_gian {
-            self.thoi_gian_label.as_mut().map(|label| {
-                label.set_text(&format!("{:.2}", self.thoi_gian + self.thoi_gian_cho));
-            });
-        }
+        // if self.hien_thi_thoi_gian {
+        //     self.thoi_gian_label.as_mut().map(|label| {
+        //         label.set_text(&format!("{:.2}", self.thoi_gian + self.thoi_gian_cho));
+        //     });
+        // }
 
         let khoang_cach_nhip: f32 = self.toc_do;
         let thoi_gian_hieu_dung: f32 = self.thoi_gian + self.do_tre_phim;

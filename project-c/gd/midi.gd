@@ -65,7 +65,6 @@ func _ready() -> void:
 		check_bam_chuot.set_pressed_no_signal(bam_bang_chuot)
 		check_bam_chuot.toggled.connect(_khi_bat_tat_bam_bang_chuot)
 
-	# Áp dụng trạng thái ẩn/hiện ban đầu (ví dụ ở màn hình HocVideo khi hien_thi_midi = false)
 	_cap_nhat_trang_thai_an_hien()
 
 
