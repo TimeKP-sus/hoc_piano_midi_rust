@@ -2,23 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
 [ext_resource type="Script" uid="uid://dtnkq4d3oxfq8" path="res://gd/quan_ly_bai_hoc_json.gd" id="2_script"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0, 0.36, 0.56, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.04, 0.2, 0.34, 0.94)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.4, 0.78, 1, 0.85)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 10
+[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="3_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("1_font")
@@ -27,66 +11,12 @@ font_color = Color(0.95, 0.98, 1, 1)
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.12, 0.46, 0.74, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.55, 0.86, 1, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.15, 0.58, 0.35, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.5, 0.95, 0.68, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.72, 0.18, 0.2, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(1, 0.55, 0.55, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [sub_resource type="LabelSettings" id="LabelSettings_sub"]
 font = ExtResource("1_font")
-font_size = 19
-font_color = Color(0.85, 0.95, 1, 1)
+font_size = 20
+font_color = Color(0.55, 0.9, 1, 1)
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_bg"]
-bg_color = Color(0.03, 0.12, 0.22, 0.92)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.3, 0.6, 0.85, 0.6)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [node name="QuanLyBaiHocJson" type="QuanLyBaiHocJson" unique_id=1684451687]
 anchors_preset = 15
@@ -94,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 script = ExtResource("2_script")
 
 [node name="Nen" type="Panel" parent="." unique_id=2110088744]
@@ -102,7 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+theme_type_variation = &"PanelBg"
 
 [node name="ThanhTren" type="Panel" parent="." unique_id=609561970]
 layout_mode = 0
@@ -110,7 +41,6 @@ anchor_left = 0.025
 anchor_top = 0.025
 anchor_right = 0.975
 anchor_bottom = 0.11
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=875908231]
 layout_mode = 1
@@ -134,36 +64,38 @@ label_settings = SubResource("LabelSettings_title")
 custom_minimum_size = Vector2(140, 48)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
+tooltip_text = "Quét lại danh sách tệp bài học JSON"
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "QUANLYJSON_SCAN"
 
 [node name="Btn_Luu" type="Button" parent="ThanhTren/HBox" unique_id=2076530080]
 custom_minimum_size = Vector2(165, 48)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
+tooltip_text = "Lưu thay đổi vào tệp JSON đang chọn (Ctrl+S)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 text = "QUANLYJSON_SAVE"
 
 [node name="Btn_Xoa" type="Button" parent="ThanhTren/HBox" unique_id=957003155]
 custom_minimum_size = Vector2(145, 48)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
+tooltip_text = "Xóa vĩnh viễn tệp JSON đang chọn (Delete)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
 text = "QUANLYJSON_DELETE"
 
 [node name="Btn_VeMenu" type="Button" parent="ThanhTren/HBox" unique_id=592468]
 custom_minimum_size = Vector2(135, 48)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
+tooltip_text = "Quay về Menu chính (Esc)"
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "QUANLYJSON_BACK_MENU"
 
 [node name="KhungTrai" type="Panel" parent="." unique_id=1934382343]
@@ -172,7 +104,6 @@ anchor_left = 0.025
 anchor_top = 0.135
 anchor_right = 0.435
 anchor_bottom = 0.965
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="KhungTrai" unique_id=896848767]
 layout_mode = 1
@@ -207,6 +138,7 @@ clear_button_enabled = true
 [node name="LocLoai_Opt" type="OptionButton" parent="KhungTrai/VBox/HangLoc" unique_id=748166195]
 custom_minimum_size = Vector2(210, 44)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 16
 
 [node name="ThongKe_Lbl" type="Label" parent="KhungTrai/VBox" unique_id=324651195]
@@ -219,7 +151,6 @@ text = "QUANLYJSON_FILE_COUNT_ZERO"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 17
-theme_override_styles/panel = SubResource("StyleBoxFlat_list_bg")
 
 [node name="KhungPhai" type="Panel" parent="." unique_id=827700125]
 layout_mode = 0
@@ -227,7 +158,6 @@ anchor_left = 0.455
 anchor_top = 0.135
 anchor_right = 0.975
 anchor_bottom = 0.965
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="KhungPhai" unique_id=1745432940]
 layout_mode = 1

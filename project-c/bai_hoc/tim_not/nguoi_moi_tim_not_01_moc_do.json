@@ -1,18 +1,18 @@
 {
-  "ten_bai_hoc": "Bài 1: Nhận diện phím Đô (C) theo cụm 2 phím đen",
+  "ten_bai_hoc": "Bài 1: Nhận diện phím Đô và phím Pha theo cụm phím đen",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
     "36 36 36",
     "24 36 48",
-    "37 39 36",
-    "41 42 44 46",
-    "24 29 36 41"
+    "36 41 36",
+    "24 29 36 41",
+    "48 41 36 24"
   ],
   "cac_ghi_chu": [
-    "Mẹo nhớ nhanh: Phím trắng nằm ngay bên TRÁI cụm 2 phím đen luôn là nốt Đô (C). Hãy bấm Đô giữa (C4).",
-    "Tìm các nốt Đô ở 3 quãng tám liên tiếp: C3 (trầm), C4 (giữa) và C5 (cao).",
-    "Làm quen cụm 2 phím đen ở quãng 4: Đô#4 (37), Rê#4 (39), rồi bấm lại nốt Đô giữa (C4).",
-    "Phím trắng nằm ngay bên TRÁI cụm 3 phím đen luôn là nốt Pha (F4). Hãy bấm F4 cùng 3 phím đen kế bên.",
-    "Ôn tập 2 mốc định vị quan trọng nhất trên đàn: Đô (C3, C4) và Pha (F3, F4)."
+    "Phím trắng nằm ngay bên trái cụm 2 phím đen luôn là nốt Đô. Đặt ngón 1 là ngón cái tay phải lên phím Đô giữa C4 và bấm đều ba lần.",
+    "Tìm ba nốt Đô liên tiếp trên đàn: dùng ngón 5 là ngón út tay trái bấm C3 trầm, dùng ngón 1 tay phải bấm C4 giữa và nhấc nhẹ tay phải lên bấm C5 cao.",
+    "Phím trắng nằm ngay bên trái cụm 3 phím đen luôn là nốt Pha. Đặt ngón 1 tay phải trên C4 và ngón 4 là ngón áp út tay phải trên F4, bấm lần lượt C4, F4 rồi quay về C4.",
+    "Ôn hai mốc định vị quan trọng nhất trên hai tay: tay trái dùng ngón 5 bấm C3 và ngón 2 là ngón trỏ bấm F3, sau đó tay phải dùng ngón 1 bấm C4 và ngón 4 bấm F4.",
+    "Đi ngược từ cao xuống thấp để ghi nhớ khoảng cách giữa các quãng tám: tay phải bấm C5, F4, C4 rồi kết thúc bằng ngón 5 tay trái ở C3."
   ]
 }

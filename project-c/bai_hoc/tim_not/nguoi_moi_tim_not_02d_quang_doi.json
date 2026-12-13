@@ -1,0 +1,18 @@
+{
+  "ten_bai_hoc": "Bài 6: Tập bấm đồng thời 2 phím và quãng đôi",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 40 36_40",
+    "38 41 38_41",
+    "40 43 40_43",
+    "36_40 38_41 40_43 36_40",
+    "36_43 24_31 24_36"
+  ],
+  "cac_ghi_chu": [
+    "Bắt đầu làm quen bấm hai phím cùng lúc bằng tay phải: bấm rời C4 bằng ngón 1 và E4 bằng ngón 3, sau đó hạ đều hai ngón 1 và 3 xuống cùng một lúc.",
+    "Tập quãng ba tiếp theo trên phím D4 và F4: bấm rời ngón 2 và ngón 4 rồi bấm đồng thời hai phím, thả lỏng ngón 1, ngón 3 và ngón 5.",
+    "Tập quãng ba trên phím E4 và G4 bằng ngón 3 và ngón 5 tay phải. Cố gắng để hai phím chạm đáy cùng một thời điểm.",
+    "Di chuyển liên tiếp ba quãng ba tay phải: ngón 1 với 3 trên C4 và E4, ngón 2 với 4 trên D4 và F4, ngón 3 với 5 trên E4 và G4 rồi quay về C4 và E4.",
+    "Tập quãng năm rộng hơn: tay phải bấm đồng thời C4 và G4 bằng ngón 1 và ngón 5, tay trái bấm C3 và G3 bằng ngón 5 là ngón út và ngón 1 là ngón cái, cuối cùng hai tay bấm đồng thời C3 bằng ngón 5 tay trái và C4 bằng ngón 1 tay phải."
+  ]
+}

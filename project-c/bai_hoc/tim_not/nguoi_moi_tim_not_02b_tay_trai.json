@@ -1,0 +1,18 @@
+{
+  "ten_bai_hoc": "Bài 3: Thế 5 ngón tay trái từ C3 đến G3",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "24 26 24 26",
+    "24 26 28 26 24",
+    "24 26 28 29 31",
+    "31 29 28 26 24",
+    "24 28 31 28 24"
+  ],
+  "cac_ghi_chu": [
+    "Đặt năm ngón tay trái lên năm phím trắng từ C3 đến G3: ngón 5 là ngón út ở C3, ngón 4 là ngón áp út ở D3. Bấm chậm luân phiên C3 và D3 cho vững lực ngón út.",
+    "Thêm ngón 3 là ngón giữa tay trái trên phím E3. Bấm đều tay theo thứ tự ngón 5, ngón 4, ngón 3 rồi quay về ngón 4 và ngón 5.",
+    "Đi lên đủ năm phím trắng tay trái: ngón 5 ở C3, ngón 4 ở D3, ngón 3 ở E3, ngón 2 là ngón trỏ ở F3 và ngón 1 là ngón cái ở G3.",
+    "Đi ngược tay trái từ ngón 1 ở G3 qua ngón 2, ngón 3, ngón 4 về ngón 5 ở C3. Giữ đầu ngón tay chạm phím chắc chắn và đều âm lượng.",
+    "Tập bấm cách phím tay trái: ngón 5 ở C3, ngón 3 ở E3, ngón 1 ở G3 rồi đi ngược về ngón 3 và ngón 5."
+  ]
+}

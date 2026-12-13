@@ -83,33 +83,24 @@ func _on_quan_ly_sheet_bai_hat_ket_thuc() -> void:
 	else:
 		diem.text = tr("CHOISHEET_TOTAL_SCORE_VALUE") % diem_moi
 
-	var tong_not_da_danh = so_tot + so_kha + so_trat
-	var chinh_xac: float = 0.0
-
-	if tong_not_da_danh > 0:
-		# Tốt = 100%, Khá = 50%, Trật = 0%
-		chinh_xac = (so_tot * 1.0 + so_kha * 0.5) / float(tong_not_da_danh) * 100.0
+	var chinh_xac: float = choi_sheet.lay_ti_le_hoan_thanh()
+	var hang: String = choi_sheet.lay_hang_hien_tai()
 
 	do_chinh_xac.text = tr("CHOISHEET_COMPLETION_VALUE") % chinh_xac
+	danh_gia.text = hang
 
-	if chinh_xac >= 100.0:
-		danh_gia.text = "S+"
-		danh_gia.modulate = Color.GOLD
-	elif chinh_xac >= 95.0:
-		danh_gia.text = "S"
-		danh_gia.modulate = Color.YELLOW
-	elif chinh_xac >= 90.0:
-		danh_gia.text = "A"
-		danh_gia.modulate = Color.GREEN_YELLOW
-	elif chinh_xac >= 70.0:
-		danh_gia.text = "B"
-		danh_gia.modulate = Color.DEEP_SKY_BLUE
-	elif chinh_xac >= 50.0:
-		danh_gia.text = "C"
-		danh_gia.modulate = Color.ORANGE
-	elif chinh_xac >= 30.0:
-		danh_gia.text = "D"
-		danh_gia.modulate = Color.ORANGE_RED
-	else:
-		danh_gia.text = "F"
-		danh_gia.modulate = Color.GRAY
+	match hang:
+		"S+":
+			danh_gia.modulate = Color.GOLD
+		"S":
+			danh_gia.modulate = Color.YELLOW
+		"A":
+			danh_gia.modulate = Color.GREEN_YELLOW
+		"B":
+			danh_gia.modulate = Color.DEEP_SKY_BLUE
+		"C":
+			danh_gia.modulate = Color.ORANGE
+		"D":
+			danh_gia.modulate = Color.ORANGE_RED
+		_:
+			danh_gia.modulate = Color.GRAY

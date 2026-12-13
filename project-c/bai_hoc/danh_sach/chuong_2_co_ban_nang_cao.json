@@ -1,0 +1,25 @@
+{
+  "ten_chuong": "Chương 2: Nhịp 3/4, Dấu Hóa Và Chuyển Miền",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Nghe phân biệt nốt đơn, quãng đôi và hợp âm 3 nốt",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/nguoi_moi_nghe_not_03_not_va_hop_am.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Tập tay phải Vũ Điệu Nhịp 3/4 làm quen dấu hóa và chuyển miền",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/trung_cap_tap_vu_dieu_phai.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Ghép 2 tay Vũ Điệu Nhịp 3/4 có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/trung_cap_tap_vu_dieu_2tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Chơi trọn vẹn Vũ Điệu Nhịp 3/4 chuyển miền 2 tay",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/trung_cap_vu_dieu_34_chuyen_mien.json"
+    }
+  ]
+}

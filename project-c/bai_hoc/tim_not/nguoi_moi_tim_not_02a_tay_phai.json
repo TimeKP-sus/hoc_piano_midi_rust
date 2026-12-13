@@ -1,0 +1,18 @@
+{
+  "ten_bai_hoc": "Bài 2: Thế 5 ngón tay phải từ C4 đến G4",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 38 36 38",
+    "36 38 40 38 36",
+    "36 38 40 41 43",
+    "43 41 40 38 36",
+    "36 40 43 40 36"
+  ],
+  "cac_ghi_chu": [
+    "Đặt cố định năm ngón tay phải lên năm phím trắng liền kề từ C4 đến G4. Dùng ngón 1 là ngón cái bấm C4 và ngón 2 là ngón trỏ bấm D4 luân phiên thật đều.",
+    "Mở rộng thêm ngón 3 là ngón giữa trên phím E4. Bấm chậm rãi theo thứ tự ngón 1, ngón 2, ngón 3 rồi đi ngược về ngón 2 và ngón 1.",
+    "Đi lên đủ năm phím trắng bằng cả năm ngón tay phải: ngón 1 ở C4, ngón 2 ở D4, ngón 3 ở E4, ngón 4 là ngón áp út ở F4 và ngón 5 là ngón út ở G4.",
+    "Đi xuống từ G4 về C4 theo đúng thứ tự ngón 5, ngón 4, ngón 3, ngón 2 về ngón 1. Giữ cổ tay thả lỏng và không nhấc cao các ngón còn lại.",
+    "Tập bấm cách phím trên thế 5 ngón tay phải: ngón 1 ở C4, ngón 3 ở E4, ngón 5 ở G4 rồi quay lại ngón 3 và kết thúc ở ngón 1."
+  ]
+}

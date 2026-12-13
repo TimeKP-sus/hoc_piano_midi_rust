@@ -13,6 +13,8 @@ var cac_chu_thich:Array[Dictionary]
 var dang_keo_thanh: bool = false
 var video_dang_chay: bool = true
 var dang_phat_truoc_khi_tua: bool = true
+var dang_phat_truoc_khi_mo_menu: bool = false
+var menu_dang_mo: bool = false
 var da_xem_xong_luot_nay: bool = false
 var thoi_gian_xem_lon_nhat: float = 0.0
 var tong_thoi_gian_video: float = 0.0
@@ -140,7 +142,7 @@ func _process(delta: float) -> void:
 
 	thoi_gian.text = dinh_dang_thoi_gian(thoi_gian_hien_thi) + " / " + dinh_dang_thoi_gian(tong_thoi_gian)
 
-	if not dang_keo_thanh and not da_xem_xong_luot_nay:
+	if not dang_keo_thanh and not da_xem_xong_luot_nay and not menu_dang_mo:
 		thoi_gian_chuot_bat_dong += delta
 		if thoi_gian_chuot_bat_dong > 1.5:
 			an_panel()
@@ -238,11 +240,24 @@ func _giai_phong_video() -> void:
 		video.stop()
 		video.stream = null
 
+func dat_tam_dung_tu_menu(tam_dung: bool) -> void:
+	menu_dang_mo = tam_dung
+	if not is_instance_valid(video):
+		return
+	if tam_dung:
+		dang_phat_truoc_khi_mo_menu = video_dang_chay and not video.paused
+		video.paused = true
+		video_dang_chay = false
+		hien_thi_panel()
+	else:
+		if dang_phat_truoc_khi_mo_menu and not da_xem_xong_luot_nay:
+			video.paused = false
+			video_dang_chay = true
+
 func _exit_tree() -> void:
 	_luu_tien_do_truoc_khi_thoat()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_giai_phong_video()
-	print("wtf?")
 
 func _quay_ve_ds() -> void:
 	hoan_thanh.disabled = true

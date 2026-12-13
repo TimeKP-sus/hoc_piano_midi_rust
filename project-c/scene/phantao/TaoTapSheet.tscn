@@ -3,58 +3,14 @@
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_6iejc"]
 [ext_resource type="Script" uid="uid://d4k0csukcct2f" path="res://gd/tao_tap_sheet.gd" id="1_h32o1"]
 [ext_resource type="PackedScene" uid="uid://bifbis7ohxpni" path="res://scene/menu/thong_bao.tscn" id="3_1gcn3"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0, 0.36, 0.56, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.04, 0.2, 0.34, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.4, 0.78, 1, 0.8)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 10
+[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="4_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("1_6iejc")
-font_size = 30
+font_size = 28
 font_color = Color(0.95, 0.98, 1, 1)
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.15, 0.58, 0.35, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.5, 0.95, 0.68, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.12, 0.46, 0.74, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.55, 0.86, 1, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbl"]
 font = ExtResource("1_6iejc")
@@ -69,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("1_h32o1")
 
 [node name="Nen" type="Panel" parent="." unique_id=1202003133]
@@ -78,7 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+theme_type_variation = &"PanelBg"
 
 [node name="ThanhTren" type="Panel" parent="." unique_id=292259929]
 layout_mode = 1
@@ -87,7 +44,6 @@ anchor_left = 0.03
 anchor_top = 0.03
 anchor_right = 0.97
 anchor_bottom = 0.12
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=341537807]
 layout_mode = 1
@@ -98,7 +54,7 @@ offset_left = 24.0
 offset_right = -24.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=355951249]
 layout_mode = 2
@@ -107,39 +63,41 @@ text = "TAOTAP_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="ChoiThu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1897317008]
-custom_minimum_size = Vector2(210, 48)
+custom_minimum_size = Vector2(165, 46)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Chơi thử đoạn luyện tập hiện tại"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 18
 text = "TAOTAP_PREVIEW"
 
 [node name="MoJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=42183345]
-custom_minimum_size = Vector2(140, 48)
+custom_minimum_size = Vector2(135, 46)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Mở tệp luyện tập JSON (Ctrl+O)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
 text = "TAOTAP_OPEN_JSON"
 
 [node name="LuuJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1435785278]
-custom_minimum_size = Vector2(150, 48)
+custom_minimum_size = Vector2(140, 46)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Lưu tệp luyện tập JSON (Ctrl+S)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 18
 text = "TAOTAP_SAVE_JSON"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=5112177]
-custom_minimum_size = Vector2(130, 48)
+custom_minimum_size = Vector2(130, 46)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Quay về Menu chính (Esc)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
 text = "TAOTAP_BACK_MENU"
 
 [node name="KhungChinh" type="Panel" parent="." unique_id=544639313]
@@ -149,7 +107,6 @@ anchor_left = 0.03
 anchor_top = 0.14
 anchor_right = 0.97
 anchor_bottom = 0.96
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBox" type="VBoxContainer" parent="KhungChinh" unique_id=32638393]
@@ -158,9 +115,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = 18.0
+offset_top = 20.0
 offset_right = -24.0
-offset_bottom = -18.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
@@ -179,6 +136,7 @@ label_settings = SubResource("LabelSettings_lbl")
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAOTAP_LESSON_PLACEHOLDER"
 
 [node name="HangSheet" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=1263364519]
@@ -195,14 +153,15 @@ label_settings = SubResource("LabelSettings_lbl")
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 text = "res://bai_hoc/choi_sheet/test.json"
 
 [node name="ChonSheet_Btn" type="Button" parent="KhungChinh/VBox/HangSheet" unique_id=1392393286]
 custom_minimum_size = Vector2(165, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Chọn tệp sheet nhạc gốc"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAOTAP_SELECT_SHEET"
 
 [node name="ThongTinSheet_Label" type="Label" parent="KhungChinh/VBox" unique_id=48400988]
@@ -212,7 +171,7 @@ label_settings = SubResource("LabelSettings_lbl")
 
 [node name="HangCauHinh" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=1652157138]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="NhanKhuong" type="Label" parent="KhungChinh/VBox/HangCauHinh" unique_id=14408804]
@@ -223,6 +182,8 @@ label_settings = SubResource("LabelSettings_lbl")
 [node name="Khuong_Option" type="OptionButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1055109593]
 custom_minimum_size = Vector2(130, 40)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
 selected = 0
 item_count = 3
 popup/item_0/text = "TAOTAP_BOTH_HANDS"
@@ -244,42 +205,42 @@ max_value = 300.0
 
 [node name="ChoPhepCho_Check" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1198098388]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 16
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_WAIT_FOR_KEY"
 
 [node name="ChoPhepAmThanhNhip" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=528614101]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_METRONOME"
 
 [node name="BatTenKhac" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1045015166]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_ALIAS"
 
 [node name="ToMauPhim" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1045015167]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_HIGHLIGHT_KEYS"
 
 [node name="PhatNhac" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1045015168]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_BACKGROUND_MUSIC"
 
 [node name="PhatLoi" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1045015169]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_VOCAL"
@@ -310,16 +271,16 @@ value = 10.0
 
 [node name="HangDoTreNhac" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=1045015170]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 12
 
 [node name="NhanDoTre" type="Label" parent="KhungChinh/VBox/HangDoTreNhac" unique_id=1045015171]
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(145, 0)
 layout_mode = 2
 text = "TAOTAP_MUSIC_DELAY"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DoTreNhac_Spin" type="SpinBox" parent="KhungChinh/VBox/HangDoTreNhac" unique_id=1045015172]
-custom_minimum_size = Vector2(100, 40)
+custom_minimum_size = Vector2(110, 40)
 layout_mode = 2
 min_value = -10000.0
 max_value = 10000.0
@@ -327,7 +288,7 @@ step = 10.0
 
 [node name="HangGhiChu" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=1676387057]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="NhanGC" type="Label" parent="KhungChinh/VBox/HangGhiChu" unique_id=1779471525]
 custom_minimum_size = Vector2(145, 0)
@@ -345,28 +306,31 @@ step = 0.25
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAOTAP_NOTE_PLACEHOLDER"
 
 [node name="ThemGhiChu_Btn" type="Button" parent="KhungChinh/VBox/HangGhiChu" unique_id=956679891]
 custom_minimum_size = Vector2(145, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Thêm hoặc lưu chỉnh sửa lời nhắc tại mốc nhịp"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 17
 text = "TAOTAP_ADD_NOTE"
 
 [node name="XoaGhiChu_Btn" type="Button" parent="KhungChinh/VBox/HangGhiChu" unique_id=643226375]
 custom_minimum_size = Vector2(135, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_6iejc")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Xóa lời nhắc đang chọn (Delete)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
+theme_override_font_sizes/font_size = 17
 text = "TAOTAP_DELETE_NOTE"
 
 [node name="DanhSachGhiChu" type="ItemList" parent="KhungChinh/VBox" unique_id=1235961435]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 
 [node name="HopThoaiChonSheet" type="FileDialog" parent="." unique_id=143060403]
 title = "TAOTAP_OPEN_FILE"

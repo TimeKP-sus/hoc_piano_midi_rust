@@ -1,4 +1,4 @@
-use godot::builtin::{ Callable, GString, PackedStringArray };
+use godot::builtin::{ Callable, GString, PackedByteArray, PackedStringArray };
 use godot::classes::{
     AudioStream, AudioStreamMp3, AudioStreamOggVorbis, AudioStreamPlayer2D,
     Button,
@@ -9,6 +9,8 @@ use godot::classes::{
     FileDialog,
     HSlider,
     IControl,
+    InputEvent,
+    InputEventKey,
     Label,
     LineEdit,
     OptionButton,
@@ -20,7 +22,7 @@ use godot::classes::{
     VBoxContainer,
 };
 use godot::classes::object::ConnectFlags;
-use godot::global::godot_print;
+use godot::global::{ godot_print, Key };
 use godot::obj::{ Base, EngineEnum, Gd, NewGd, WithBaseField };
 use godot::prelude::{ godot_api, GodotClass };
 
@@ -117,6 +119,8 @@ pub struct TaoSheet {
     // Hộp thoại File
     hop_thoai_luu: Option<Gd<FileDialog>>,
     hop_thoai_mo: Option<Gd<FileDialog>>,
+    hop_thoai_nhap_midi: Option<Gd<FileDialog>>,
+    thong_bao_node: Option<Gd<thong_bao::ThongBao>>,
     panel_am_thanh: Option<Gd<Panel>>,
     nhac_input: Option<Gd<LineEdit>>,
     loi_input: Option<Gd<LineEdit>>,
@@ -131,9 +135,10 @@ pub struct TaoSheet {
     bo_nho_dem_copy: Vec<(bool, NotNhacJson)>,
 
     nhip_hien_tai: f32,
+    max_nhip_cache: f32,
     dang_nghe_thu: bool,
 
-    // Biến cho chế độ "Ghi lại hành trình nốt" (Live Recording không delay)
+    // Biến cho chế độ "Ghi lại hành trình nốt"
     dang_ghi_hanh_trinh: bool,
     phim_dang_giu_khi_ghi: Vec<PhimGhiHanhTrinh>,
     bo_nho_tam_ghi_k1: Vec<NotNhacJson>,
@@ -155,9 +160,9 @@ impl TaoSheet {
         if p.is_empty() {
             return None;
         }
-        let lower = p.to_lowercase();
+        let lower: String = p.to_lowercase();
         if lower.ends_with(".mp3") {
-            let bytes = FileAccess::get_file_as_bytes(p);
+            let bytes: PackedByteArray = FileAccess::get_file_as_bytes(p);
             if !bytes.is_empty() {
                 let mut stream: Gd<AudioStreamMp3> = AudioStreamMp3::new_gd();
                 stream.set_data(&bytes);
@@ -175,8 +180,9 @@ impl TaoSheet {
 
     fn hien_thong_bao(&self, noi_dung: &str, loai: &str) {
         if let Some(mut tb) = self
-            .base()
-            .try_get_node_as::<thong_bao::ThongBao>("ThongBao")
+            .thong_bao_node
+            .clone()
+            .or_else(|| self.base().try_get_node_as::<thong_bao::ThongBao>("ThongBao"))
         {
             let noi_dung = GString::from(noi_dung);
             match loai {
@@ -188,12 +194,81 @@ impl TaoSheet {
         }
     }
 
+    #[inline]
+    fn lay_bpm_hop_le(&self) -> f32 {
+        let bpm = self
+            .bpm_spin
+            .as_ref()
+            .map(|s| s.get_value() as f32)
+            .unwrap_or(120.0);
+        if bpm.is_finite() && bpm >= 20.0 {
+            bpm
+        } else {
+            120.0
+        }
+    }
+
+    #[inline]
+    fn lay_hien_thi_ten_khac(&self) -> bool {
+        self.hien_ten_khac_check
+            .as_ref()
+            .map(|c| c.is_pressed())
+            .unwrap_or(true)
+    }
+
+    fn dung_phat_am_thanh_thu(&mut self) {
+        if let Some(np) = self.nhac_player.as_mut() {
+            np.stop();
+        }
+        if let Some(lp) = self.loi_player.as_mut() {
+            lp.stop();
+        }
+    }
+
+    fn dung_cac_che_do_dang_chay(&mut self) {
+        if self.dang_nghe_thu {
+            self.dang_nghe_thu = false;
+            self.dung_phat_am_thanh_thu();
+            if let Some(btn) = self.nghe_thu_btn.as_mut() {
+                btn.set_text(&TranslationServer::singleton().translate("TAOSHEET_PREVIEW").to_string());
+            }
+        }
+        if self.dang_ghi_hanh_trinh {
+            self.dang_ghi_hanh_trinh = false;
+            self.phim_dang_giu_khi_ghi.clear();
+            self.bo_nho_tam_ghi_k1.clear();
+            self.bo_nho_tam_ghi_k2.clear();
+            if let Some(btn) = self.ghi_hanh_trinh_btn.as_mut() {
+                btn.set_text(&TranslationServer::singleton().translate("TAOSHEET_RECORD_PATH").to_string());
+            }
+        }
+        self.dang_gom_hop_am = false;
+        self.cac_phim_dang_giu.clear();
+    }
+
+    fn co_hop_thoai_file_dang_mo(&self) -> bool {
+        for dialog in [
+            &self.hop_thoai_luu,
+            &self.hop_thoai_mo,
+            &self.hop_thoai_nhap_midi,
+            &self.hop_thoai_chon_nhac,
+            &self.hop_thoai_chon_loi,
+        ] {
+            if let Some(d) = dialog.as_ref() {
+                if d.is_visible() {
+                    return true;
+                }
+            }
+        }
+        false
+    }
+
     #[func]
     pub fn khi_bat_tat_ten_khac(&mut self, bat: bool) {
-        if let Some(mut k1) = self.khuong_1.clone() {
+        if let Some(k1) = self.khuong_1.as_mut() {
             k1.bind_mut().dat_hien_thi_ten_khac(bat);
         }
-        if let Some(mut k2) = self.khuong_2.clone() {
+        if let Some(k2) = self.khuong_2.as_mut() {
             k2.bind_mut().dat_hien_thi_ten_khac(bat);
         }
     }
@@ -231,10 +306,7 @@ impl TaoSheet {
             return 0.0;
         }
 
-        let bpm: f32 = self.bpm_spin
-            .as_ref()
-            .map(|s| s.get_value() as f32)
-            .unwrap_or(120.0);
+        let bpm: f32 = self.lay_bpm_hop_le();
         let loai_nhip = self.lay_loai_vach_nhip();
         let nhip_tho = (thoi_gian_giu * bpm) / 60.0;
 
@@ -566,9 +638,7 @@ impl TaoSheet {
                 .filter(|c| c.id_not != 100)
                 .map(|c| c.id_not)
                 .collect();
-            let id_tb = if !cac_id.is_empty() {
-                let min_id = *cac_id.iter().min().unwrap();
-                let max_id = *cac_id.iter().max().unwrap();
+            let id_tb = if let (Some(&min_id), Some(&max_id)) = (cac_id.iter().min(), cac_id.iter().max()) {
                 Some((min_id + max_id) / 2)
             } else {
                 None
@@ -616,8 +686,6 @@ impl TaoSheet {
         } else {
             4
         };
-
-        // Nếu tại nhịp này đã có sẵn vạch ID 100 (kể cả vạch auto) -> Cập nhật nó thành "thu_cong"
         if
             let Some(vach_cu) = ds_muc_tieu
                 .iter_mut()
@@ -646,8 +714,6 @@ impl TaoSheet {
         self.cap_nhat_khuong_nhac(khuong_so, false);
     }
 
-    /// Khi thay đổi giá trị trên SpinBox ID nốt (hiển thị tên nhạc lý C4, D#4... khi chọn 1 nốt)
-    /// Khi thay đổi giá trị trên SpinBox ID nốt (hiển thị tên nhạc lý C4, D#4... khi chọn 1 nốt)
     #[func]
     pub fn khi_doi_spin_id_not(&self, gia_tri: f64) {
         if let Some(mut nhan) = self.nhan_sua_id_not.clone() {
@@ -863,11 +929,6 @@ impl TaoSheet {
         let mut idx_k1: Vec<usize> = Vec::new();
         let mut idx_k2: Vec<usize> = Vec::new();
 
-        let dau_hoa_chon_idx = self.sua_dau_hoa_opt
-            .as_ref()
-            .map(|o| o.get_selected())
-            .unwrap_or(0);
-
         for chon in &ds_chon {
             if chon.la_khuong_1 {
                 if
@@ -916,13 +977,6 @@ impl TaoSheet {
                         0.0
                     );
                 }
-                if crate::check_ten_not::co_thang_giang(self.ds_not_k1[i].id_not) {
-                    self.ds_not_k1[i].dau_hoa = match dau_hoa_chon_idx {
-                        1 => "thang".to_string(),
-                        2 => "giang".to_string(),
-                        _ => String::new(), // 0 = Tự động theo nhạc lý
-                    };
-                }
             }
             for i in idx_k2 {
                 self.ds_not_k2[i].chuyen_not = chuyen_not_moi;
@@ -933,13 +987,6 @@ impl TaoSheet {
                     self.ds_not_k2[i].nhip_dich = (self.ds_not_k2[i].nhip_dich + gia_tri_nhip).max(
                         0.0
                     );
-                }
-                if crate::check_ten_not::co_thang_giang(self.ds_not_k1[i].id_not) {
-                    self.ds_not_k1[i].dau_hoa = match dau_hoa_chon_idx {
-                        1 => "thang".to_string(),
-                        2 => "giang".to_string(),
-                        _ => String::new(), // 0 = Tự động theo nhạc lý
-                    };
                 }
             }
             // Vẽ lại cả 2 khuông để các nốt phía sau dịch chuyển theo vạch chuyển miền vừa sửa
@@ -1151,30 +1198,32 @@ impl TaoSheet {
             .as_ref()
             .map(|q| q.bind().get_toc_do())
             .unwrap_or(80.0);
+        let hien_thi_ten_khac = self.lay_hien_thi_ten_khac();
 
         if khuong_so == 1 || khuong_so == 0 {
+            let ds_tam = std::mem::take(&mut self.ds_not_k1);
             let (mien_k1_moi, ds_k1_da_xu_ly) = if tinh_lai_chuyen_mien {
-                tien_xu_ly_khuong(self.ds_not_k1.clone(), mien_k1, false, 0.0, f32::MAX)
+                tien_xu_ly_khuong(ds_tam, mien_k1, false, 0.0, f32::MAX)
             } else {
-                sap_xep_khuong_giu_nguyen(self.ds_not_k1.clone(), mien_k1)
+                sap_xep_khuong_giu_nguyen(ds_tam, mien_k1)
             };
-            self.ds_not_k1 = ds_k1_da_xu_ly.clone();
+            self.ds_not_k1 = ds_k1_da_xu_ly;
 
             if mien_k1_moi != mien_k1 {
-                if let Some(mut spin) = self.mien_k1_spin.clone() {
+                if let Some(spin) = self.mien_k1_spin.as_mut() {
                     spin.set_value_no_signal(mien_k1_moi as f64);
                 }
             }
 
-            if let Some(mut k1) = self.khuong_1.clone() {
+            if let Some(k1) = self.khuong_1.as_mut() {
                 let mut k_bind = k1.bind_mut();
                 k_bind.xoa_tat_ca_not();
                 k_bind.nhip_moi_o = nhip_moi_o;
                 let mut mien_ht = mien_k1_moi;
-                for i in 0..ds_k1_da_xu_ly.len() {
-                    let not: &NotNhacJson = &ds_k1_da_xu_ly[i];
+                for i in 0..self.ds_not_k1.len() {
+                    let not: &NotNhacJson = &self.ds_not_k1[i];
                     let dung_giang: bool = doc_sheet_json::xac_dinh_giang_tai_vi_tri(
-                        &ds_k1_da_xu_ly,
+                        &self.ds_not_k1,
                         i
                     );
                     k_bind.tao_not(
@@ -1187,7 +1236,7 @@ impl TaoSheet {
                         toc_do,
                         dung_giang,
                         not.ten_khac.clone(),
-                        true
+                        hien_thi_ten_khac
                     );
                     if not.id_not == 100 {
                         mien_ht = (mien_ht + not.chuyen_not).clamp(0, 67);
@@ -1198,27 +1247,28 @@ impl TaoSheet {
         }
 
         if khuong_so == 2 || khuong_so == 0 {
+            let ds_tam = std::mem::take(&mut self.ds_not_k2);
             let (mien_k2_moi, ds_k2_da_xu_ly) = if tinh_lai_chuyen_mien {
-                tien_xu_ly_khuong(self.ds_not_k2.clone(), mien_k2, false, 0.0, f32::MAX)
+                tien_xu_ly_khuong(ds_tam, mien_k2, false, 0.0, f32::MAX)
             } else {
-                sap_xep_khuong_giu_nguyen(self.ds_not_k2.clone(), mien_k2)
+                sap_xep_khuong_giu_nguyen(ds_tam, mien_k2)
             };
-            self.ds_not_k2 = ds_k2_da_xu_ly.clone();
+            self.ds_not_k2 = ds_k2_da_xu_ly;
 
             if mien_k2_moi != mien_k2 {
-                if let Some(mut spin) = self.mien_k2_spin.clone() {
+                if let Some(spin) = self.mien_k2_spin.as_mut() {
                     spin.set_value_no_signal(mien_k2_moi as f64);
                 }
             }
 
-            if let Some(mut k2) = self.khuong_2.clone() {
+            if let Some(k2) = self.khuong_2.as_mut() {
                 let mut k_bind: godot::prelude::GdMut<'_, KhuongNhac> = k2.bind_mut();
                 k_bind.xoa_tat_ca_not();
                 k_bind.nhip_moi_o = nhip_moi_o;
                 let mut mien_ht = mien_k2_moi;
-                for i in 0..ds_k2_da_xu_ly.len() {
-                    let not = &ds_k2_da_xu_ly[i];
-                    let dung_giang = doc_sheet_json::xac_dinh_giang_tai_vi_tri(&ds_k2_da_xu_ly, i);
+                for i in 0..self.ds_not_k2.len() {
+                    let not = &self.ds_not_k2[i];
+                    let dung_giang = doc_sheet_json::xac_dinh_giang_tai_vi_tri(&self.ds_not_k2, i);
                     k_bind.tao_not(
                         not.id_not,
                         not.mau_not.clone(),
@@ -1229,7 +1279,7 @@ impl TaoSheet {
                         toc_do,
                         dung_giang,
                         not.ten_khac.clone(),
-                        true
+                        hien_thi_ten_khac
                     );
                     if not.id_not == 100 {
                         mien_ht = (mien_ht + not.chuyen_not).clamp(0, 67);
@@ -1239,8 +1289,9 @@ impl TaoSheet {
             }
         }
 
-        let max_tua = self.tinh_max_thanh_tua().max(self.nhip_hien_tai + 2.0);
-        if let Some(mut slider) = self.thanh_tua.clone() {
+        self.max_nhip_cache = self.tinh_max_thanh_tua();
+        let max_tua = self.max_nhip_cache.max(self.nhip_hien_tai + 2.0);
+        if let Some(slider) = self.thanh_tua.as_mut() {
             slider.set_max(max_tua as f64);
         }
         self.cap_nhat_mien_theo_vi_tri_nhip();
@@ -1272,19 +1323,19 @@ impl TaoSheet {
         // Khi đang ghi hành trình hoặc bấm Tiến nhịp vượt quá max_tua hiện tại -> Tự động mở rộng thanh trượt
         if nhip_moi > max_tua {
             max_tua = nhip_moi + 4.0;
-            if let Some(mut slider) = self.thanh_tua.clone() {
+            if let Some(slider) = self.thanh_tua.as_mut() {
                 slider.set_max(max_tua as f64);
             }
         }
 
         self.nhip_hien_tai = nhip_moi.clamp(NHIP_CHO_DAU, max_tua);
 
-        if let Some(mut label) = self.nhip_label.clone() {
+        if let Some(label) = self.nhip_label.as_mut() {
             let template = TranslationServer::singleton().translate("TAOSHEET_BEAT_FORMAT").to_string();
             label.set_text(&template.replace("%.2f", &format!("{:.2}", self.nhip_hien_tai)));
         }
 
-        if let Some(mut slider) = self.thanh_tua.clone() {
+        if let Some(slider) = self.thanh_tua.as_mut() {
             slider.set_value_no_signal(self.nhip_hien_tai as f64);
         }
 
@@ -1292,10 +1343,10 @@ impl TaoSheet {
             .as_ref()
             .map(|q| q.bind().get_toc_do())
             .unwrap_or(80.0);
-        if let Some(mut k1) = self.khuong_1.clone() {
+        if let Some(k1) = self.khuong_1.as_mut() {
             k1.bind_mut().cap_nhat_vi_tri_soan(self.nhip_hien_tai, toc_do);
         }
-        if let Some(mut k2) = self.khuong_2.clone() {
+        if let Some(k2) = self.khuong_2.as_mut() {
             k2.bind_mut().cap_nhat_vi_tri_soan(self.nhip_hien_tai, toc_do);
         }
         self.cap_nhat_mien_theo_vi_tri_nhip();
@@ -1510,39 +1561,52 @@ impl TaoSheet {
         }
     }
 
-    /// Sao chép file âm thanh vào thư mục đích (nếu chưa có) và trả về đường dẫn tương đối (res://...)
+    /// Sao chép file âm thanh vào thư mục đích (hỗ trợ cả Editor res:// và bản xuất .exe, chuẩn hóa đường dẫn Windows \)
     fn sao_chep_file_am_thanh(&self, duong_dan_goc: GString, thu_muc_dich: &str) -> GString {
-        let goc_str = duong_dan_goc.to_string();
+        let goc_chuan = duong_dan_goc.to_string().replace('\\', "/");
+        let goc_du_an = crate::ham_phu::lay_duong_dan_goc();
+        let thu_muc_chuan = thu_muc_dich.trim_matches('/');
 
-        if goc_str.starts_with("res://") && goc_str.contains(thu_muc_dich) {
-            return ProjectSettings::singleton().localize_path(&duong_dan_goc);
+        if goc_chuan.starts_with(&goc_du_an) && goc_chuan.contains(thu_muc_chuan) {
+            if goc_du_an == "res://" {
+                return ProjectSettings::singleton().localize_path(&GString::from(&goc_chuan));
+            }
+            return GString::from(&goc_chuan);
         }
 
-        let Some(mut thu_muc) = DirAccess::open("res://") else {
+        let Some(mut thu_muc) = DirAccess::open(&goc_du_an) else {
             self.hien_thong_bao(
                 &TranslationServer::singleton().translate("TAOSHEET_AUDIO_DIR_ERROR").to_string(),
                 "canh_bao",
             );
-            return duong_dan_goc;
+            return GString::from(&goc_chuan);
         };
-        let _ = thu_muc.make_dir_recursive(thu_muc_dich);
+        let _ = thu_muc.make_dir_recursive(thu_muc_chuan);
 
-        let ten_file = goc_str.split('/').last().unwrap_or("am_thanh.mp3");
-        let duong_dan_moi: String = format!("res://{}/{}", thu_muc_dich, ten_file);
+        let ten_file = goc_chuan
+            .rsplit('/')
+            .next()
+            .filter(|s| !s.is_empty())
+            .unwrap_or("am_thanh.mp3");
+        let duong_dan_moi: String = format!("{}{}/{}", goc_du_an, thu_muc_chuan, ten_file);
         let duong_dan_moi_gstring: GString = GString::from(&duong_dan_moi);
 
-        let err = thu_muc.copy(&duong_dan_goc, &duong_dan_moi_gstring);
+        if goc_chuan == duong_dan_moi {
+            return duong_dan_moi_gstring;
+        }
+
+        let err = thu_muc.copy(&GString::from(&goc_chuan), &duong_dan_moi_gstring);
         if err == godot::global::Error::OK {
             let template = TranslationServer::singleton().translate("TAOSHEET_FILE_IMPORTED").to_string();
-            self.hien_thong_bao(&template.replace("%s", &ten_file), "thong_tin");
+            self.hien_thong_bao(&template.replace("%s", ten_file), "thong_tin");
+            duong_dan_moi_gstring
         } else {
             self.hien_thong_bao(
                 &TranslationServer::singleton().translate("TAOSHEET_AUDIO_SAVE_ERROR").to_string(),
                 "canh_bao",
             );
+            GString::from(&goc_chuan)
         }
-
-        GString::from(duong_dan_moi)
     }
 
     #[func]
@@ -1605,10 +1669,7 @@ impl TaoSheet {
         if !self.dang_nghe_thu {
             return;
         }
-        let bpm = self.bpm_spin
-            .as_ref()
-            .map(|s| s.get_value() as f32)
-            .unwrap_or(120.0);
+        let bpm = self.lay_bpm_hop_le();
         let giay_sheet = (self.nhip_hien_tai * 60.0) / bpm;
         let tre_nhac_s = self.do_tre_nhac_spin
             .as_ref()
@@ -1622,14 +1683,14 @@ impl TaoSheet {
         let vi_tri_nhac = giay_sheet - tre_nhac_s;
         let vi_tri_loi = giay_sheet - tre_loi_s;
 
-        if let Some(mut np) = self.nhac_player.clone() {
+        if let Some(np) = self.nhac_player.as_mut() {
             if vi_tri_nhac >= 0.0 && np.get_stream().is_some() {
                 np.play_ex().from_position(vi_tri_nhac).done();
             } else {
                 np.stop();
             }
         }
-        if let Some(mut lp) = self.loi_player.clone() {
+        if let Some(lp) = self.loi_player.as_mut() {
             if vi_tri_loi >= 0.0 && lp.get_stream().is_some() {
                 lp.play_ex().from_position(vi_tri_loi).done();
             } else {
@@ -1808,6 +1869,7 @@ impl TaoSheet {
 
     #[func]
     pub fn thuc_hien_mo_file(&mut self, duong_dan: GString) {
+        self.dung_cac_che_do_dang_chay();
         let duong_dan_str = duong_dan.to_string();
         if let Some(bai_hat) = doc_file_json(&duong_dan_str) {
             self.bai_hoc_mo = Some(duong_dan_str);
@@ -1875,17 +1937,36 @@ impl TaoSheet {
 
     #[func]
     pub fn mo_hop_thoai_nhap_midi(&mut self) {
-        if let Some(mut dialog) = self.base().try_get_node_as::<FileDialog>("HopThoaiNhapMid") {
+        if let Some(dialog) = self.hop_thoai_nhap_midi.as_mut() {
             dialog.popup_centered();
         }
     }
 
     #[func]
     pub fn thuc_hien_nhap_midi(&mut self, duong_dan: GString) {
+        self.dung_cac_che_do_dang_chay();
         let mut midi: MIDIRead = MIDIRead::new(&duong_dan.to_string(), "", "", "");
 
         if midi.khoi_tao() {
-            self.bai_hoc_mo = None;       
+            self.bai_hoc_mo = None;
+            if let Some(input) = self.nhac_input.as_mut() {
+                input.set_text("");
+            }
+            if let Some(input) = self.loi_input.as_mut() {
+                input.set_text("");
+            }
+            if let Some(spin) = self.do_tre_nhac_spin.as_mut() {
+                spin.set_value_no_signal(0.0);
+            }
+            if let Some(spin) = self.do_tre_loi_spin.as_mut() {
+                spin.set_value_no_signal(0.0);
+            }
+            if let Some(np) = self.nhac_player.as_mut() {
+                np.set_stream(None::<&Gd<AudioStream>>);
+            }
+            if let Some(lp) = self.loi_player.as_mut() {
+                lp.set_stream(None::<&Gd<AudioStream>>);
+            }
             if let Some(mut input) = self.ten_input.clone() {
                 input.set_text(&midi.ten_bai_hat);
             }
@@ -2007,16 +2088,20 @@ impl IControl for TaoSheet {
     }
 
     fn exit_tree(&mut self) {
+        self.dung_phat_am_thanh_thu();
         // Tắt hiển thị Collision Shape khi thoát khỏi trang TaoSheet
         if let Some(mut tree) = self.base().get_tree() {
             tree.set_debug_collisions_hint(false);
         }
     }
     fn ready(&mut self) {
+        self.base_mut().set_process_input(true);
         self.nhac_player = self.base().try_get_node_as::<AudioStreamPlayer2D>("nhac");
         self.loi_player = self.base().try_get_node_as::<AudioStreamPlayer2D>("loi");
         self.ban_phim_midi = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano");
         self.quan_ly_sheet = self.base().try_get_node_as::<QuanLySheet>("QuanLySheet");
+        self.thong_bao_node = self.base().try_get_node_as::<thong_bao::ThongBao>("ThongBao");
+        self.hop_thoai_nhap_midi = self.base().try_get_node_as::<FileDialog>("HopThoaiNhapMid");
         self.sua_ten_khac_input = self
             .base()
             .try_get_node_as::<LineEdit>(
@@ -2364,6 +2449,134 @@ impl IControl for TaoSheet {
         self.ve_lai_sheet_tuy_chon(false);
     }
 
+    fn input(&mut self, event: Gd<InputEvent>) {
+        let Ok(key_event) = event.try_cast::<InputEventKey>() else {
+            return;
+        };
+        if !key_event.is_pressed() || key_event.is_echo() {
+            return;
+        }
+        if self.co_hop_thoai_file_dang_mo() {
+            return;
+        }
+
+        let key: Key = key_event.get_keycode();
+        let physical_code: i64 = key_event.get_physical_keycode().ord() as i64;
+        let ctrl: bool = key_event.is_ctrl_pressed();
+        let shift: bool = key_event.is_shift_pressed();
+        let alt: bool = key_event.is_alt_pressed();
+
+        let panel_sua_mo = self
+            .panel_sua_not
+            .as_ref()
+            .map(|p| p.is_visible())
+            .unwrap_or(false);
+
+        let mut dang_nhap_text = false;
+        let mut focus_trong_panel_sua = false;
+        if let Some(viewport) = self.base().get_viewport() {
+            if let Some(mut focus) = viewport.gui_get_focus_owner() {
+                if focus.is_class("LineEdit") || focus.is_class("TextEdit") || focus.is_class("SpinBox") {
+                    dang_nhap_text = true;
+                    if let Some(panel) = self.panel_sua_not.as_ref() {
+                        if panel.is_visible() && panel.is_ancestor_of(&focus) {
+                            focus_trong_panel_sua = true;
+                        }
+                    }
+
+                    // Cho phép Esc thoát khỏi ô nhập liệu
+                    if key == Key::ESCAPE {
+                        focus.release_focus();
+                        if let Some(mut vp) = self.base().get_viewport() {
+                            vp.set_input_as_handled();
+                        }
+                        return;
+                    }
+                    // Cho phép Enter bên trong PanelSuaNot áp dụng thay đổi ngay
+                    if (key == Key::ENTER || key == Key::KP_ENTER) && focus_trong_panel_sua {
+                        focus.release_focus();
+                        self.luu_thay_doi_not_chon();
+                        if let Some(mut vp) = self.base().get_viewport() {
+                            vp.set_input_as_handled();
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+
+        if dang_nhap_text {
+            return;
+        }
+
+        // Tránh xung đột với phím đàn piano máy tính khi không giữ Ctrl/Alt
+        let la_phim_piano_may_tinh = !ctrl
+            && !alt
+            && self
+                .ban_phim_midi
+                .as_ref()
+                .map(|m| m.bind().la_phim_dan_may_tinh(physical_code))
+                .unwrap_or(false);
+        if la_phim_piano_may_tinh {
+            return;
+        }
+
+        let mut da_xu_ly: bool = true;
+
+        if ctrl && !alt {
+            match key {
+                Key::S if shift => self.luu_thanh_file_moi(),
+                Key::S => self.mo_hop_thoai_luu(),
+                Key::O => self.mo_hop_thoai_mo(),
+                Key::I => self.mo_hop_thoai_nhap_midi(),
+                Key::C => self.sao_chep_not(),
+                Key::V => self.dan_not(),
+                Key::R => self.bat_tat_ghi_hanh_trinh(),
+                Key::M => self.them_ky_tu_chuyen_mien(),
+                _ => da_xu_ly = false,
+            }
+        } else if alt && !ctrl {
+            match key {
+                Key::A => self.bat_tat_panel_am_thanh(),
+                _ => da_xu_ly = false,
+            }
+        } else if !ctrl && !alt {
+            match key {
+                Key::SPACE => self.bat_tat_nghe_thu(),
+                Key::LEFT => self.lui_nhip(),
+                Key::RIGHT => self.tien_nhip(),
+                Key::DELETE | Key::BACKSPACE => self.xoa_not_tai_nhip(),
+                Key::ESCAPE => {
+                    let panel_at_mo = self
+                        .panel_am_thanh
+                        .as_ref()
+                        .map(|p| p.is_visible())
+                        .unwrap_or(false);
+                    if panel_at_mo {
+                        self.bat_tat_panel_am_thanh();
+                    } else if panel_sua_mo {
+                        self.bo_chon_tat_ca();
+                    } else {
+                        da_xu_ly = false;
+                    }
+                }
+                Key::ENTER | Key::KP_ENTER if panel_sua_mo => self.luu_thay_doi_not_chon(),
+                Key::R => self.bat_tat_ghi_hanh_trinh(),
+                Key::M => self.them_ky_tu_chuyen_mien(),
+                Key::F2 => self.bat_tat_panel_am_thanh(),
+                _ => da_xu_ly = false,
+            }
+        } else {
+            da_xu_ly = false;
+        }
+
+        if da_xu_ly {
+            if let Some(mut vp) = self.base().get_viewport() {
+                vp.set_input_as_handled();
+            }
+        }
+    }
+
     fn process(&mut self, delta: f64) {
         let dt: f32 = delta as f32;
 
@@ -2373,10 +2586,7 @@ impl IControl for TaoSheet {
                 phim.thoi_gian_giu += dt;
             }
 
-            let bpm = self.bpm_spin
-                .as_ref()
-                .map(|s| s.get_value() as f32)
-                .unwrap_or(120.0);
+            let bpm = self.lay_bpm_hop_le();
             let nhip_moi = self.nhip_hien_tai + (dt * bpm) / 60.0;
             self.dat_nhip_hien_tai(nhip_moi);
             return;
@@ -2403,17 +2613,14 @@ impl IControl for TaoSheet {
             return;
         }
 
-        let bpm = self.bpm_spin
-            .as_ref()
-            .map(|s| s.get_value() as f32)
-            .unwrap_or(120.0);
+        let bpm = self.lay_bpm_hop_le();
         let nhip_truoc = self.nhip_hien_tai;
         let nhip_moi = nhip_truoc + (dt * bpm) / 60.0;
         let tre_nhac_s = self.do_tre_nhac_spin
             .as_ref()
             .map(|s| s.get_value() as f32)
             .unwrap_or(0.0) / 1000.0;
-        let tre_loi_s = self.do_tre_loi_spin
+        let tre_loi_s: f32 = self.do_tre_loi_spin
             .as_ref()
             .map(|s| s.get_value() as f32)
             .unwrap_or(0.0) / 1000.0;
@@ -2422,45 +2629,47 @@ impl IControl for TaoSheet {
         let giay_moi = (nhip_moi * 60.0) / bpm;
 
         if giay_truoc - tre_nhac_s < 0.0 && giay_moi - tre_nhac_s >= 0.0 {
-            if let Some(mut np) = self.nhac_player.clone() {
+            if let Some(np) = self.nhac_player.as_mut() {
                 if np.get_stream().is_some() {
                     np.play_ex().from_position(giay_moi - tre_nhac_s).done();
                 }
             }
         }
         if giay_truoc - tre_loi_s < 0.0 && giay_moi - tre_loi_s >= 0.0 {
-            if let Some(mut lp) = self.loi_player.clone() {
+            if let Some(lp) = self.loi_player.as_mut() {
                 if lp.get_stream().is_some() {
                     lp.play_ex().from_position(giay_moi - tre_loi_s).done();
                 }
             }
         }
 
-        if let Some(mut midi) = self.ban_phim_midi.clone() {
+        // Chỉ quét các nốt trong khoảng (nhip_truoc, nhip_moi] nhờ partition_point O(log N + k)
+        if let Some(midi) = self.ban_phim_midi.as_mut() {
             let mut midi_bind = midi.bind_mut();
-            for not in self.ds_not_k1.iter().chain(self.ds_not_k2.iter()) {
-                if not.id_not != 100 && not.nhip_dich > nhip_truoc && not.nhip_dich <= nhip_moi {
-                    let thoi_gian_giu_ms = if not.nhip_giu > 0.0 {
-                        (((not.nhip_giu * 60.0) / bpm) * 1000.0) as u64
-                    } else {
-                        300
-                    };
-                    midi_bind.phat_am_thanh_not(not.id_not, 100, thoi_gian_giu_ms);
+            for ds in [&self.ds_not_k1, &self.ds_not_k2] {
+                let start = ds.partition_point(|n| n.nhip_dich <= nhip_truoc);
+                for not in &ds[start..] {
+                    if not.nhip_dich > nhip_moi {
+                        break;
+                    }
+                    if not.id_not != 100 {
+                        let thoi_gian_giu_ms = if not.nhip_giu > 0.0 {
+                            (((not.nhip_giu * 60.0) / bpm) * 1000.0) as u64
+                        } else {
+                            300
+                        };
+                        midi_bind.phat_am_thanh_not(not.id_not, 100, thoi_gian_giu_ms);
+                    }
                 }
             }
         }
 
         self.dat_nhip_hien_tai(nhip_moi);
 
-        if self.nhip_hien_tai >= self.tinh_max_thanh_tua() {
+        if self.nhip_hien_tai >= self.max_nhip_cache {
             self.dang_nghe_thu = false;
-            if let Some(mut np) = self.nhac_player.clone() {
-                np.stop();
-            }
-            if let Some(mut lp) = self.loi_player.clone() {
-                lp.stop();
-            }
-            if let Some(mut btn) = self.nghe_thu_btn.clone() {
+            self.dung_phat_am_thanh_thu();
+            if let Some(btn) = self.nghe_thu_btn.as_mut() {
                 btn.set_text(&TranslationServer::singleton().translate("TAOSHEET_PREVIEW").to_string());
             }
         }

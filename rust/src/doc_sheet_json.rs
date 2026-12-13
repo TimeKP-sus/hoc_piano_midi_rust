@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use godot::{builtin::GString, classes::file_access::ModeFlags};
+use godot::classes::file_access::ModeFlags;
 use godot::classes::FileAccess;
 use godot::global::godot_print;
 use serde::{Deserialize, Serialize};
@@ -64,9 +64,9 @@ pub fn luu_file_json(duong_dan: &str, bai_hat: &BaiHatJson) -> bool {
 }
 
 pub fn doc_file_json(duong_dan: &str) -> Option<BaiHatJson> {
-    let file_text = FileAccess::get_file_as_string(duong_dan);
-    if file_text.to_string().is_empty() { return None; }
-    match serde_json::from_str::<BaiHatJson>(&file_text.to_string()) {
+    let file_text = FileAccess::get_file_as_string(duong_dan).to_string();
+    if file_text.is_empty() { return None; }
+    match serde_json::from_str::<BaiHatJson>(&file_text) {
         Ok(bai_hat) => Some(bai_hat),
         Err(loi) => { godot_print!("Lỗi JSON: {}", loi); None }
     }
@@ -218,11 +218,21 @@ pub fn xac_dinh_giang_tai_vi_tri(ds: &[NotNhacJson], i: usize) -> bool {
                 }
             }
 
-            let cac_id_cung_nhip: Vec<i32> = ds
-                .iter()
-                .filter(|n| (n.nhip_dich - not.nhip_dich).abs() <= 0.01 && n.id_not != 100)
-                .map(|n| n.id_not)
-                .collect();
+            // Danh sách `ds` đã được sắp xếp theo `nhip_dich`, nên chỉ cần quét cục bộ quanh `i` thay vì O(N) toàn mảng.
+            let mut cac_id_cung_nhip: Vec<i32> = Vec::with_capacity(8);
+            let mut left = i;
+            while left > 0 && (not.nhip_dich - ds[left - 1].nhip_dich).abs() <= 0.01 {
+                left -= 1;
+            }
+            let mut right = i;
+            while right < ds.len() && (ds[right].nhip_dich - not.nhip_dich).abs() <= 0.01 {
+                right += 1;
+            }
+            for item in &ds[left..right] {
+                if item.id_not != 100 {
+                    cac_id_cung_nhip.push(item.id_not);
+                }
+            }
 
             crate::check_ten_not::tu_dong_xac_dinh_giang(
                 not.id_not,
@@ -484,12 +494,12 @@ fn bool_true() -> bool {
 }
 
 pub fn doc_file_luyen_tap(duong_dan: &str) -> Option<LuyenTapJson> {
-    let file_text: GString = FileAccess::get_file_as_string(duong_dan);
-    if file_text.to_string().is_empty() {
+    let file_text = FileAccess::get_file_as_string(duong_dan).to_string();
+    if file_text.is_empty() {
         godot_print!("Không thể đọc hoặc file trống: {}", duong_dan);
         return None;
     }
-    match serde_json::from_str::<LuyenTapJson>(&file_text.to_string()) {
+    match serde_json::from_str::<LuyenTapJson>(&file_text) {
         Ok(bai_hoc) => Some(bai_hoc),
         Err(loi) => {
             godot_print!("Lỗi cú pháp JSON luyện tập: {}", loi);

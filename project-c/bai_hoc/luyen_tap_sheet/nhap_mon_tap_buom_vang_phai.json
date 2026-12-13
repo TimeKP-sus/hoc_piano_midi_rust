@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Tập tay phải Kìa Con Bướm Vàng nhịp 2/4",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nhap_mon_kia_con_buom_vang_24.json",
+  "khuong": "1",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-32",
+  "bpm_tuy_chinh": 68.0,
+  "cac_ghi_chu": {
+    "0": "Nhịp 2/4 có hai phách mỗi ô nhịp. Đặt ngón 1 tay phải trên C4, bấm tươi sáng theo màu ngón 1, 2, 3 về 1.",
+    "8": "Bắt đầu câu hai bằng ngón 3 ở E4, ngón 4 ở F4 rồi giữ G4 bằng ngón 5 trong một phách rưỡi.",
+    "16": "Mở nhẹ bàn tay phải sang phải: dùng ngón 4 ở G4 và ngón 5 ở A4 để lướt mượt các nốt móc đơn.",
+    "24": "Đoạn kết: đặt ngón 2 ở C4 và vươn nhẹ ngón 1 xuống G3 rồi quay về C4 giữ êm hai phách cuối."
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "ten_bai_hoc": "Bài 2: Luyện cụm chạy ngón, chuyển điệu & quãng 8 cao trào (Of Frogs & Lilypads)",
+  "ten_bai_hoc": "Bài 2: Luyện cụm chạy ngón, chuyển điệu và quãng 8 cao trào Of Frogs and Lilypads",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
     "43 46 48 50 51 55 60",
@@ -10,11 +10,11 @@
     "22 34 26 15 22 31"
   ],
   "cac_ghi_chu": [
-    "Câu mở đầu Phần 2/4 (nhịp 105): G4 (43) - A#4 (46) - C5 (48) - D5 (50) - D#5 (51) vươn lên G5 (55) - C6 (60).",
-    "Cụm chuyển màu sắc với phím đen Đô#: A#5 (58) - C#6 (61) - C6 (60) - A#5 (58) - C#5 (49).",
-    "Câu chuyển sang đoạn đối đáp (nhịp 150): G4 (43) - F#4 (42) - F4 (41) rơi xuống A#3 (34) rồi lên F4 - G4.",
-    "Nét rải quãng cao Phần 3/4 (nhịp 202): D6 (62) - F6 (65) - A#5 (58) - F5 (53) - A#5 (58).",
-    "Chuỗi quãng 8 song song tay phải đoạn cao trào: G5-G6, G#5-G#6, A#5-A#6, F5-F6, D#5-D#6.",
-    "Chuỗi bass rải rộng tay trái Phần 3/4: A#2 (22) - A#3 (34) - D3 (26) và D#2 (15) - A#2 (22) - G3 (31)."
+    "Câu mở đầu Phần 2/4 tại nhịp 105 đi lên qua G4, Bb4, C5, D5, Eb5 rồi vươn lên G5 và C6.",
+    "Cụm chuyển màu sắc với phím đen Đô thăng gồm Bb5, C#6, C6, Bb5 và C#5.",
+    "Câu chuyển sang đoạn đối đáp tại nhịp 150 đi xuống qua G4, F#4, F4, rơi xuống Bb3 rồi đi lên F4 và G4.",
+    "Nét rải quãng cao Phần 3/4 tại nhịp 202 gồm D6, F6, Bb5, F5 và Bb5.",
+    "Chuỗi quãng 8 song song tay phải đoạn cao trào gồm G5 - G6, G#5 - G#6, A#5 - A#6, F5 - F6 và D#5 - D#6.",
+    "Chuỗi bass rải rộng tay trái ở Phần 3/4 gồm Bb2 - Bb3 - D3 và Eb2 - Bb2 - G3."
   ]
 }

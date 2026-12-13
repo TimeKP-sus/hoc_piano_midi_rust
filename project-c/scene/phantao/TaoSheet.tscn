@@ -6,239 +6,21 @@
 [ext_resource type="PackedScene" uid="uid://bc60vic3bfv5a" path="res://scene/quan_ly_nhac.tscn" id="2_0iuma"]
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="3_4c48n"]
 [ext_resource type="PackedScene" uid="uid://bifbis7ohxpni" path="res://scene/menu/thong_bao.tscn" id="6_jn0q5"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_bar"]
-bg_color = Color(0.1, 0.12, 0.16, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.28, 0.34, 0.45, 0.9)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0, 0, 0, 0.35)
-shadow_size = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_normal"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.06, 0.07, 0.1, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.25, 0.32, 0.42, 0.85)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_focus"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.08, 0.1, 0.15, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.35, 0.7, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[ext_resource type="Theme" uid="uid://du4la1m2fussh" path="res://asset/theme/editor_theme.tres" id="7_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nhan"]
 font = ExtResource("3_4c48n")
-font_size = 19
-font_color = Color(0.92, 0.95, 1, 1)
+font_size = 18
+font_color = Color(0.92, 0.96, 1, 1)
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_nav"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.18, 0.22, 0.28, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.35, 0.42, 0.52, 0.9)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_nav_hover"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.25, 0.3, 0.38, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.5, 0.6, 0.75, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_purple"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.48, 0.2, 0.75, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.72, 0.42, 0.98, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_purple_hover"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.6, 0.28, 0.88, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.85, 0.6, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_blue"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.16, 0.38, 0.68, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.35, 0.6, 0.95, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_blue_hover"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.22, 0.48, 0.82, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.55, 0.8, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.15, 0.55, 0.32, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.3, 0.8, 0.5, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green_hover"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.2, 0.68, 0.4, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.5, 0.95, 0.65, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.68, 0.2, 0.22, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.95, 0.4, 0.42, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red_hover"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.82, 0.26, 0.28, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(1, 0.6, 0.6, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_inspector"]
-bg_color = Color(0.11, 0.13, 0.2, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.3, 0.65, 1, 0.95)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0, 0, 0, 0.5)
-shadow_size = 12
-
 [sub_resource type="LabelSettings" id="LabelSettings_tieu_de_panel"]
 font = ExtResource("3_4c48n")
-font_size = 21
-font_color = Color(0.45, 0.82, 1, 1)
+font_size = 20
+font_color = Color(0.55, 0.9, 1, 1)
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.06, 0.07, 0.1, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.25, 0.3, 0.4, 0.8)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.25, 0.65, 1, 0.95)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 
 [node name="TaoSheet" type="TaoSheet" unique_id=671872958]
 anchors_preset = 15
@@ -246,6 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("7_theme")
 script = ExtResource("1_wit0p")
 metadata/_edit_lock_ = true
 
@@ -263,47 +46,53 @@ anchor_right = 1.04375
 metadata/_edit_use_anchors_ = true
 
 [node name="ThanhThongTin" type="Panel" parent="." unique_id=1484156686]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 22.0
-offset_right = 1900.0
-offset_bottom = 94.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bar")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 82.0
+grow_horizontal = 2
 
 [node name="HBox" type="HBoxContainer" parent="ThanhThongTin" unique_id=1734312126]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = 12.0
-offset_right = -15.0
-offset_bottom = -12.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="TenBaiHat_Input" type="LineEdit" parent="ThanhThongTin/HBox" unique_id=943565500]
-custom_minimum_size = Vector2(185, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+tooltip_text = "Tên bài hát / bản nhạc"
 placeholder_text = "TAOSHEET_SONG_PLACEHOLDER"
 
 [node name="TacGia_Input" type="LineEdit" parent="ThanhThongTin/HBox" unique_id=1229035913]
-custom_minimum_size = Vector2(135, 0)
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+size_flags_horizontal = 3
+tooltip_text = "Tên tác giả / nhạc sĩ"
 placeholder_text = "TAOSHEET_AUTHOR_PLACEHOLDER"
 
 [node name="NguoiTao_Input" type="LineEdit" parent="ThanhThongTin/HBox" unique_id=1428849580]
-custom_minimum_size = Vector2(135, 0)
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+size_flags_horizontal = 3
+tooltip_text = "Người biên soạn sheet"
 placeholder_text = "TAOSHEET_CREATOR_PLACEHOLDER"
+
+[node name="SepMeta" type="VSeparator" parent="ThanhThongTin/HBox" unique_id=678528056]
+layout_mode = 2
 
 [node name="NhanNhip" type="Label" parent="ThanhThongTin/HBox" unique_id=1164051082]
 layout_mode = 2
@@ -311,11 +100,10 @@ text = "TAOSHEET_TIME_SIGNATURE"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="LoaiNhip_Option" type="OptionButton" parent="ThanhThongTin/HBox" unique_id=147272576]
-custom_minimum_size = Vector2(85, 0)
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+tooltip_text = "Loại nhịp (Time Signature)"
+mouse_default_cursor_shape = 2
 selected = 0
 item_count = 5
 popup/item_0/text = "4/4"
@@ -335,8 +123,9 @@ text = "TAOSHEET_BPM"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="BPM_Spin" type="SpinBox" parent="ThanhThongTin/HBox" unique_id=1466765839]
-custom_minimum_size = Vector2(95, 0)
+custom_minimum_size = Vector2(82, 0)
 layout_mode = 2
+tooltip_text = "Tốc độ nhịp (Beats Per Minute)"
 min_value = 20.0
 max_value = 300.0
 value = 120.0
@@ -347,8 +136,9 @@ text = "TAOSHEET_RANGE_K1"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="MienK1_Spin" type="SpinBox" parent="ThanhThongTin/HBox" unique_id=1844167448]
-custom_minimum_size = Vector2(85, 0)
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
+tooltip_text = "Miền nốt khởi đầu của Khuông 1 (tay phải)"
 max_value = 67.0
 value = 36.0
 
@@ -358,59 +148,66 @@ text = "TAOSHEET_RANGE_K2"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="MienK2_Spin" type="SpinBox" parent="ThanhThongTin/HBox" unique_id=2071948256]
-custom_minimum_size = Vector2(85, 0)
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
+tooltip_text = "Miền nốt khởi đầu của Khuông 2 (tay trái)"
 max_value = 67.0
 value = 24.0
 
-[node name="AmThanh_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1696477270]
-custom_minimum_size = Vector2(115, 0)
+[node name="SepActions" type="VSeparator" parent="ThanhThongTin/HBox" unique_id=1777935503]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_purple")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_purple")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_purple_hover")
+
+[node name="AmThanh_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1696477270]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+tooltip_text = "Mở/Đóng cài đặt nhạc nền và lời (Alt+A / F2)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnPurple"
 text = "TAOSHEET_MUSIC_LYRICS"
 
 [node name="MoFile_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1696477269]
-custom_minimum_size = Vector2(105, 0)
+custom_minimum_size = Vector2(92, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
+tooltip_text = "Mở tệp sheet JSON (Ctrl+O)"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_OPEN_JSON"
 
 [node name="NhapMid" type="Button" parent="ThanhThongTin/HBox" unique_id=85084091]
-custom_minimum_size = Vector2(105, 0)
+custom_minimum_size = Vector2(92, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
+tooltip_text = "Nhập tệp MIDI (.mid) (Ctrl+I)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnOrange"
 text = "TAOSHEET_IMPORT_MIDI"
 
 [node name="LuuFile_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1903919666]
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+tooltip_text = "Lưu tệp sheet JSON (Ctrl+S | Lưu mới: Ctrl+Shift+S)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
 text = "TAOSHEET_SAVE_JSON"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=434962978]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
+tooltip_text = "Quay về Menu chính"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_BACK_MENU"
 
 [node name="PanelSuaNot" type="Panel" parent="." unique_id=1892347102]
+visible = false
 z_index = 25
-layout_mode = 0
-offset_left = 1330.0
-offset_top = 105.0
-offset_right = 1900.0
-offset_bottom = 465.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel_inspector")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -500.0
+offset_top = 92.0
+offset_right = -16.0
+offset_bottom = 480.0
+grow_horizontal = 0
+theme_type_variation = &"PanelModal"
 
 [node name="VBox" type="VBoxContainer" parent="PanelSuaNot" unique_id=1892347103]
 layout_mode = 1
@@ -463,9 +260,7 @@ label_settings = SubResource("LabelSettings_nhan")
 [node name="SuaMau_Option" type="OptionButton" parent="PanelSuaNot/VBox/HopThuocTinhNot/HangMau" unique_id=1892347108]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+mouse_default_cursor_shape = 2
 selected = 0
 item_count = 6
 popup/item_0/text = "TAOSHEET_COLOR_KEEP"
@@ -493,9 +288,7 @@ label_settings = SubResource("LabelSettings_nhan")
 [node name="SuaDauHoa_Option" type="OptionButton" parent="PanelSuaNot/VBox/HopThuocTinhNot/HangDauHoa" unique_id=1892347192]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+mouse_default_cursor_shape = 2
 selected = 0
 item_count = 3
 popup/item_0/text = "TAOSHEET_ACCIDENTAL_DEFAULT"
@@ -534,8 +327,6 @@ label_settings = SubResource("LabelSettings_nhan")
 [node name="SuaTenKhac_Input" type="LineEdit" parent="PanelSuaNot/VBox/HopThuocTinhNot/HangTenKhac" unique_id=1892347197]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
 placeholder_text = "TAOSHEET_ALIAS_PLACEHOLDER"
 
 [node name="HangNhipDich" type="HBoxContainer" parent="PanelSuaNot/VBox/HopThuocTinhNot" unique_id=1892347112]
@@ -596,35 +387,33 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="LuuSuaNot_Btn" type="Button" parent="PanelSuaNot/VBox/HangNutPanel" unique_id=1892347123]
-custom_minimum_size = Vector2(110, 38)
+custom_minimum_size = Vector2(105, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+tooltip_text = "Áp dụng thay đổi cho nốt đang chọn (Enter)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
 text = "TAOSHEET_SAVE_EDIT"
 
 [node name="SaoChep_Btn" type="Button" parent="PanelSuaNot/VBox/HangNutPanel" unique_id=1892347900]
-custom_minimum_size = Vector2(100, 38)
+custom_minimum_size = Vector2(95, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
+tooltip_text = "Sao chép các nốt đang chọn (Ctrl+C)"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_COPY"
 
 [node name="XoaChon_Btn" type="Button" parent="PanelSuaNot/VBox/HangNutPanel" unique_id=1892347124]
-custom_minimum_size = Vector2(85, 38)
+custom_minimum_size = Vector2(82, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
+tooltip_text = "Xóa các nốt đang chọn (Delete / Backspace)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
 text = "TAOSHEET_DELETE"
 
 [node name="BoChon_Btn" type="Button" parent="PanelSuaNot/VBox/HangNutPanel" unique_id=1892347125]
-custom_minimum_size = Vector2(95, 38)
+custom_minimum_size = Vector2(92, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+tooltip_text = "Bỏ chọn tất cả (Esc)"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_DESELECT"
 
 [node name="HopThoaiLuuFile" type="FileDialog" parent="." unique_id=771689717]
@@ -637,7 +426,7 @@ filters = PackedStringArray("*.json ; Sheet Music JSON")
 
 [node name="HopThoaiMoFile" type="FileDialog" parent="." unique_id=1251177859]
 oversampling_override = 1.0
-title = "Open a File"
+title = "TAOSHEET_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
@@ -648,7 +437,7 @@ filters = PackedStringArray("*.json ; Sheet Music JSON")
 
 [node name="HopThoaiNhapMid" type="FileDialog" parent="." unique_id=1888820345]
 oversampling_override = 1.0
-title = "Open a File"
+title = "TAOSHEET_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
@@ -669,32 +458,37 @@ anchor_top = 0.8611111
 anchor_right = 1.0010417
 
 [node name="ThanhCongCuSoan" type="Panel" parent="." unique_id=1235392015]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 854.0
-offset_right = 1897.0
-offset_bottom = 931.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bar")
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.8611111
+anchor_right = 1.0
+anchor_bottom = 0.8611111
+offset_left = 16.0
+offset_top = -90.0
+offset_right = -16.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="VBox" type="VBoxContainer" parent="ThanhCongCuSoan" unique_id=1080467951]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = 8.0
-offset_right = -15.0
-offset_bottom = -8.0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = -14.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="HangTuaNhip" type="HBoxContainer" parent="ThanhCongCuSoan/VBox" unique_id=878483005]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 
 [node name="NhipHienTai_Label" type="Label" parent="ThanhCongCuSoan/VBox/HangTuaNhip" unique_id=325749588]
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "TAOSHEET_BEAT_VALUE"
 label_settings = SubResource("LabelSettings_tieu_de_panel")
@@ -703,24 +497,22 @@ label_settings = SubResource("LabelSettings_tieu_de_panel")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+tooltip_text = "Kéo để tua nhanh tới vị trí nhịp bất kỳ"
+mouse_default_cursor_shape = 2
 max_value = 200.0
 step = 0.25
 
 [node name="HangCongCu" type="HBoxContainer" parent="ThanhCongCuSoan/VBox" unique_id=1844596320]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 18
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="KhuongChon_Option" type="OptionButton" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1392063981]
-custom_minimum_size = Vector2(190, 0)
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+tooltip_text = "Chọn khuông nhạc đích khi nhập nốt"
+mouse_default_cursor_shape = 2
 selected = 0
 item_count = 2
 popup/item_0/text = "TAOSHEET_ABOVE"
@@ -734,11 +526,10 @@ text = "TAOSHEET_STEP_SIZE"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="BuocNhip_Option" type="OptionButton" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1381383423]
-custom_minimum_size = Vector2(95, 0)
+custom_minimum_size = Vector2(78, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+tooltip_text = "Độ dài bước nhịp khi tiến/lùi"
+mouse_default_cursor_shape = 2
 selected = 2
 item_count = 4
 popup/item_0/text = "0.25"
@@ -756,11 +547,10 @@ text = "TAOSHEET_TAP_COLOR"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="MauNot_Option" type="OptionButton" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1911755844]
-custom_minimum_size = Vector2(140, 0)
+custom_minimum_size = Vector2(115, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+tooltip_text = "Màu mặc định cho nốt mới nhập"
+mouse_default_cursor_shape = 2
 selected = 0
 item_count = 5
 popup/item_0/text = "TAOSHEET_COLOR_RED"
@@ -774,73 +564,87 @@ popup/item_3/id = 3
 popup/item_4/text = "TAOSHEET_COLOR_PURPLE"
 popup/item_4/id = 4
 
+[node name="SepToggle" type="VSeparator" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1153389553]
+layout_mode = 2
+
 [node name="TuDongTien_Check" type="CheckButton" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1344401673]
 layout_mode = 2
+tooltip_text = "Bật/Tắt nhập nốt từng bước từ MIDI và tự động tiến nhịp"
+mouse_default_cursor_shape = 2
 button_pressed = true
 text = "TAOSHEET_INPUT_MIDI"
 
 [node name="HienTenKhac_Check" type="CheckButton" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1344401674]
 layout_mode = 2
+tooltip_text = "Bật/Tắt hiển thị tên khác (ký hiệu ngón/lời) trên nốt"
+mouse_default_cursor_shape = 2
 button_pressed = true
 text = "TAOSHEET_SHOW_ALIAS"
 
-[node name="LuiNhip_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1905716323]
-custom_minimum_size = Vector2(95, 0)
+[node name="SepNav" type="VSeparator" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1187927853]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+
+[node name="LuiNhip_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1905716323]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+tooltip_text = "Lùi 1 bước nhịp (Mũi tên Trái)"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_BACKWARD"
 
 [node name="TienNhip_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1304554780]
-custom_minimum_size = Vector2(95, 0)
+custom_minimum_size = Vector2(82, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nav")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_input_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nav_hover")
+tooltip_text = "Tiến 1 bước nhịp (Mũi tên Phải)"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_FORWARD"
 
 [node name="ThemChuyenMien_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1458291034]
-custom_minimum_size = Vector2(140, 0)
+custom_minimum_size = Vector2(115, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_purple")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_purple")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_purple_hover")
+tooltip_text = "Thêm/cập nhật vạch chuyển miền (M / Ctrl+M)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnOrange"
 text = "TAOSHEET_SHIFT_RANGE"
 
-[node name="GhiHanhTrinh_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1892347199]
-custom_minimum_size = Vector2(155, 0)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
-text = "TAOSHEET_RECORD_PATH"
-
 [node name="DanNot_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1892347901]
-custom_minimum_size = Vector2(85, 0)
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
+tooltip_text = "Dán các nốt đã sao chép tại nhịp hiện tại (Ctrl+V)"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_PASTE"
 
-[node name="NgheThu_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1392594731]
-custom_minimum_size = Vector2(140, 0)
+[node name="SepRec" type="VSeparator" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=638351697]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+
+[node name="GhiHanhTrinh_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1892347199]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+tooltip_text = "Bắt đầu / Lưu ghi lại hành trình nốt theo thời gian thực (R / Ctrl+R)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnOrange"
+text = "TAOSHEET_RECORD_PATH"
+
+[node name="NgheThu_Btn" type="Button" parent="ThanhCongCuSoan/VBox/HangCongCu" unique_id=1392594731]
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+tooltip_text = "Phát / Tạm dừng nghe thử sheet và âm thanh (Space)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
 text = "TAOSHEET_PREVIEW"
 
 [node name="PanelAmThanh" type="Panel" parent="." unique_id=1892347300]
 visible = false
 z_index = 30
-layout_mode = 0
-offset_left = 1100.0
-offset_top = 102.0
-offset_right = 1880.0
-offset_bottom = 310.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel_inspector")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -760.0
+offset_top = 92.0
+offset_right = -16.0
+offset_bottom = 320.0
+grow_horizontal = 0
+theme_type_variation = &"PanelModal"
 
 [node name="VBox" type="VBoxContainer" parent="PanelAmThanh" unique_id=1892347301]
 layout_mode = 1
@@ -872,11 +676,9 @@ text = "TAOSHEET_BACKGROUND_MUSIC"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="Nhac_Input" type="LineEdit" parent="PanelAmThanh/VBox/HangNhac" unique_id=1892347305]
-custom_minimum_size = Vector2(0, 38)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
 placeholder_text = "TAOSHEET_MUSIC_PATH_PLACEHOLDER"
 
 [node name="NhanTreNhac" type="Label" parent="PanelAmThanh/VBox/HangNhac" unique_id=1892347320]
@@ -885,7 +687,7 @@ text = "TAOSHEET_DELAY_MS"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="DoTreNhac_Spin" type="SpinBox" parent="PanelAmThanh/VBox/HangNhac" unique_id=1892347321]
-custom_minimum_size = Vector2(95, 38)
+custom_minimum_size = Vector2(95, 40)
 layout_mode = 2
 tooltip_text = "Số dương (+): Nhạc phát trễ hơn | Số âm (-): Nhạc phát sớm hơn"
 min_value = -20000.0
@@ -893,17 +695,18 @@ max_value = 20000.0
 step = 10.0
 
 [node name="ChonNhac_Btn" type="Button" parent="PanelAmThanh/VBox/HangNhac" unique_id=1892347306]
-custom_minimum_size = Vector2(85, 38)
+custom_minimum_size = Vector2(85, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
+tooltip_text = "Chọn tệp nhạc nền"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_SELECT_FILE"
 
 [node name="XoaNhac_Btn" type="Button" parent="PanelAmThanh/VBox/HangNhac" unique_id=1892347307]
-custom_minimum_size = Vector2(40, 38)
+custom_minimum_size = Vector2(44, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
+tooltip_text = "Xóa nhạc nền"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
 text = "🗑"
 
 [node name="HangLoi" type="HBoxContainer" parent="PanelAmThanh/VBox" unique_id=1892347308]
@@ -917,11 +720,9 @@ text = "TAOSHEET_VOCAL"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="Loi_Input" type="LineEdit" parent="PanelAmThanh/VBox/HangLoi" unique_id=1892347310]
-custom_minimum_size = Vector2(0, 38)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
 placeholder_text = "TAOSHEET_VOCAL_PATH_PLACEHOLDER"
 
 [node name="NhanTreLoi" type="Label" parent="PanelAmThanh/VBox/HangLoi" unique_id=1892347322]
@@ -930,7 +731,7 @@ text = "TAOSHEET_DELAY_MS"
 label_settings = SubResource("LabelSettings_nhan")
 
 [node name="DoTreLoi_Spin" type="SpinBox" parent="PanelAmThanh/VBox/HangLoi" unique_id=1892347323]
-custom_minimum_size = Vector2(95, 38)
+custom_minimum_size = Vector2(95, 40)
 layout_mode = 2
 tooltip_text = "Số dương (+): Lời phát trễ hơn | Số âm (-): Lời phát sớm hơn"
 min_value = -20000.0
@@ -938,17 +739,18 @@ max_value = 20000.0
 step = 10.0
 
 [node name="ChonLoi_Btn" type="Button" parent="PanelAmThanh/VBox/HangLoi" unique_id=1892347311]
-custom_minimum_size = Vector2(85, 38)
+custom_minimum_size = Vector2(85, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
+tooltip_text = "Chọn tệp lời hát"
+mouse_default_cursor_shape = 2
 text = "TAOSHEET_SELECT_FILE"
 
 [node name="XoaLoi_Btn" type="Button" parent="PanelAmThanh/VBox/HangLoi" unique_id=1892347312]
-custom_minimum_size = Vector2(40, 38)
+custom_minimum_size = Vector2(44, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
+tooltip_text = "Xóa lời hát"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
 text = "🗑"
 
 [node name="HangNut" type="HBoxContainer" parent="PanelAmThanh/VBox" unique_id=1892347313]
@@ -956,30 +758,32 @@ layout_mode = 2
 alignment = 2
 
 [node name="DongAmThanh_Btn" type="Button" parent="PanelAmThanh/VBox/HangNut" unique_id=1892347314]
-custom_minimum_size = Vector2(110, 36)
+custom_minimum_size = Vector2(110, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+tooltip_text = "Đóng bảng cài đặt âm thanh (Esc / Alt+A)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
 text = "TAOSHEET_DONE"
 
 [node name="HopThoaiChonNhac" type="FileDialog" parent="." unique_id=1892347315]
 oversampling_override = 1.0
-title = "Open a File"
-initial_position = 2
-size = Vector2i(750, 500)
-ok_button_text = "TAOSHEET_OPEN"
-file_mode = 0
-access = 2
-filters = PackedStringArray("*.mp3, *.ogg, *.wav ; Audio Files")
-
-[node name="HopThoaiChonLoi" type="FileDialog" parent="." unique_id=1892347316]
-title = "Open a File"
+title = "TAOSHEET_OPEN_FILE"
 initial_position = 2
 size = Vector2i(750, 500)
 ok_button_text = "TAOSHEET_OPEN"
 file_mode = 0
 access = 2
 root_subfolder = "bai_hoc/nhac"
+filters = PackedStringArray("*.mp3, *.ogg, *.wav ; Audio Files")
+
+[node name="HopThoaiChonLoi" type="FileDialog" parent="." unique_id=1892347316]
+title = "TAOSHEET_OPEN_FILE"
+initial_position = 2
+size = Vector2i(750, 500)
+ok_button_text = "TAOSHEET_OPEN"
+file_mode = 0
+access = 2
+root_subfolder = "bai_hoc/loi"
 filters = PackedStringArray("*.mp3, *.ogg, *.wav ; Audio Files")
 
 [node name="nhac" type="AudioStreamPlayer2D" parent="." unique_id=587984295]

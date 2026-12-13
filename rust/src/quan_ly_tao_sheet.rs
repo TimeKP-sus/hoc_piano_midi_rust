@@ -49,10 +49,15 @@ impl QuanLyTaoSheet {
         )
     }
 
-    /// Kiểm tra xem chuột có đang bấm vào các bảng UI (Thanh công cụ, PanelSuaNot, FileDialog) không
-    /// Kiểm tra chính xác xem chuột có đang bấm vào các bảng UI hay không
+    /// Kiểm tra chính xác xem chuột có đang bấm vào các bảng UI hay không (tương thích mọi độ phân giải)
     fn chuot_nam_trong_ui(&self, vi_tri_chuot: Vector2) -> bool {
-        for path in ["../ThanhThongTin", "../ThanhCongCuSoan", "../PanelSuaNot", "../MIDI"] {
+        for path in [
+            "../ThanhThongTin",
+            "../ThanhCongCuSoan",
+            "../PanelSuaNot",
+            "../PanelAmThanh",
+            "../MIDI",
+        ] {
             if let Some(panel) = self.base().try_get_node_as::<Control>(path) {
                 if panel.is_visible_in_tree() && panel.get_global_rect().has_point(vi_tri_chuot) {
                     return true;
@@ -60,12 +65,14 @@ impl QuanLyTaoSheet {
             }
         }
 
-        if vi_tri_chuot.y < 96.0 || vi_tri_chuot.y > 870.0 {
-            return true;
-        }
-
-        // Kiểm tra các hộp thoại FileDialog
-        for dialog_path in ["../HopThoaiLuuFile", "../HopThoaiMoFile", "../HopThoaiNhapMid"] {
+        // Kiểm tra các hộp thoại FileDialog đang mở
+        for dialog_path in [
+            "../HopThoaiLuuFile",
+            "../HopThoaiMoFile",
+            "../HopThoaiNhapMid",
+            "../HopThoaiChonNhac",
+            "../HopThoaiChonLoi",
+        ] {
             if let Some(dialog) = self.base().try_get_node_as::<Window>(dialog_path) {
                 if dialog.is_visible() {
                     return true;

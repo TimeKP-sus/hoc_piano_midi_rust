@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://fl1kx5vr4reu" path="res://scene/PhimTuDo.tscn" id="6_6g7ni"]
 [ext_resource type="PackedScene" uid="uid://c5v7x2m8q4p1n" path="res://scene/menu/CaiDat.tscn" id="8_6g7ni"]
 [ext_resource type="PackedScene" uid="uid://pebqc3ucp37a" path="res://scene/HuonDan/HuongDanChoi.tscn" id="9_huongdan"]
-[ext_resource type="Theme" path="res://asset/theme/theme_1.tres" id="10_theme"]
+[ext_resource type="Theme" uid="uid://ca1hsjk8l33k7" path="res://asset/theme/theme_1.tres" id="10_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nen_menu"]
 bg_color = Color(1.1551381e-06, 0.6100426, 0.90236866, 1)
@@ -149,8 +149,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_cjnyv")
 theme = ExtResource("10_theme")
+script = ExtResource("1_cjnyv")
 
 [node name="NenMau" type="Panel" parent="." unique_id=297314070]
 layout_mode = 1

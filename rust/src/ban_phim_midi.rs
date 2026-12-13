@@ -41,6 +41,10 @@ pub struct BanPhimMidi {
     cum_5: Option<Gd<CumPhimDan>>,
     cum_6: Option<Gd<CumPhimDan>>,
     cum_7: Option<Gd<CumPhimDan>>,
+    label_hop_am: Option<Gd<Label>>,
+    label_cac_phim: Option<Gd<Label>>,
+    label_pedal: Option<Gd<Label>>,
+    label_midi: Option<Gd<Label>>,
 
     #[export]
     path_sf2: GString,
@@ -76,8 +80,8 @@ impl BanPhimMidi {
             String::new()
         };
 
-        self.hop_am = GString::from(hop_am.clone());
-        if let Some(mut label_hop_am) = self.base_mut().try_get_node_as::<Label>("../hop_am") {
+        self.hop_am = GString::from(&hop_am);
+        if let Some(label_hop_am) = self.label_hop_am.as_mut() {
             label_hop_am.set_text(&hop_am);
         }
     }
@@ -100,30 +104,39 @@ impl BanPhimMidi {
 
             match tha_phim {
                 MidiMessage::NOTE_ON if luc > 0 => {
-                    self.bam_phim(nut - 24);
+                    // Phát âm thanh SF2 trước khi dispatch tín hiệu Godot để giảm độ trễ input-to-audio
                     sf2_read::bat_not_nhac(nut, luc);
+                    self.bam_phim(nut - 24);
                 }
 
                 MidiMessage::NOTE_ON if luc <= 0 => {
-                    self.tha_phim(nut - 24);
                     sf2_read::tat_not_nhac(nut);
+                    self.tha_phim(nut - 24);
                 }
                 MidiMessage::NOTE_OFF => {
-                    self.tha_phim(nut - 24);
                     sf2_read::tat_not_nhac(nut);
+                    self.tha_phim(nut - 24);
                 }
                 MidiMessage::CONTROL_CHANGE => {
                     let id_pedals: i32 = midi_event.get_controller_number();
                     let gia_tri_pedal: i32 = midi_event.get_controller_value();
                     sf2_read::thay_doi_dieu_khien(id_pedals, gia_tri_pedal);
-                    self.pedal_phai = id_pedals == 64 && gia_tri_pedal > 0;
-                    self.pedal_giua = id_pedals == 66 && gia_tri_pedal > 0;
-                    self.pedal_trai = id_pedals == 67 && gia_tri_pedal > 0;
+                    match id_pedals {
+                        64 => self.pedal_phai = gia_tri_pedal > 0,
+                        66 => self.pedal_giua = gia_tri_pedal > 0,
+                        67 => self.pedal_trai = gia_tri_pedal > 0,
+                        _ => {}
+                    }
                     self.kiem_tra_pedal();
                 }
                 _ => {}
             }
         }
+    }
+
+    /// Kiểm tra xem một mã phím vật lý có đang được gán cho bàn phím piano máy tính hay không.
+    pub fn la_phim_dan_may_tinh(&self, physical_keycode: i64) -> bool {
+        self.cho_phep_bam_ban_phim && self.ban_do_phim_may_tinh.contains_key(&physical_keycode)
     }
 
     fn kiem_tra_phim_may_tinh(&mut self, event: Gd<InputEvent>) {
@@ -132,13 +145,13 @@ impl BanPhimMidi {
         }
         if let Some(viewport) = self.base().get_viewport() {
             if let Some(focus) = viewport.gui_get_focus_owner() {
-                if focus.is_class("LineEdit") || focus.is_class("TextEdit") {
+                if focus.is_class("LineEdit") || focus.is_class("TextEdit") || focus.is_class("SpinBox") {
                     return;
                 }
             }
         }
         if let Ok(key_event) = event.try_cast::<InputEventKey>() {
-            if key_event.is_echo() {
+            if key_event.is_echo() || key_event.is_ctrl_pressed() || key_event.is_alt_pressed() {
                 return;
             }
             let code = key_event.get_physical_keycode().ord() as i64;
@@ -243,7 +256,7 @@ impl BanPhimMidi {
             String::new()
         };
 
-        if let Some(mut label_danh_sach) = self.base_mut().try_get_node_as::<Label>("../cac_phim") {
+        if let Some(label_danh_sach) = self.label_cac_phim.as_mut() {
             label_danh_sach.set_text(&ket_qua);
         }
         self.cat_nhat_hop_am();
@@ -296,6 +309,23 @@ impl BanPhimMidi {
         self.goi_cum_phim_deferred(id_cum, "dung_to_mau_phim", &[so_phim_trong_cum.to_variant()]);
     }
 
+    #[func]
+    pub fn dung_to_tat_ca_phim(&mut self) {
+        for cum in [
+            &mut self.cum_1,
+            &mut self.cum_2,
+            &mut self.cum_3,
+            &mut self.cum_4,
+            &mut self.cum_5,
+            &mut self.cum_6,
+            &mut self.cum_7,
+        ] {
+            if let Some(cum) = cum {
+                cum.call_deferred("dung_to_tat_ca_phim", &[]);
+            }
+        }
+    }
+
     pub fn bam_phim(&mut self, so_phim: i32) {
         self.danh_sach_phim_bam.insert(so_phim);
         self.base_mut().emit_signal("phim_vua_duoc_bam", &[so_phim.to_variant()]);
@@ -338,8 +368,8 @@ impl BanPhimMidi {
             .get(0)
             .unwrap_or_else(|| GString::from(""));
         let midi_input_text = self.midi_input.clone();
-        godot_print!("Midi: {}", midi_input_text.clone());
-        if let Some(mut label_midi) = self.base_mut().try_get_node_as::<Label>("../midi") {
+        godot_print!("Midi: {}", midi_input_text);
+        if let Some(label_midi) = self.label_midi.as_mut() {
             label_midi.set_text(&midi_input_text);
         }
     }
@@ -379,7 +409,7 @@ impl BanPhimMidi {
                 "N"
             }
         );
-        if let Some(mut label_pedal) = self.base_mut().try_get_node_as::<Label>("../pedal") {
+        if let Some(label_pedal) = self.label_pedal.as_mut() {
             label_pedal.set_text(&pedal_text);
         }
     }
@@ -401,6 +431,10 @@ impl IHBoxContainer for BanPhimMidi {
             cum_5: None,
             cum_6: None,
             cum_7: None,
+            label_hop_am: None,
+            label_cac_phim: None,
+            label_pedal: None,
+            label_midi: None,
             path_sf2: GString::from(
                 format!("{}sf2/Florestan_Basic_GM_GS_Plus.sf2", lay_duong_dan_goc())
             ),
@@ -440,6 +474,10 @@ impl IHBoxContainer for BanPhimMidi {
         self.cum_5 = self.base().try_get_node_as::<CumPhimDan>("5");
         self.cum_6 = self.base().try_get_node_as::<CumPhimDan>("6");
         self.cum_7 = self.base().try_get_node_as::<CumPhimDan>("7");
+        self.label_hop_am = self.base().try_get_node_as::<Label>("../hop_am");
+        self.label_cac_phim = self.base().try_get_node_as::<Label>("../cac_phim");
+        self.label_pedal = self.base().try_get_node_as::<Label>("../pedal");
+        self.label_midi = self.base().try_get_node_as::<Label>("../midi");
 
         self.kiem_tra_dau_vao();
         self.kiem_tra_sf2(self.path_sf2.clone());

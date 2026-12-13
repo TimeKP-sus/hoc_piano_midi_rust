@@ -1,0 +1,18 @@
+{
+  "ten_bai_hoc": "Bài 1: Nghe phân biệt 2 đến 3 nốt liền kề từ Đô giữa",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 38",
+    "38 36",
+    "36 38 40",
+    "40 38 36",
+    "36 38 36"
+  ],
+  "cac_ghi_chu": [
+    "Đặt tay phải sẵn với ngón 1 trên C4, ngón 2 trên D4 và ngón 3 trên E4. Lắng nghe hai nốt liền kề đi lên bắt đầu từ Đô giữa C4.",
+    "Ngược lại với câu trước, hai nốt liền kề này đi xuống và kết thúc tại Đô giữa C4. Dùng ngón 2 rồi ngón 1 tay phải để trả lời.",
+    "Ba nốt liền bậc đi lên đều từ C4 qua D4 lên E4. Dùng lần lượt ngón 1, ngón 2 và ngón 3 tay phải.",
+    "Ba nốt liền bậc đi xuống từ E4 qua D4 về C4. Cảm nhận cao độ hạ dần rồi bấm ngón 3, ngón 2 và ngón 1.",
+    "Câu này bắt đầu từ C4, bước lên một phím trắng rồi quay ngay về C4. Dùng ngón 1, ngón 2 rồi ngón 1 tay phải."
+  ]
+}

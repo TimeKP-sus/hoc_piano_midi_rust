@@ -3,7 +3,7 @@ use godot::{
     classes::{
         AudioServer, Button, CheckButton, ConfirmationDialog, Control, DisplayServer, Engine,
         HBoxContainer, HSlider, IControl, InputEvent, InputEventKey, Label, OptionButton, Os,
-        Panel, TranslationServer, VBoxContainer, control::SizeFlags,
+        Panel, TranslationServer, VBoxContainer, control::{CursorShape, SizeFlags},
     },
     global::Key,
     obj::{Base, EngineEnum, Gd, NewAlloc, WithBaseField},
@@ -449,7 +449,7 @@ impl ManHinhCaiDat {
 
     fn ten_not_tu_id(so_phim: i32) -> String {
         const TEN: [&str; 12] = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-        format!("{}{} (ID: {})", TEN[(so_phim % 12) as usize], so_phim / 12 + 1, so_phim)
+        format!("{}{} (ID: {})", TEN[so_phim.rem_euclid(12) as usize], so_phim.div_euclid(12) + 1, so_phim)
     }
 
     fn tao_danh_sach_gan_phim(&mut self) {
@@ -476,6 +476,8 @@ impl ManHinhCaiDat {
 
             let mut nut_gan = Button::new_alloc();
             nut_gan.set_custom_minimum_size(godot::builtin::Vector2::new(200.0, 38.0));
+            nut_gan.set_default_cursor_shape(CursorShape::POINTING_HAND);
+            nut_gan.set_tooltip_text("Nhấn để gán phím máy tính (Esc để hủy)");
             let text_nut = if dang_cho == Some(so_phim) {
                 TranslationServer::singleton()
                     .translate("CAIDAT_PRESS_ANY_KEY")
@@ -497,6 +499,8 @@ impl ManHinhCaiDat {
 
             let mut nut_xoa = Button::new_alloc();
             nut_xoa.set_custom_minimum_size(godot::builtin::Vector2::new(46.0, 38.0));
+            nut_xoa.set_default_cursor_shape(CursorShape::POINTING_HAND);
+            nut_xoa.set_tooltip_text("Xóa phím đã gán");
             nut_xoa.set_text("X");
             nut_xoa.connect(
                 "pressed",
@@ -608,6 +612,7 @@ impl IControl for ManHinhCaiDat {
     }
 
     fn ready(&mut self) {
+        self.base_mut().set_process_input(true);
         self.cai_dat = CaiDatGameJson::doc_cai_dat();
         self.dong_bo_len_ui();
         self.ap_dung_cai_dat_he_thong();
@@ -769,13 +774,15 @@ impl IControl for ManHinhCaiDat {
     }
 
     fn input(&mut self, event: Gd<InputEvent>) {
-        let Some(so_phim) = self.not_dang_cho_gan else {
+        let Ok(key_event) = event.try_cast::<InputEventKey>() else {
             return;
         };
-        if let Ok(key_event) = event.try_cast::<InputEventKey>() {
-            if !key_event.is_pressed() || key_event.is_echo() {
-                return;
-            }
+        if !key_event.is_pressed() || key_event.is_echo() {
+            return;
+        }
+
+        // 1. Đang chờ gán phím tùy chỉnh -> Ưu tiên tuyệt đối, không kích hoạt phím tắt màn hình
+        if let Some(so_phim) = self.not_dang_cho_gan {
             let key = key_event.get_physical_keycode();
             if key == Key::ESCAPE {
                 self.not_dang_cho_gan = None;
@@ -786,6 +793,39 @@ impl IControl for ManHinhCaiDat {
                 self.cai_dat.gan_phim_midi.insert(so_phim, code);
                 self.not_dang_cho_gan = None;
                 self.tao_danh_sach_gan_phim();
+            }
+            if let Some(mut viewport) = self.base().get_viewport() {
+                viewport.set_input_as_handled();
+            }
+            return;
+        }
+
+        // 2. Nếu hộp thoại xác nhận đang mở -> nhường sự kiện cho ConfirmationDialog xử lý
+        if let Some(dialog) = self.base().try_get_node_as::<ConfirmationDialog>("HopThoaiXoaLichSu") {
+            if dialog.is_visible() {
+                return;
+            }
+        }
+
+        let key = key_event.get_keycode();
+        let ctrl = key_event.is_ctrl_pressed();
+
+        let panel_gan_phim_mo = self
+            .base()
+            .try_get_node_as::<Panel>("PanelGanPhim")
+            .map(|p| p.is_visible())
+            .unwrap_or(false);
+
+        if ctrl && key == Key::S {
+            self.luu_va_ap_dung();
+            if let Some(mut viewport) = self.base().get_viewport() {
+                viewport.set_input_as_handled();
+            }
+        } else if key == Key::ESCAPE {
+            if panel_gan_phim_mo {
+                self._dong_panel_gan_phim();
+            } else {
+                self._ve_menu_chinh();
             }
             if let Some(mut viewport) = self.base().get_viewport() {
                 viewport.set_input_as_handled();

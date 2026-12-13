@@ -41,8 +41,8 @@ impl PhimTuDo {
 
     #[func]
     pub fn get_thong_tin_phim(&self, id: i32) -> Dictionary {
-        let quang_8 = id / 12;
-        let du = id % 12;
+        let quang_8 = id.div_euclid(12);
+        let du = id.rem_euclid(12);
         
         let mut hang_trang = 0;
         let mut la_phim_den = false;
@@ -191,8 +191,12 @@ impl PhimTuDo {
             }
             
             if self.chi_so_phat >= self.ban_ghi.len() {
-                let sk_cuoi = self.ban_ghi.last().unwrap();
-                if self.thoi_gian_hien_tai > sk_cuoi.thoi_gian + 1.5 {
+                if let Some(sk_cuoi) = self.ban_ghi.last() {
+                    if self.thoi_gian_hien_tai > sk_cuoi.thoi_gian + 1.5 {
+                        self.dang_phat_lai = false;
+                        self.base_mut().emit_signal("ket_thuc_phat_lai", &[]);
+                    }
+                } else {
                     self.dang_phat_lai = false;
                     self.base_mut().emit_signal("ket_thuc_phat_lai", &[]);
                 }

@@ -3,85 +3,18 @@
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
 [ext_resource type="Script" uid="uid://buijv0b1gl6q8" path="res://gd/tao_video.gd" id="1_t7kgk"]
 [ext_resource type="PackedScene" uid="uid://bifbis7ohxpni" path="res://scene/menu/thong_bao.tscn" id="3_wtq0c"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0, 0.36, 0.56, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.04, 0.2, 0.34, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.4, 0.78, 1, 0.8)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 10
+[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="4_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("1_font")
-font_size = 30
+font_size = 28
 font_color = Color(0.95, 0.98, 1, 1)
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.12, 0.46, 0.74, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.55, 0.86, 1, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.15, 0.58, 0.35, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.5, 0.95, 0.68, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.06, 0.07, 0.1, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.25, 0.3, 0.4, 0.8)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
-content_margin_top = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.85, 0.2, 0.25, 0.95)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
 [sub_resource type="LabelSettings" id="LabelSettings_lbl"]
 font = ExtResource("1_font")
-font_size = 20
+font_size = 19
 font_color = Color(0.88, 0.96, 1, 1)
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
@@ -92,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("1_t7kgk")
 
 [node name="Nen" type="Panel" parent="." unique_id=965836557]
@@ -101,7 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+theme_type_variation = &"PanelBg"
 
 [node name="ThanhTren" type="Panel" parent="." unique_id=184347354]
 layout_mode = 1
@@ -110,7 +44,6 @@ anchor_left = 0.04
 anchor_top = 0.03
 anchor_right = 0.96
 anchor_bottom = 0.12
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=1543906941]
 layout_mode = 1
@@ -121,7 +54,7 @@ offset_left = 24.0
 offset_right = -24.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 alignment = 1
 
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=316659975]
@@ -131,33 +64,34 @@ text = "TAOVIDEO_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="MoJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=243535048]
-custom_minimum_size = Vector2(140, 48)
+custom_minimum_size = Vector2(130, 46)
 custom_maximum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Mở tệp bài học video JSON (Ctrl+O)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
 text = "TAOVIDEO_OPEN_JSON"
 
 [node name="LuuJson_Btn" type="Button" parent="ThanhTren/HBox" unique_id=84139466]
-custom_minimum_size = Vector2(150, 48)
+custom_minimum_size = Vector2(140, 46)
 custom_maximum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Lưu tệp bài học video JSON (Ctrl+S)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 18
 text = "TAOVIDEO_SAVE_JSON"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1639265050]
-custom_minimum_size = Vector2(130, 48)
+custom_minimum_size = Vector2(130, 46)
 custom_maximum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Quay về Menu chính (Esc)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
 text = "TAOVIDEO_BACK_MENU"
 
 [node name="KhungVideo" type="Panel" parent="." unique_id=1679309206]
@@ -167,7 +101,6 @@ anchor_left = 0.04
 anchor_top = 0.15
 anchor_right = 0.58
 anchor_bottom = 0.95
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="KhungVideo" unique_id=2056238010]
 layout_mode = 1
@@ -193,9 +126,8 @@ anchor_right = 0.83603394
 anchor_bottom = 0.9710648
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/slider = SubResource("StyleBoxFlat_slider_bg")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+tooltip_text = "Kéo để tua nhanh video"
+mouse_default_cursor_shape = 2
 step = 0.1
 metadata/_edit_use_anchors_ = true
 
@@ -221,7 +153,6 @@ anchor_left = 0.6
 anchor_top = 0.15
 anchor_right = 0.96
 anchor_bottom = 0.95
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="KhungChinh" unique_id=1583093135]
 layout_mode = 1
@@ -229,101 +160,107 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = 24.0
+offset_top = 20.0
 offset_right = -24.0
-offset_bottom = -24.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="HangTen" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=149220291]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="NhanTen" type="Label" parent="KhungChinh/VBox/HangTen" unique_id=1044401171]
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 text = "TAOVIDEO_LESSON_NAME"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TenBai_Input" type="LineEdit" parent="KhungChinh/VBox/HangTen" unique_id=925317462]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAOVIDEO_LESSON_PLACEHOLDER"
 
 [node name="NhanTG" type="Label" parent="KhungChinh/VBox/HangTen" unique_id=1338190141]
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 text = "TAOVIDEO_AUTHOR"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="NguoiTao_Input" type="LineEdit" parent="KhungChinh/VBox/HangTen" unique_id=510008860]
-custom_minimum_size = Vector2(140, 44)
+custom_minimum_size = Vector2(130, 42)
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "timekp"
 placeholder_text = "TAOVIDEO_CREATOR_PLACEHOLDER"
 
 [node name="HangVideo" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=601266088]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="NhanVideo" type="Label" parent="KhungChinh/VBox/HangVideo" unique_id=840916073]
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 text = "TAOVIDEO_VIDEO_FILE"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DuongDanVideo_Input" type="LineEdit" parent="KhungChinh/VBox/HangVideo" unique_id=1026030363]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAOVIDEO_VIDEO_PATH_PLACEHOLDER"
 
 [node name="ChonVideo_Btn" type="Button" parent="KhungChinh/VBox/HangVideo" unique_id=670315394]
-custom_minimum_size = Vector2(140, 44)
+custom_minimum_size = Vector2(135, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Chọn tệp video nguồn"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
 text = "TAOVIDEO_SELECT_VIDEO"
 
 [node name="HangThemMoc" type="HBoxContainer" parent="KhungChinh/VBox" unique_id=498112284]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="NhanMoc" type="Label" parent="KhungChinh/VBox/HangThemMoc" unique_id=1605894116]
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
 text = "TAOVIDEO_TIMESTAMP"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="ThoiGian_Spin" type="SpinBox" parent="KhungChinh/VBox/HangThemMoc" unique_id=1595939315]
-custom_minimum_size = Vector2(100, 44)
+custom_minimum_size = Vector2(96, 42)
 layout_mode = 2
 max_value = 7200.0
 suffix = "s"
 
 [node name="TieuDeMoc_Input" type="LineEdit" parent="KhungChinh/VBox/HangThemMoc" unique_id=2086244514]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAOVIDEO_TIMESTAMP_TITLE_PLACEHOLDER"
 
 [node name="ThemMoc_Btn" type="Button" parent="KhungChinh/VBox/HangThemMoc" unique_id=1174815271]
-custom_minimum_size = Vector2(120, 44)
+custom_minimum_size = Vector2(96, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Thêm hoặc lưu chỉnh sửa mốc thời gian"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 16
 text = "TAOVIDEO_ADD"
 
 [node name="XoaMoc_Btn" type="Button" parent="KhungChinh/VBox/HangThemMoc" unique_id=355574961]
-custom_minimum_size = Vector2(100, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Xóa mốc thời gian đang chọn (Delete)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
+theme_override_font_sizes/font_size = 16
 text = "TAOVIDEO_DELETE"
 
 [node name="NhanDS" type="Label" parent="KhungChinh/VBox" unique_id=474969989]
@@ -334,7 +271,7 @@ label_settings = SubResource("LabelSettings_lbl")
 [node name="DanhSachMoc" type="ItemList" parent="KhungChinh/VBox" unique_id=123114044]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 
 [node name="HopThoaiChonVideo" type="FileDialog" parent="." unique_id=791147683]
 oversampling_override = 1.0

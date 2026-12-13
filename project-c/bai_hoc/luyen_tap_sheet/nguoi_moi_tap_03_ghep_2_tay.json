@@ -1,20 +1,20 @@
 {
-  "ten_bai_hoc": "Bài 6: Ghép 2 tay song song cơ bản",
+  "ten_bai_hoc": "Ghép hai tay song song thế 5 ngón",
   "duong_dan_sheet": "res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json",
   "khuong": "12",
   "cho_phep_cho": true,
   "cho_phep_am_thanh_nhip": true,
-  "hien_thi_ten_khac": true,
+  "hien_thi_ten_khac": false,
   "to_mau_phim": true,
   "phat_nhac": false,
   "phat_loi": false,
   "do_tre_nhac_ms": 0.0,
   "phan_thoi_gian": "0-16",
-  "bpm_tuy_chinh": 65.0,
+  "bpm_tuy_chinh": 72.0,
   "cac_ghi_chu": {
-    "0": "Bấm cùng lúc 2 tay đi lên: Tay phải dùng ngón 1-2-3-4, tay trái dùng ngón 5-4-3-2.",
-    "4": "Chạm đỉnh G3-G4 đồng thời rồi cùng đi xuống đều nhịp.",
-    "8": "Giữ chắc ngón 3 ở E3-E4 làm trụ giữa khi nhảy quãng C -> E -> G.",
-    "12": "Kết bài bằng 2 nốt giữ dài đồng thời ở cả hai tay."
+    "0": "Đặt sẵn tay trái ngón 5 tại C3 và tay phải ngón 1 tại C4. Hạ đồng thời hai tay đi lên cùng một hướng.",
+    "4": "Hai tay cùng chạm nốt Son với tay trái ngón 1 ở G3 và tay phải ngón 5 ở G4 rồi đi xuống đều nhịp, chú ý lắng nghe hai tay vang khớp nhau.",
+    "8": "Nhảy cách phím đồng thời cả hai tay: ngón 5 trái cùng ngón 1 phải ở Đô, hai ngón 3 ở Mi, ngón 1 trái cùng ngón 5 phải ở Son rồi quay lại Mi.",
+    "12": "Cùng giữ phím Rê trong một phách rồi hạ êm hai nốt Đô cuối bài trong hai phách."
   }
 }

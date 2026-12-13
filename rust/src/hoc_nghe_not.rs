@@ -1,10 +1,12 @@
 use godot::builtin::{ Callable, GString };
-use godot::classes::{ Button, Control, FileAccess, Label, TranslationServer };
+use godot::classes::{ Button, Control, FileAccess, IControl, Label, TranslationServer };
 use godot::global::godot_print;
 use godot::obj::{ Gd, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, ToGodot, godot_api } };
 use serde::Deserialize;
 use std::collections::HashSet;
+use std::sync::Arc;
+use std::sync::atomic::{ AtomicU64, Ordering };
 use std::thread;
 use std::time::Duration;
 
@@ -53,6 +55,10 @@ pub struct HocNgheNot {
 
     nghe_lai_button: Option<Gd<Button>>,
     ban_phim_midi: Option<Gd<BanPhimMidi>>,
+    diem_label: Option<Gd<Label>>,
+    ghi_chu_label: Option<Gd<Label>>,
+    phat_am_the_he: Arc<AtomicU64>,
+    phien_bai: u64,
 }
 
 #[godot_api]
@@ -94,7 +100,13 @@ impl HocNgheNot {
     }
 
     #[func]
+    pub fn huy_phat_am_thanh(&self) {
+        self.phat_am_the_he.fetch_add(1, Ordering::SeqCst);
+    }
+
+    #[func]
     pub fn chay_bai_nghe(&mut self) {
+        self.huy_phat_am_thanh();
         if self.dang_o_bai_so >= self.cac_bai_nghe.len() {
             return;
         }
@@ -122,7 +134,7 @@ impl HocNgheNot {
         self.base_mut().call("xoa_cac_not_doan", &[]);
 
         let noi_dung_ghi_chu = self.cac_ghi_chu.get(self.dang_o_bai_so).cloned().unwrap_or_default();
-        if let Some(mut label) = self.base().try_get_node_as::<Label>("ghi_chu") {
+        if let Some(label) = self.ghi_chu_label.as_mut() {
             if !noi_dung_ghi_chu.trim().is_empty() {
                 label.set_text(&noi_dung_ghi_chu);
             } else {
@@ -153,38 +165,61 @@ impl HocNgheNot {
         self.so_lan_nghe += 1;
 
         if self.so_lan_nghe > 1 {
-            self.diem -= 5;
-            if self.diem < 0 {
-                self.diem = 0;
-            }
+            self.diem = (self.diem - 5).max(0);
+            self.cap_nhat_diem();
         }
 
         let chuoi_can_phat: Vec<Vec<i32>> = self.muc_tieu_hien_tai.clone();
+        if chuoi_can_phat.is_empty() {
+            return;
+        }
+
+        let the_he_counter = Arc::clone(&self.phat_am_the_he);
+        let the_he_hien_tai = the_he_counter.fetch_add(1, Ordering::SeqCst) + 1;
 
         thread::spawn(move || {
             for hop_am in chuoi_can_phat {
+                if the_he_counter.load(Ordering::SeqCst) != the_he_hien_tai {
+                    break;
+                }
+
                 // Bật tất cả nốt cùng lúc
                 for &id_not in &hop_am {
-                    let nut_midi = id_not + 24;
-                    sf2_read::bat_not_nhac(nut_midi, 100);
+                    sf2_read::bat_not_nhac(id_not + 24, 100);
                 }
 
-                thread::sleep(Duration::from_millis(600));
+                // Ngủ theo lát 25ms để hủy luồng cũ gần như tức thì
+                let mut bi_huy = false;
+                for _ in 0..24 {
+                    if the_he_counter.load(Ordering::SeqCst) != the_he_hien_tai {
+                        bi_huy = true;
+                        break;
+                    }
+                    thread::sleep(Duration::from_millis(25));
+                }
 
-                // Tắt tất cả nốt cùng lúc
+                // Luôn tắt các nốt đã bật trước khi tiếp tục hoặc thoát
                 for &id_not in &hop_am {
-                    let nut_midi = id_not + 24;
-                    sf2_read::tat_not_nhac(nut_midi);
+                    sf2_read::tat_not_nhac(id_not + 24);
                 }
 
-                thread::sleep(Duration::from_millis(200));
+                if bi_huy {
+                    break;
+                }
+
+                for _ in 0..8 {
+                    if the_he_counter.load(Ordering::SeqCst) != the_he_hien_tai {
+                        return;
+                    }
+                    thread::sleep(Duration::from_millis(25));
+                }
             }
         });
     }
 
     #[func]
     pub fn cap_nhat_diem(&mut self) {
-        if let Some(mut label) = self.base().try_get_node_as::<Label>("diem") {
+        if let Some(label) = self.diem_label.as_mut() {
             label.set_text(&format!("{}", self.diem));
         }
     }
@@ -255,9 +290,12 @@ impl HocNgheNot {
         self.phim_da_doan_dung.clear(); // Xóa trắng để chuẩn bị cho nốt/hợp âm tiếp theo
 
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
-            let self_clone = self.base_mut();
-            let callable = self_clone.callable("chuyen_bai");
-            if let Some(mut tree) = self_clone.get_tree() {
+            let phien = self.phien_bai as i64;
+            let callable = self
+                .base()
+                .callable("chuyen_bai_theo_phien")
+                .bindv(&godot::builtin::varray![phien]);
+            if let Some(mut tree) = self.base().get_tree() {
                 if let Some(mut timer) = tree.create_timer(1.0) {
                     timer.connect("timeout", &callable);
                 }
@@ -292,12 +330,14 @@ impl HocNgheNot {
         let mut ket_qua = Vec::new();
         for id in danh_sach_id {
             let ten = chuyen_id_thanh_ten(id, false);
-            if !ten.is_empty() {
-                let len = ten.len();
-                let phan_chu = &ten[..len - 1];
-                let phan_so = &ten[len - 1..];
-
-                ket_qua.push(format!("{}[font_size=80]{}[/font_size]", phan_chu, phan_so));
+            if let Some((last_idx, last_ch)) = ten.char_indices().next_back() {
+                if last_idx > 0 && last_ch.is_ascii_digit() {
+                    let phan_chu = &ten[..last_idx];
+                    let phan_so = &ten[last_idx..];
+                    ket_qua.push(format!("{}[font_size=80]{}[/font_size]", phan_chu, phan_so));
+                } else {
+                    ket_qua.push(ten.to_string());
+                }
             }
         }
 
@@ -328,6 +368,8 @@ impl HocNgheNot {
     // } 
     #[func]
     pub fn khoi_dong_bai_hoc(&mut self) {
+        self.huy_phat_am_thanh();
+        self.phien_bai = self.phien_bai.wrapping_add(1);
         self.dang_o_bai_so = 0;
         self.diem = 0;
         self.so_lan_doan = 0;
@@ -335,6 +377,8 @@ impl HocNgheNot {
         self.so_lan_sai = 0;
         self.ban_phim_midi = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano");
         self.nghe_lai_button = self.base().try_get_node_as::<Button>("nghe_lai");
+        self.diem_label = self.base().try_get_node_as::<Label>("diem");
+        self.ghi_chu_label = self.base().try_get_node_as::<Label>("ghi_chu");
 
         let btn_thoat_opt = self
             .base()
@@ -400,7 +444,16 @@ impl HocNgheNot {
     }
 
     #[func]
+    pub fn chuyen_bai_theo_phien(&mut self, phien: i64) {
+        if phien as u64 != self.phien_bai {
+            return;
+        }
+        self.chuyen_bai();
+    }
+
+    #[func]
     pub fn chuyen_bai(&mut self) {
+        self.huy_phat_am_thanh();
         self.dang_o_bai_so += 1;
 
         if self.dang_o_bai_so >= self.cac_bai_nghe.len() {
@@ -413,6 +466,14 @@ impl HocNgheNot {
 
     #[func]
     pub fn thoat_choi_thu(&mut self) {
+        self.huy_phat_am_thanh();
         self.base_mut().queue_free();
+    }
+}
+
+#[godot_api]
+impl IControl for HocNgheNot {
+    fn exit_tree(&mut self) {
+        self.huy_phat_am_thanh();
     }
 }

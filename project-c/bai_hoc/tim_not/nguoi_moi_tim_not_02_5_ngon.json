@@ -1,20 +1,18 @@
 {
-  "ten_bai_hoc": "Bài 2: Làm quen thế 5 ngón tay phải (C4-G4) & tay trái (C3-G3)",
+  "ten_bai_hoc": "Phối hợp thế 5 ngón hai tay C3 đến G3 và C4 đến G4",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
     "36 38 40 41 43",
-    "43 41 40 38 36",
-    "36 40 43 40 36",
     "24 26 28 29 31",
-    "31 29 28 26 24",
-    "24_36 31_43"
+    "24 36 28 40 31 43",
+    "31 43 28 40 24 36",
+    "24_36 28_40 31_43 24_36"
   ],
   "cac_ghi_chu": [
-    "Đặt 5 ngón tay phải lần lượt từ ngón 1 (cái) đến ngón 5 (út) lên 5 phím trắng C4 - D4 - E4 - F4 - G4.",
-    "Đi ngược từ ngón út (G4) về ngón cái (C4), giữ các ngón cong tự nhiên như đang cầm quả bóng nhỏ.",
-    "Tập bấm cách ngón tay phải: Ngón 1 (C4) -> Ngón 3 (E4) -> Ngón 5 (G4) -> Ngón 3 -> Ngón 1.",
-    "Chuyển sang tay trái ở quãng 3: Ngón 5 (út) tại C3, lần lượt lên đến ngón 1 (cái) tại G3.",
-    "Đi ngược tay trái từ ngón cái (G3) về ngón út (C3), cố gắng bấm đều lực từng ngón.",
-    "Bấm đồng thời 2 tay: C3 + C4, sau đó G3 + G4 để làm quen cảm giác phối hợp hai tay."
+    "Khởi động tay phải trên thế 5 ngón từ C4 đến G4, dùng lần lượt ngón 1 là ngón cái ở C4 qua ngón 2, ngón 3, ngón 4 đến ngón 5 là ngón út ở G4.",
+    "Khởi động tay trái trên thế 5 ngón từ C3 đến G3 theo chiều ngược lại với tay phải: dùng lần lượt ngón 5 là ngón út ở C3, ngón 4 ở D3, ngón 3 ở E3, ngón 2 ở F3 và ngón 1 là ngón cái ở G3.",
+    "Tập đối đáp giữa hai tay theo từng cặp nốt giống tên: tay trái ngón 5 bấm C3 rồi tay phải ngón 1 bấm C4, tiếp theo là E3 với E4 cùng bằng ngón 3, cuối cùng là tay trái ngón 1 bấm G3 rồi tay phải ngón 5 bấm G4.",
+    "Đi ngược lại từ cặp G3 bằng ngón 1 tay trái và G4 bằng ngón 5 tay phải, qua E3 và E4 bằng ngón 3 hai tay rồi kết thúc ở C3 bằng ngón 5 tay trái và C4 bằng ngón 1 tay phải.",
+    "Bấm đồng thời hai tay trên cùng một tên nốt: C3 ngón 5 trái cùng C4 ngón 1 phải, E3 cùng E4 bằng hai ngón 3, G3 ngón 1 trái cùng G4 ngón 5 phải rồi quay về C3 cùng C4."
   ]
 }

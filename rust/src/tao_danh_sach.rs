@@ -3,10 +3,11 @@ use std::time::SystemTime;
 use godot::{
     builtin::{Callable, GString, Variant},
     classes::{
-        Button, Control, DirAccess, FileAccess, FileDialog, IControl, ItemList, LineEdit,
-        OptionButton, ProjectSettings, TranslationServer,
+        Button, Control, DirAccess, FileAccess, FileDialog, IControl, InputEvent, InputEventKey,
+        ItemList, LineEdit, OptionButton, ProjectSettings, TranslationServer,
     },
-    obj::{Base, WithBaseField},
+    global::Key,
+    obj::{Base, Gd, WithBaseField},
     prelude::{godot_api, GodotClass},
 };
 use serde_json::Value;
@@ -105,7 +106,8 @@ impl TaoDanhSach {
 
     // ==================== QUÉT & NHẬN DIỆN KHO BÀI HỌC ====================
     fn nhan_dien_file_bai_hoc(path: &str) -> Option<MucBaiHocChuongJson> {
-        let txt = FileAccess::get_file_as_string(path).to_string();
+        let path_chuan = path.replace('\\', "/");
+        let txt = FileAccess::get_file_as_string(&path_chuan).to_string();
         let val: Value = serde_json::from_str(&txt).ok()?;
         let obj = val.as_object()?;
 
@@ -121,19 +123,24 @@ impl TaoDanhSach {
             .unwrap_or("Bài học")
             .to_string();
 
-        let loai = if obj.contains_key("duong_dan_video") || path.contains("video") {
+        // Ưu tiên nhận diện theo cấu trúc trường JSON thay vì substring lỏng trên đường dẫn
+        let path_lower = path_chuan.to_lowercase();
+        let loai = if obj.contains_key("duong_dan_video") {
             "xem_video"
-        } else if obj.contains_key("duong_dan_sheet")
-            || path.contains("luyen_tap")
-            || path.contains("tap_luyen")
-        {
+        } else if obj.contains_key("duong_dan_sheet") {
             "tap_luyen_sheet"
+        } else if obj.contains_key("khuong_1") || obj.contains_key("khuong_2") {
+            "choi_sheet"
         } else if obj.contains_key("danh_sach_bai") {
-            if path.contains("tim_not") {
+            if path_lower.contains("/tim_not/") || path_lower.contains("tim_not") {
                 "tim_not"
             } else {
                 "nghe_va_doan_not"
             }
+        } else if path_lower.contains("/xem_video/") || path_lower.contains("/video/") {
+            "xem_video"
+        } else if path_lower.contains("/luyen_tap") || path_lower.contains("/tap_luyen") {
+            "tap_luyen_sheet"
         } else {
             "choi_sheet"
         };
@@ -141,7 +148,7 @@ impl TaoDanhSach {
         Some(MucBaiHocChuongJson {
             ten_bai_hoc: ten,
             loai_bai_hoc: loai.to_string(),
-            duong_dan: path.to_string(),
+            duong_dan: path_chuan,
         })
     }
 
@@ -282,8 +289,16 @@ impl TaoDanhSach {
 
     #[func]
     fn _khi_chon_file_bai_le(&mut self, path: GString) {
-        let local = ProjectSettings::singleton().localize_path(&path).to_string();
-        if let Some(info) = Self::nhan_dien_file_bai_hoc(&local) {
+        let goc_du_an = crate::ham_phu::lay_duong_dan_goc();
+        let chuan = if goc_du_an == "res://" {
+            ProjectSettings::singleton()
+                .localize_path(&path)
+                .to_string()
+                .replace('\\', "/")
+        } else {
+            path.to_string().replace('\\', "/")
+        };
+        if let Some(info) = Self::nhan_dien_file_bai_hoc(&chuan) {
             self.bai_trong_chuong.push(info);
             self.cap_nhat_ui_chuong();
         }
@@ -551,6 +566,7 @@ impl IControl for TaoDanhSach {
     }
 
     fn ready(&mut self) {
+        self.base_mut().set_process_input(true);
         let obj = self.to_gd();
         if let Some(mut b) = self.base_mut().try_get_node_as::<Button>("ThanhTren/HBox/QuetLai_Btn") {
             b.connect("pressed", &Callable::from_object_method(&obj, "quet_kho_bai_hoc"));
@@ -635,5 +651,51 @@ impl IControl for TaoDanhSach {
         }
 
         self.quet_kho_bai_hoc();
+    }
+
+    fn input(&mut self, event: Gd<InputEvent>) {
+        let Ok(key_event) = event.try_cast::<InputEventKey>() else {
+            return;
+        };
+        if !key_event.is_pressed() || key_event.is_echo() {
+            return;
+        }
+        for path in ["HopThoaiChonBaiLe", "HopThoaiLuuChuong", "HopThoaiMoChuong"] {
+            if let Some(d) = self.base().try_get_node_as::<FileDialog>(path) {
+                if d.is_visible() {
+                    return;
+                }
+            }
+        }
+        let key = key_event.get_keycode();
+        let ctrl = key_event.is_ctrl_pressed();
+        if let Some(mut vp) = self.base().get_viewport() {
+            if let Some(mut focus) = vp.gui_get_focus_owner() {
+                if focus.is_class("LineEdit") || focus.is_class("TextEdit") || focus.is_class("SpinBox") {
+                    if key == Key::ESCAPE {
+                        focus.release_focus();
+                        vp.set_input_as_handled();
+                    }
+                    return;
+                }
+            }
+        }
+        let mut handled = true;
+        if ctrl {
+            match key {
+                Key::S => self._mo_popup_luu(),
+                Key::O => self._mo_popup_mo(),
+                _ => handled = false,
+            }
+        } else if key == Key::DELETE {
+            self.xoa_bai_khoi_chuong();
+        } else {
+            handled = false;
+        }
+        if handled {
+            if let Some(mut vp) = self.base().get_viewport() {
+                vp.set_input_as_handled();
+            }
+        }
     }
 }

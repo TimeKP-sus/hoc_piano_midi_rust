@@ -1,6 +1,6 @@
 use godot::builtin::{ Color, GString, NodePath, Rect2, Variant, Vector2 };
-use godot::classes::{ Area2D, CollisionShape2D, IArea2D, Label, Object, Panel, RectangleShape2D };
-use godot::obj::{ NewGd, WithBaseField };
+use godot::classes::{ Area2D, CollisionShape2D, IArea2D, Label, Object, Panel, RectangleShape2D, Tween };
+use godot::obj::{ Gd, NewGd, WithBaseField };
 use godot::{ obj::Base, prelude::{ godot_api, GodotClass } };
 
 use crate::check_ten_not::co_thang_giang;
@@ -23,19 +23,30 @@ pub struct NotNhac {
     chieu_dai_duoi: f32,
     la_vach_canh_bao: bool,
     dang_duoc_chon: bool,
+    panel_nen: Option<Gd<Panel>>,
+    label_ten: Option<Gd<Label>>,
+    active_tween: Option<Gd<Tween>>,
+    da_luu_goc: bool,
+    panel_pos_goc: Vector2,
+    panel_size_goc: Vector2,
+    label_pos_goc: Vector2,
+    label_scale_goc: Vector2,
 }
 
 #[godot_api]
 impl NotNhac {
+    #[allow(dead_code)]
     pub fn get_ten_not(&self) -> GString {
         self.ten_not.clone()
     }
     pub fn set_chieu_dai_duoi(&mut self, chieu_dai: f32) {
         self.chieu_dai_duoi = chieu_dai;
     }
+    #[allow(dead_code)]
     pub fn get_chieu_dai_duoi(&self) -> f32 {
         self.chieu_dai_duoi
     }
+    #[allow(dead_code)]
     pub fn get_dang_giu(&self) -> bool {
         self.dang_giu
     }
@@ -56,17 +67,99 @@ impl NotNhac {
         self.cap_nhat_nhan_ten();
     }
 
+    fn dam_bao_cache_node(&mut self) {
+        if self.panel_nen.is_none() && !self.la_vach_canh_bao {
+            self.panel_nen = self.base().try_get_node_as::<Panel>("nen");
+        }
+        if self.label_ten.is_none() {
+            self.label_ten = self.base().try_get_node_as::<Label>("Label");
+        }
+        if !self.da_luu_goc {
+            if let Some(panel) = self.panel_nen.as_ref() {
+                self.panel_pos_goc = panel.get_position();
+                self.panel_size_goc = panel.get_size();
+            }
+            if let Some(label) = self.label_ten.as_ref() {
+                self.label_pos_goc = label.get_position();
+                self.label_scale_goc = label.get_scale();
+            }
+            self.da_luu_goc = true;
+        }
+    }
+
+    pub fn huy_tween_hien_tai(&mut self) {
+        if let Some(mut tween) = self.active_tween.take() {
+            if tween.is_valid() {
+                tween.kill();
+            }
+        }
+    }
+
+    /// Đặt lại toàn bộ trạng thái hình ảnh & logic của một NotNhac thường lấy từ pool để tái sử dụng.
+    #[allow(clippy::too_many_arguments)]
+    pub fn tai_su_dung(
+        &mut self,
+        id_not: i32,
+        mau_not: &str,
+        nhip_dich: f32,
+        nhip_giu: f32,
+        chuyen_not: i32,
+        ten_not: GString,
+        ten_khac: GString,
+        hien_thi_ten_khac: bool,
+        chieu_dai_duoi: f32,
+    ) {
+        self.huy_tween_hien_tai();
+        self.dam_bao_cache_node();
+
+        self.id_not = id_not;
+        self.nhip_dich = nhip_dich;
+        self.nhip_giu = nhip_giu;
+        self.chuyen_not = chuyen_not;
+        self.ten_not = ten_not;
+        self.ten_khac = ten_khac;
+        self.hien_thi_ten_khac = hien_thi_ten_khac;
+        self.chieu_dai_duoi = chieu_dai_duoi;
+        self.da_duoc_danh = false;
+        self.dang_giu = false;
+        self.dang_duoc_chon = false;
+
+        self.base_mut().set_modulate(Color::from_rgba(1.0, 1.0, 1.0, 1.0));
+        self.base_mut().set_scale(Vector2::new(1.0, 1.0));
+
+        // Khôi phục hình học mặc định của Panel và Label trước khi áp dụng chiều dài đuôi / phím đen
+        if let Some(panel) = self.panel_nen.as_mut() {
+            panel.set_position(self.panel_pos_goc);
+            let mut size = self.panel_size_goc;
+            if chieu_dai_duoi > 0.0 {
+                size.x += chieu_dai_duoi;
+            }
+            panel.set_size(size);
+        }
+        if let Some(label) = self.label_ten.as_mut() {
+            label.set_position(self.label_pos_goc);
+            label.set_scale(self.label_scale_goc);
+        }
+
+        self.set_mau_not(mau_not);
+        self.cap_nhat_nhan_ten();
+        if co_thang_giang(self.id_not) {
+            self.thiet_lap_giao_dien_not_den();
+        }
+    }
+
     /// Cập nhật chữ hiển thị trên Label dựa vào chế độ bật/tắt tên khác
     pub fn cap_nhat_nhan_ten(&mut self) {
         if self.la_vach_canh_bao {
             return;
         }
+        self.dam_bao_cache_node();
         let text: GString = if self.hien_thi_ten_khac && !self.ten_khac.is_empty() {
             self.ten_khac.clone()
         } else {
             self.ten_not.clone()
         };
-        if let Some(mut label) = self.base_mut().try_get_node_as::<Label>("Label") {
+        if let Some(label) = self.label_ten.as_mut() {
             label.set_text(&text);
         }
     }
@@ -123,28 +216,33 @@ impl NotNhac {
     pub fn bat_dau_giu(&mut self) {
         self.dang_giu = true;
         self.da_duoc_danh = true;
+        self.huy_tween_hien_tai();
 
         self.base_mut().set_modulate(Color::from_rgba(1.0, 0.9, 0.2, 1.0));
         self.base_mut().set_scale(Vector2::new(1.2, 1.2));
 
         let doi_tuong = self.base().clone().upcast::<Object>();
 
-        if let Some(mut tween) = self.base_mut().create_tween() {
+        let tween_opt = self.base_mut().create_tween();
+        if let Some(mut tween) = tween_opt {
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("scale"),
                 &Variant::from(Vector2::new(1.05, 1.05)),
                 0.15
             );
+            self.active_tween = Some(tween);
         }
     }
 
     pub fn ket_thuc_giu(&mut self) {
         self.dang_giu = false;
+        self.huy_tween_hien_tai();
 
         let doi_tuong = self.base().clone().upcast::<Object>();
 
-        if let Some(mut tween) = self.base_mut().create_tween() {
+        let tween_opt = self.base_mut().create_tween();
+        if let Some(mut tween) = tween_opt {
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("modulate"),
@@ -157,15 +255,18 @@ impl NotNhac {
                 &Variant::from(Vector2::new(0.8, 0.8)),
                 0.2
             );
+            self.active_tween = Some(tween);
         }
     }
 
     pub fn da_danh_trat(&mut self) {
+        self.huy_tween_hien_tai();
         self.base_mut().set_modulate(Color::from_rgba(1.0, 0.2, 0.2, 0.8));
 
         let doi_tuong = self.base().clone().upcast::<Object>();
 
-        if let Some(mut tween) = self.base_mut().create_tween() {
+        let tween_opt = self.base_mut().create_tween();
+        if let Some(mut tween) = tween_opt {
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("scale"),
@@ -178,11 +279,13 @@ impl NotNhac {
                 &Variant::from(Color::from_rgba(1.0, 0.1, 0.1, 0.0)),
                 0.3
             );
+            self.active_tween = Some(tween);
         }
     }
 
     pub fn set_mau_not(&mut self, mau: &str) {
         self.mau_not = mau.to_string();
+        self.dam_bao_cache_node();
         let mau_sac: Color = match mau {
             "1" => Color::from_rgba(0.85, 0.25, 0.25, 1.0),
             "2" => Color::from_rgba(0.2, 0.75, 0.35, 1.0),
@@ -192,11 +295,12 @@ impl NotNhac {
             _ => Color::from_rgba(0.88, 0.88, 0.88, 1.0),
         };
 
-        if let Some(mut panel) = self.base_mut().try_get_node_as::<Panel>("nen") {
+        if let Some(panel) = self.panel_nen.as_mut() {
             panel.set_self_modulate(mau_sac);
         }
     }
 
+    #[allow(dead_code)]
     pub fn get_da_duoc_danh(&self) -> bool {
         self.da_duoc_danh
     }
@@ -218,7 +322,7 @@ impl NotNhac {
         self.da_duoc_danh = true;
         self.la_vach_canh_bao = true;
 
-        if let Some(mut panel) = self.base_mut().try_get_node_as::<Panel>("nen") {
+        if let Some(mut panel) = self.panel_nen.take().or_else(|| self.base_mut().try_get_node_as::<Panel>("nen")) {
             panel.queue_free();
         }
 
@@ -248,8 +352,10 @@ impl NotNhac {
             return;
         }
 
+        self.dam_bao_cache_node();
+
         // 1. Lấy node "nen" (Panel) để thu nhỏ chiều cao và làm đậm màu
-        if let Some(mut panel) = self.base_mut().try_get_node_as::<Panel>("nen") {
+        if let Some(panel) = self.panel_nen.as_mut() {
             // Lấy kích thước hiện tại
             let size: Vector2 = panel.get_size();
             
@@ -273,10 +379,10 @@ impl NotNhac {
         }
 
         // 2. Thu nhỏ chữ
-        if let Some(mut label) = self.base_mut().try_get_node_as::<Label>("Label") {
+        if let Some(label) = self.label_ten.as_mut() {
             label.set_scale(Vector2::new(0.9, 0.9));
             let label_pos: Vector2 = label.get_position();
-            label.set_position(Vector2::new(label_pos.x, label_pos.y+2.0));
+            label.set_position(Vector2::new(label_pos.x, label_pos.y + 2.0));
         }
     }
 }
@@ -284,17 +390,18 @@ impl NotNhac {
 #[godot_api]
 impl IArea2D for NotNhac {
     fn ready(&mut self) {
+        self.dam_bao_cache_node();
         let text: GString = if !self.la_vach_canh_bao && self.hien_thi_ten_khac && !self.ten_khac.is_empty() {
             self.ten_khac.clone()
         } else {
             self.ten_not.clone()
         };
 
-        if let Some(mut label) = self.base().try_get_node_as::<Label>("Label") {
+        if let Some(label) = self.label_ten.as_mut() {
             label.set_text(&text);
-            if co_thang_giang(self.id_not) {
-                self.thiet_lap_giao_dien_not_den();
-            }
+        }
+        if co_thang_giang(self.id_not) {
+            self.thiet_lap_giao_dien_not_den();
         }
     }
 

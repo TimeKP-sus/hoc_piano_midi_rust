@@ -1,5 +1,5 @@
 {
-  "ten_bai_hoc": "Bài 2: Cảm âm nét giai điệu & rải hợp âm (Bridge Guard Theme)",
+  "ten_bai_hoc": "Bài 2: Cảm âm nét giai điệu và rải hợp âm Bridge Guard Theme",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
     "36 48 47",
@@ -10,11 +10,11 @@
     "43 47 50 55"
   ],
   "cac_ghi_chu": [
-    "Gợi ý: Bước nhảy quãng 8 đi lên từ Đô giữa (C4 -> C5) rồi lùi xuống nửa cung (B4).",
-    "Gợi ý: 5 nốt trắng đi xuống liền bậc từ La4 (A4) về Rê4 (D4).",
-    "Gợi ý: Cụm đi lên có 2 phím đen đặc trưng đầu Đoạn B (E4 -> F#4 -> G#4 -> A4).",
-    "Gợi ý: 4 nốt đi xuống đều nhịp từ Đô5 (C5) về Son4 (G4).",
-    "Gợi ý: Câu rải đi lên mang màu Rê trưởng (F#4 -> A4 -> C#5 -> D5).",
-    "Gợi ý: Câu rải hợp âm Son trưởng kết bài vươn lên Son5 (G4 -> B4 -> D5 -> G5)."
+    "Gợi ý: bước nhảy quãng 8 đi lên từ Đô giữa C4 lên C5 rồi lùi xuống nửa cung về B4.",
+    "Gợi ý: năm nốt trắng đi xuống liền bậc từ La4 về Rê4.",
+    "Gợi ý: cụm đi lên có hai phím đen đặc trưng đầu Đoạn B từ E4 qua F#4, G#4 lên A4.",
+    "Gợi ý: bốn nốt đi xuống đều nhịp từ Đô5 về Son4.",
+    "Gợi ý: câu rải đi lên mang màu Rê trưởng gồm F#4, A4, C#5 và D5.",
+    "Gợi ý: câu rải hợp âm Son trưởng kết bài vươn lên Son5 gồm G4, B4, D5 và G5."
   ]
 }

@@ -1,18 +1,18 @@
 {
-  "ten_bai_hoc": "Bài 2: Luyện tai nghe 5 nốt cơ bản",
-  "nguoi_tao": "timekp",
+  "ten_bai_hoc": "Ôn tập tai nghe giai điệu trong thế 5 ngón",
+  "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
-    "36 38 40",
-    "40 38 36",
-    "36 40 43",
-    "36 43 41 40",
-    "36_40_43"
+    "36 36 43 43",
+    "43 41 40 38 36",
+    "40 40 41 43",
+    "36 38 40 36",
+    "40 41 43 40 36"
   ],
   "cac_ghi_chu": [
-    "Gợi ý: 3 nốt đi lên liền bậc, bắt đầu từ Đô giữa (C4).",
-    "Gợi ý: 3 nốt đi xuống liền bậc, kết thúc tại Đô giữa (C4).",
-    "Gợi ý: Giai điệu nhảy cách quãng 3 (C4 - E4 - G4).",
-    "Gợi ý: Bắt đầu bằng Đô (C4), nhảy lên cao rồi đi xuống dần.",
-    "Gợi ý: Hãy bấm cùng lúc 3 nốt của hợp âm Đô trưởng."
+    "Bắt đầu bằng hai nốt C4 lặp lại rồi nhảy quãng năm lên hai nốt G4. Dùng ngón 1 và ngón 5 tay phải.",
+    "Năm nốt đi xuống liền bậc từ G4 về C4. Đặt sẵn năm ngón tay phải từ ngón 5 xuống ngón 1.",
+    "Nét mở đầu quen thuộc của bài Ode to Joy: hai nốt E4 bằng ngón 3 rồi bước lên F4 bằng ngón 4 và G4 bằng ngón 5.",
+    "Nét mở đầu bài Kìa Con Bướm Vàng: đi lên C4, D4, E4 bằng ngón 1, ngón 2, ngón 3 rồi quay ngay về C4.",
+    "Đi lên từ E4 qua F4 đến G4 rồi nhảy xuống E4 và kết thúc êm tại C4 bằng ngón 1."
   ]
 }

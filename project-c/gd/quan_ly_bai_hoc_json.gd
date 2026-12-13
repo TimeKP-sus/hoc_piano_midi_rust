@@ -221,6 +221,8 @@ func _them_dong(nhan: String, ctrl: Control) -> void:
 	var lbl := Label.new()
 	lbl.text = nhan
 	lbl.custom_minimum_size = Vector2(210, 0)
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.add_theme_color_override("font_color", Color(0.88, 0.95, 1, 1))
 	lbl.add_theme_font_size_override("font_size", 16)
 	row.add_child(lbl)
 	row.add_child(ctrl)
@@ -229,7 +231,7 @@ func _them_dong(nhan: String, ctrl: Control) -> void:
 func _them_line(key: String, nhan: String, val: String) -> void:
 	var inp := LineEdit.new()
 	inp.text = val
-	inp.custom_minimum_size = Vector2(0, 40)
+	inp.custom_minimum_size = Vector2(0, 42)
 	inp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inp.add_theme_font_size_override("font_size", 16)
 	_them_dong(nhan, inp)
@@ -241,7 +243,10 @@ func _them_spin(key: String, nhan: String, val: float, min_v: float, max_v: floa
 	sp.max_value = max_v
 	sp.step = step_v
 	sp.value = val
-	sp.custom_minimum_size = Vector2(180, 40)
+	sp.custom_minimum_size = Vector2(180, 42)
+	var sp_edit := sp.get_line_edit()
+	if sp_edit != null:
+		sp_edit.add_theme_font_size_override("font_size", 16)
 	_them_dong(nhan, sp)
 	cac_control[key] = sp
 
@@ -249,13 +254,17 @@ func _them_check(key: String, nhan: String, val: bool) -> void:
 	var cb := CheckButton.new()
 	cb.text = nhan
 	cb.button_pressed = val
+	cb.custom_minimum_size = Vector2(0, 40)
+	cb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	cb.add_theme_font_size_override("font_size", 16)
 	form_container.add_child(cb)
 	cac_control[key] = cb
 
 func _them_opt(key: String, nhan: String, gia_tri_list: Array, hien_tai: String, nhan_list: Array = []) -> void:
 	var opt := OptionButton.new()
-	opt.custom_minimum_size = Vector2(240, 40)
+	opt.custom_minimum_size = Vector2(240, 42)
+	opt.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	opt.add_theme_font_size_override("font_size", 16)
 	var idx_chon := 0
 	for i in range(gia_tri_list.size()):
 		var lbl_item: String = nhan_list[i] if i < nhan_list.size() else str(gia_tri_list[i])

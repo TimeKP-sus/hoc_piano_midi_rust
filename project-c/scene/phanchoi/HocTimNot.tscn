@@ -250,63 +250,71 @@ texture = ExtResource("6_nen")
 
 [node name="KhungNenDanhSach" type="Panel" parent="." unique_id=89564660]
 layout_mode = 0
-offset_left = 60.0
-offset_top = 185.0
-offset_right = 1860.0
-offset_bottom = 775.0
+anchor_left = 0.03125
+anchor_top = 0.1712963
+anchor_right = 0.96875
+anchor_bottom = 0.7175926
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_khung_chinh")
+metadata/_edit_use_anchors_ = true
 
 [node name="MIDI" parent="." unique_id=1744579116 instance=ExtResource("1_k1v3p")]
 layout_mode = 1
 
 [node name="ten_bai_hoc" type="Label" parent="." unique_id=510291742]
 layout_mode = 0
-offset_left = 88.0
-offset_top = 86.0
-offset_right = 980.0
-offset_bottom = 156.0
+anchor_left = 0.045833334
+anchor_top = 0.07962963
+anchor_right = 0.5104167
+anchor_bottom = 0.14444445
+offset_right = -6.1035156e-05
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_header")
 text = "HOCTIM_LESSON_NAME"
 label_settings = SubResource("LabelSettings_gxkyd")
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="diem" type="Label" parent="." unique_id=649973054]
 layout_mode = 0
-offset_left = 1520.0
-offset_top = 86.0
-offset_right = 1860.0
-offset_bottom = 156.0
+anchor_left = 0.7916667
+anchor_top = 0.07962963
+anchor_right = 0.96875
+anchor_bottom = 0.14444445
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_header")
 text = "0"
 label_settings = SubResource("LabelSettings_k5650")
 horizontal_alignment = 2
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="DanhSach" type="HFlowContainer" parent="." unique_id=733160130]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 215.0
-offset_right = 1830.0
-offset_bottom = 750.0
+anchor_left = 0.046875
+anchor_top = 0.19907407
+anchor_right = 0.953125
+anchor_bottom = 0.6944444
 theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 30
 alignment = 1
 last_wrap_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="ghi_chu" type="Label" parent="." unique_id=1768443294]
 layout_mode = 0
-offset_left = 60.0
-offset_top = 795.0
-offset_right = 1860.0
-offset_bottom = 895.0
+anchor_left = 0.03125
+anchor_top = 0.7361111
+anchor_right = 0.96875
+anchor_bottom = 0.8287037
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_header")
 text = "HOCTIM_INSTRUCTION"
 label_settings = SubResource("LabelSettings_ew5n2")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="nen_tong_ket" type="Panel" parent="." unique_id=734721359]
+visible = false
 z_index = 45
 layout_mode = 0
 offset_right = 1920.0
@@ -531,10 +539,11 @@ text = "HOCTIM_BACK_TO_CREATE"
 
 [node name="nut_menu" type="Button" parent="NutMenu" unique_id=680074442]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 64.0
-offset_bottom = 64.0
+anchor_left = 0.00625
+anchor_top = 0.011111111
+anchor_right = 0.033333335
+anchor_bottom = 0.05925926
+tooltip_text = "Menu (Esc)"
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_aoeh1")
 theme_override_font_sizes/font_size = 28
@@ -542,6 +551,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_nut_mo_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nut_mo_hover")
 text = "☰"
+metadata/_edit_use_anchors_ = true
 
 [node name="fps" type="Label" parent="NutMenu" unique_id=1403853146]
 layout_mode = 1

@@ -1,5 +1,5 @@
 {
-  "ten_bai_hoc": "Bài 1: Làm quen giai điệu chính, phím đen & đệm tay trái (Bridge Guard Theme)",
+  "ten_bai_hoc": "Bài 1: Làm quen giai điệu chính, phím đen và đệm tay trái Bridge Guard Theme",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
     "36 48 47 40 45",
@@ -10,11 +10,11 @@
     "24 19 26 19 28 23 32 30 31"
   ],
   "cac_ghi_chu": [
-    "Cụm mở đầu tay phải: Đô4 (36) nhảy quãng tám lên Đô5 (48) - Si4 (47) - Mi4 (40) - La4 (45).",
-    "Câu đi xuống liền bậc cuối Đoạn A: La4 (45) - Son4 (43) - Pha4 (41) - Mi4 (40) - Rê4 (38).",
-    "Đầu Đoạn B chú ý phím trầm Si3 (35) và 2 phím đen Pha#4 (42), Son#4 (44) dẫn về La4 (45).",
-    "Câu đi lên giữa Đoạn B: Son#4 (44) - Mi4 (40) - Son#4 (44) - La4 (45) - Si4 (47) - Đô5 (48).",
-    "Đoạn kết rải hợp âm đi lên: D trưởng (F#4-A4-C#5-D5) rồi G trưởng (G4-B4-D5-G5).",
-    "Các nốt bass trụ cột của tay trái: C3-G2-D3 (Đoạn A) và E3-B2-G#3-F#3-G3 (Đoạn B)."
+    "Cụm mở đầu tay phải bắt đầu từ Đô4 nhảy quãng tám lên Đô5, sau đó đi qua Si4, Mi4 và La4.",
+    "Câu đi xuống liền bậc cuối Đoạn A gồm năm nốt trắng từ La4 qua Son4, Pha4, Mi4 về Rê4.",
+    "Đầu Đoạn B chú ý phím trầm Si3 và hai phím đen Pha thăng 4, Son thăng 4 dẫn về La4.",
+    "Câu đi lên giữa Đoạn B gồm các nốt Son thăng 4, Mi4, Son thăng 4, La4, Si4 và Đô5.",
+    "Đoạn kết rải hợp âm đi lên gồm hợp âm Rê trưởng F#4 - A4 - C#5 - D5 rồi hợp âm Son trưởng G4 - B4 - D5 - G5.",
+    "Các nốt bass trụ cột của tay trái gồm C3 - G2 - D3 ở Đoạn A và E3 - B2 - G#3 - F#3 - G3 ở Đoạn B."
   ]
 }

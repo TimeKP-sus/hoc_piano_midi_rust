@@ -431,11 +431,19 @@ loai_nut = "them moi"
 metadata/_edit_pinned_properties_ = [&"loai_nut"]
 
 [node name="nut_menu" type="Button" parent="NutMenu" unique_id=680074442]
-layout_mode = 0
-offset_left = 1862.0
-offset_top = 974.0
-offset_right = 1914.0
-offset_bottom = 1026.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -106.0
+offset_right = -6.0
+offset_bottom = -54.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Menu (Esc)"
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("4_l8i2y")
 theme_override_font_sizes/font_size = 28

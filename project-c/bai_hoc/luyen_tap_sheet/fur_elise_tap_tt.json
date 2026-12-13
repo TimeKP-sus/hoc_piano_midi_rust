@@ -1,5 +1,5 @@
 {
-  "ten_bai_hoc": "Bài 5: Tập riêng tay trái (Phần đệm trầm)",
+  "ten_bai_hoc": "Bài 5: Tập riêng tay trái phần đệm trầm",
   "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_1795192911.json",
   "khuong": "2",
   "cho_phep_cho": true,
@@ -12,9 +12,9 @@
   "phan_thoi_gian": "5-66",
   "bpm_tuy_chinh": 90.0,
   "cac_ghi_chu": {
-    "6": "Bắt đầu vào nốt trầm La3 (ID 33), giữ đều 2 phách.",
-    "9": "Chuyển xuống Mi3 (ID 28) rồi quay lại La3 ở nhịp 12.",
-    "27": "Đoạn B đi xuống bậc thang: Đô4 (36) -> Si3 (35) -> La3 (33) -> Son#3 (32).",
-    "63": "Kết bài: Bấm cùng lúc 2 nốt La3 (33) và Mi4 (40)."
+    "6": "Bắt đầu vào nốt trầm La3 bằng tay trái, giữ đều trong hai phách.",
+    "9": "Chuyển xuống Mi3 rồi quay lại La3 ở nhịp 12.",
+    "27": "Đoạn B đi xuống bậc thang qua Đô4, Si3, La3 rồi chạm phím đen Son thăng 3.",
+    "63": "Kết bài bằng cách bấm đồng thời hai nốt La3 và Mi4 bằng tay trái."
   }
 }

@@ -1,0 +1,19 @@
+{
+  "ten_bai_hoc": "Ghép hai tay bài Ode to Joy với chế độ chờ",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nguoi_moi_ode_to_joy_01.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-32",
+  "bpm_tuy_chinh": 76.0,
+  "cac_ghi_chu": {
+    "0": "Bắt đầu ghép hai tay thật chậm: tay trái giữ C3 bằng ngón 5 trong lúc tay phải đi giai điệu từ E4 bằng ngón 3.",
+    "12": "Tập trung giữ đúng độ dài ngân của tay phải ở phách 12 trong khi tay trái chuyển sang G3 bằng ngón 1.",
+    "24": "Đoạn cuối bài: tay trái bước sang F3 bằng ngón 2 rồi G3 bằng ngón 1, hai tay cùng kết êm tại Đô."
+  }
+}

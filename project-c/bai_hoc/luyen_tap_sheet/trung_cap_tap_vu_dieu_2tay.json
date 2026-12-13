@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Ghép hai tay Vũ Điệu Mùa Thu nhịp 3/4",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/trung_cap_vu_dieu_34_chuyen_mien.json",
+  "khuong": "12",
+  "cho_phep_cho": false,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-36",
+  "bpm_tuy_chinh": 80.0,
+  "cac_ghi_chu": {
+    "0": "Tay trái đặt ngón 5 tại G2 và ngón 1 tại D3 để giữ nhịp điệu vanxơ 3/4 đều đặn: mạnh, nhẹ, nhẹ.",
+    "12": "Tay trái chạm phím đen Bb2 bằng ngón 3 cùng lúc tay phải lướt qua Bb4 bằng ngón 5.",
+    "18": "Khi vạch chuyển miền xuất hiện ở khuông trên, giữ tay trái thật vững ở quãng 2 để tay phải tự tin dịch lên quãng 5.",
+    "30": "Đưa tay phải trở lại quãng 4 theo vạch chuyển miền và cùng tay trái ngân êm nốt Son cuối bài."
+  }
+}

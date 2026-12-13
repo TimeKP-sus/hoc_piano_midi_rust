@@ -1,20 +1,18 @@
 {
-  "ten_bai_hoc": "Bài 3: Tập cảm âm cơ bản trong 5 nốt đầu tiên",
+  "ten_bai_hoc": "Bài 2: Luyện tai nghe 5 nốt cơ bản từ C4 đến G4",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
-    "36 38",
-    "36 40",
-    "36 38 40",
-    "40 38 36",
-    "36 40 43",
-    "36_40_43"
+    "36 38 40 41",
+    "43 41 40 38",
+    "36 40 38 36",
+    "40 41 43 41",
+    "36 38 40 41 43"
   ],
   "cac_ghi_chu": [
-    "Gợi ý: 2 nốt liền kề đi lên, bắt đầu từ Đô giữa (C4).",
-    "Gợi ý: Bước nhảy cách 1 phím trắng (quãng 3), bắt đầu từ Đô giữa (C4).",
-    "Gợi ý: 3 nốt đi lên liền bậc từ Đô giữa (C4 -> D4 -> E4).",
-    "Gợi ý: 3 nốt đi xuống liền bậc kết thúc tại Đô giữa (E4 -> D4 -> C4).",
-    "Gợi ý: 3 nốt cách quãng tạo nên hợp âm Đô trưởng (C4 -> E4 -> G4).",
-    "Gợi ý: Nghe âm thanh vang tròn của hợp âm Đô trưởng (bấm cùng lúc 3 phím C4-E4-G4)."
+    "Giữ năm ngón tay phải trên năm phím từ C4 đến G4. Câu này gồm bốn nốt đi lên liền bậc bắt đầu từ C4 bằng ngón 1 đến F4 bằng ngón 4.",
+    "Bốn nốt đi xuống liền bậc bắt đầu từ nốt cao nhất trong thế tay là G4 bằng ngón 5 xuống đến D4 bằng ngón 2.",
+    "Bắt đầu từ C4 bằng ngón 1, nhảy cách một phím lên E4 bằng ngón 3 rồi bước liền xuống D4 và C4.",
+    "Bắt đầu từ E4 bằng ngón 3, bước lên F4 bằng ngón 4, chạm G4 bằng ngón 5 rồi lùi một bậc về F4.",
+    "Chuỗi năm nốt đi lên trọn vẹn từ C4 đến G4, bấm đều lần lượt từ ngón 1 đến ngón 5 tay phải."
   ]
 }

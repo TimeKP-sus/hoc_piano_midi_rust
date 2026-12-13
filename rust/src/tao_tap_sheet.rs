@@ -567,18 +567,21 @@ impl TaoTapLuyenSheet {
             cac_ghi_chu: self.cac_ghi_chu.clone(),
         };
         let ket_qua = luu_file_luyen_tap(&path_str, &data);
-        if ket_qua && !path_str.starts_with("user://temp_") {
+        let la_file_tam = path_str.starts_with("user://temp_");
+        if ket_qua && !la_file_tam {
             self.bai_hoc_mo = Some(path_str);
         }
-        let thong_bao = if ket_qua {
-            TranslationServer::singleton().translate("TAOTAP_SAVE_SUCCESS").to_string()
-        } else {
-            TranslationServer::singleton().translate("TAOTAP_SAVE_ERROR").to_string()
-        };
-        self.hien_thong_bao(
-            &thong_bao,
-            if ket_qua { "thanh_cong" } else { "loi" },
-        );
+        if !la_file_tam || !ket_qua {
+            let thong_bao = if ket_qua {
+                TranslationServer::singleton().translate("TAOTAP_SAVE_SUCCESS").to_string()
+            } else {
+                TranslationServer::singleton().translate("TAOTAP_SAVE_ERROR").to_string()
+            };
+            self.hien_thong_bao(
+                &thong_bao,
+                if ket_qua { "thanh_cong" } else { "loi" },
+            );
+        }
         ket_qua
     }
 

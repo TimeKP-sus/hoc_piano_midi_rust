@@ -1,0 +1,19 @@
+{
+  "ten_bai_hoc": "Ghép hai tay Kìa Con Bướm Vàng nhịp 2/4",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/nhap_mon_kia_con_buom_vang_24.json",
+  "khuong": "12",
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-32",
+  "bpm_tuy_chinh": 74.0,
+  "cac_ghi_chu": {
+    "0": "Tay trái giữ nền ổn định bằng ngón 5 ở C3 và ngón 1 ở G3 trong khi tay phải đàn giai điệu nhịp 2/4.",
+    "16": "Đoạn nốt móc đơn ở tay phải đi nhanh gấp đôi, giữ tay trái chậm rãi trên C3 bằng ngón 5 và E3 bằng ngón 3.",
+    "24": "Hạ tốc độ trong tâm trí để hai tay cùng kết gọn gàng tại nốt Đô."
+  }
+}

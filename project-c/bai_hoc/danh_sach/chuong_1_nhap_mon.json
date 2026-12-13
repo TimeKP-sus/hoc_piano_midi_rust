@@ -1,5 +1,5 @@
 {
-  "ten_chuong": "Chương 1: Nhập Môn Piano Cơ Bản",
+  "ten_chuong": "Chương 1: Phím Đen, Hợp Âm Và Những Bản Nhạc Đầu Tiên",
   "bai_hoc": [
     {
       "ten_bai_hoc": "Cách đặt tay",
@@ -7,24 +7,74 @@
       "duong_dan": "res://bai_hoc/xem_video/cch_t_tay_1795836253.json"
     },
     {
-      "ten_bai_hoc": "Bài 1: Làm quen 5 nốt cơ bản (C4 - G4)",
+      "ten_bai_hoc": "Bài 1: Làm quen phím đen với dấu thăng và dấu giáng",
       "loai_bai_hoc": "tim_not",
-      "duong_dan": "res://bai_hoc/tim_not/nhap_mon_tim_not_01.json"
+      "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_02c_phim_den.json"
     },
     {
-      "ten_bai_hoc": "Bài 2: Luyện tai nghe 5 nốt cơ bản",
+      "ten_bai_hoc": "Bài 2: Làm quen bấm 2 nốt cùng lúc theo quãng đôi",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_02d_quang_doi.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Thực hành 3 hợp âm nền tảng Đô trưởng, Pha trưởng và Son trưởng",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/nguoi_moi_tim_not_03_hop_am.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Nghe và đoán nét giai điệu cùng quãng cơ bản",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/nguoi_moi_nghe_not_02_quang_giai_dieu.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Tập tay phải bài Ode to Joy tốc độ chậm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_04_ode_to_joy_phai.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Tập tay trái bài Ode to Joy tốc độ chậm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_05_ode_to_joy_trai.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Ghép 2 tay bài Ode to Joy có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_06_ode_to_joy_2tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 8: Chơi trọn vẹn 2 tay bài Ode to Joy",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/nguoi_moi_ode_to_joy_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 9: Ôn luyện tai nghe 5 nốt cơ bản",
       "loai_bai_hoc": "nghe_va_doan_not",
       "duong_dan": "res://bai_hoc/nghe_va_doan_not/nhap_mon_nghe_not_01.json"
     },
     {
-      "ten_bai_hoc": "Bài 3: Tập tay phải - Twinkle Twinkle (Chậm)",
+      "ten_bai_hoc": "Bài 10: Tập tay phải bài Twinkle Twinkle Little Star",
       "loai_bai_hoc": "tap_luyen_sheet",
       "duong_dan": "res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_twinkle_01.json"
     },
     {
-      "ten_bai_hoc": "Bài 4: Thực hành 2 tay - Twinkle Twinkle Little Star",
+      "ten_bai_hoc": "Bài 11: Chơi 2 tay bài Twinkle Twinkle Little Star",
       "loai_bai_hoc": "choi_sheet",
       "duong_dan": "res://bai_hoc/choi_sheet/nhap_mon_twinkle_star_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 12: Tập tay phải bài Kìa Con Bướm Vàng nhịp 2/4",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_buom_vang_phai.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 13: Ghép 2 tay bài Kìa Con Bướm Vàng nhịp 2/4",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_buom_vang_2tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 14: Chơi trọn vẹn bài Kìa Con Bướm Vàng nhịp 2/4",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/nhap_mon_kia_con_buom_vang_24.json"
     }
   ]
 }

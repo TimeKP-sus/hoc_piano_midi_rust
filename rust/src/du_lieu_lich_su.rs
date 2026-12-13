@@ -119,16 +119,20 @@ impl DuLieuLichSu {
     }
 
     pub fn tinh_hang(ti_le: f32) -> &'static str {
-        if ti_le >= 95.0 {
+        if ti_le >= 100.0 {
+            "S+"
+        } else if ti_le >= 95.0 {
             "S"
-        } else if ti_le >= 85.0 {
+        } else if ti_le >= 90.0 {
             "A"
         } else if ti_le >= 70.0 {
             "B"
         } else if ti_le >= 50.0 {
             "C"
-        } else {
+        } else if ti_le >= 30.0 {
             "D"
+        } else {
+            "F"
         }
     }
     /// Xóa toàn bộ lịch sử và ghi đè file lich_su.json rỗng

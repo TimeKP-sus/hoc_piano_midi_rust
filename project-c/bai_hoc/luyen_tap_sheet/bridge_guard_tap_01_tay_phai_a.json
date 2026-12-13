@@ -1,5 +1,5 @@
 {
-  "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A - Chủ đề mở đầu (Nhịp 0-16)",
+  "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A chủ đề mở đầu từ nhịp 0 đến 16",
   "duong_dan_sheet": "res://bai_hoc/choi_sheet/bridge_guard_theme_1795884598.json",
   "khuong": "1",
   "cho_phep_cho": true,
@@ -12,9 +12,9 @@
   "phan_thoi_gian": "0-16",
   "bpm_tuy_chinh": 70.0,
   "cac_ghi_chu": {
-    "0": "Bắt đầu tại C4 (ngón 1), vươn tay nhảy lên C5 (ngón 5) - B4 (ngón 4) rồi về E4.",
+    "0": "Bắt đầu tại C4 bằng ngón cái số 1, vươn tay nhảy lên C5 bằng ngón út số 5 rồi qua B4 bằng ngón áp út số 4 và về E4.",
     "2": "Giữ nốt A4 trong 0.75 phách rồi chạy đều xuống G4 - F4 - E4 - D4.",
     "8": "Lặp lại chủ đề chính lần 2 ở nhịp 8-12, giữ đều tiết tấu móc kép 0.75 + 0.25.",
-    "14": "Chuẩn bị cụm chuyển đoạn nhanh ở nhịp 14.5 và phím đen D#4 (39) dẫn sang Đoạn B."
+    "14": "Chuẩn bị cụm chuyển đoạn nhanh ở nhịp 14.5 cùng phím đen D#4 dẫn sang Đoạn B."
   }
 }

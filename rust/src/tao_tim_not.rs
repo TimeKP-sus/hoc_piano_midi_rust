@@ -1,18 +1,25 @@
-use std::time::SystemTime;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::thread;
+use std::time::{Duration, SystemTime};
 
 use godot::{
     builtin::{Callable, Color, GString, Variant},
     classes::{
-        Button, CheckButton, Control, FileDialog, IControl, ItemList, Label, LineEdit,
-        PackedScene, TranslationServer, VBoxContainer,
+        Button, CheckButton, Control, FileDialog, IControl, InputEvent, InputEventKey, ItemList,
+        Label, LineEdit, PackedScene, TranslationServer, VBoxContainer,
     },
+    global::Key,
     obj::{Base, Gd, NewAlloc, WithBaseField},
     prelude::{godot_api, GodotClass},
     tools::load,
 };
 
 use crate::{
-    ban_phim_midi::BanPhimMidi, doc_sheet_json::{NgheTimNotJson, doc_file_nghe_tim_json, luu_file_nghe_tim_json}, thong_bao,
+    ban_phim_midi::BanPhimMidi,
+    doc_sheet_json::{NgheTimNotJson, doc_file_nghe_tim_json, luu_file_nghe_tim_json},
+    sf2_read,
+    thong_bao,
 };
 
 #[derive(GodotClass)]
@@ -30,6 +37,7 @@ pub struct TaoTimNot {
     cac_ghi_chu: Vec<String>,
     phim_dang_giu: Vec<i32>,
     bai_hoc_mo: Option<String>,
+    phat_am_the_he: Arc<AtomicU64>,
 }
 
 #[godot_api]
@@ -214,7 +222,9 @@ impl TaoTimNot {
 
         let ten_dich = crate::check_ten_not::dich_chuoi_so_thanh_ten_not(&chuoi);
         let hien_thi = if ten_dich.is_empty() {
-            String::from("🎹 Tên nốt tương ứng: (Trống — Hãy gõ số ID 0..83 hoặc bấm phím đàn)")
+            TranslationServer::singleton()
+                .translate("TAOTIM_NOTE_PREVIEW_HINT")
+                .to_string()
         } else {
             let template = TranslationServer::singleton().translate("TAOTIM_NOTE_NAME").to_string();
             template.replace("%s", &ten_dich)
@@ -249,12 +259,16 @@ impl TaoTimNot {
         {
             let idx = self.vi_tri_dang_sua as usize;
             self.danh_sach_bai[idx] = cn;
-            if idx < self.cac_ghi_chu.len() {
-                self.cac_ghi_chu[idx] = gc;
+            if self.cac_ghi_chu.len() < self.danh_sach_bai.len() {
+                self.cac_ghi_chu.resize(self.danh_sach_bai.len(), String::new());
             }
+            self.cac_ghi_chu[idx] = gc;
             self.set_che_do_sua(false);
         } else {
             self.danh_sach_bai.push(cn);
+            if self.cac_ghi_chu.len() + 1 < self.danh_sach_bai.len() {
+                self.cac_ghi_chu.resize(self.danh_sach_bai.len() - 1, String::new());
+            }
             self.cac_ghi_chu.push(gc);
         }
         self.lam_moi_danh_sach_ui();
@@ -371,18 +385,71 @@ impl TaoTimNot {
         }
     }
 
-    // ==================== NGHE THỬ====================
-    fn phat_chuoi_not(mut ban_phim: Gd<BanPhimMidi>, chuoi: &str) {
-        let mau_to = Color::from_rgba(0.2, 0.95, 0.45, 0.85);
+    // ==================== NGHE THỬ ====================
+    fn huy_phat_thu(&self) {
+        self.phat_am_the_he.fetch_add(1, Ordering::SeqCst);
+    }
+
+    fn phat_chuoi_not(&self, mut ban_phim: Gd<BanPhimMidi>, chuoi: &str) {
+        let mut cac_buoc: Vec<Vec<i32>> = Vec::new();
         for buoc in chuoi.split_whitespace() {
+            let mut hop_am = Vec::new();
             for n_str in buoc.split('_') {
                 if let Ok(so_phim) = n_str.trim().parse::<i32>() {
-                    let mut bp = ban_phim.bind_mut();
-                    bp.phat_am_thanh_not(so_phim, 100, 480);
+                    hop_am.push(so_phim);
+                }
+            }
+            if !hop_am.is_empty() {
+                cac_buoc.push(hop_am);
+            }
+        }
+        if cac_buoc.is_empty() {
+            return;
+        }
+
+        let mau_to = Color::from_rgba(0.2, 0.95, 0.45, 0.85);
+        {
+            let mut bp = ban_phim.bind_mut();
+            bp.dung_to_tat_ca_phim();
+            for hop_am in &cac_buoc {
+                for &so_phim in hop_am {
                     bp.to_phim(so_phim, mau_to);
                 }
             }
         }
+
+        let counter = Arc::clone(&self.phat_am_the_he);
+        let the_he = counter.fetch_add(1, Ordering::SeqCst) + 1;
+        thread::spawn(move || {
+            for hop_am in cac_buoc {
+                if counter.load(Ordering::SeqCst) != the_he {
+                    break;
+                }
+                for &so_phim in &hop_am {
+                    sf2_read::bat_not_nhac(so_phim + 24, 100);
+                }
+                let mut bi_huy = false;
+                for _ in 0..20 {
+                    if counter.load(Ordering::SeqCst) != the_he {
+                        bi_huy = true;
+                        break;
+                    }
+                    thread::sleep(Duration::from_millis(24));
+                }
+                for &so_phim in &hop_am {
+                    sf2_read::tat_not_nhac(so_phim + 24);
+                }
+                if bi_huy {
+                    break;
+                }
+                for _ in 0..7 {
+                    if counter.load(Ordering::SeqCst) != the_he {
+                        return;
+                    }
+                    thread::sleep(Duration::from_millis(24));
+                }
+            }
+        });
     }
 
     #[func]
@@ -399,7 +466,7 @@ impl TaoTimNot {
             }
         }
         if let Some(bp) = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano") {
-            Self::phat_chuoi_not(bp, &chuoi);
+            self.phat_chuoi_not(bp, &chuoi);
         }
     }
 
@@ -423,18 +490,21 @@ impl TaoTimNot {
             cac_ghi_chu: self.cac_ghi_chu.clone(),
         };
         let ket_qua = luu_file_nghe_tim_json(&path_str, &data);
-        if ket_qua && !path_str.starts_with("user://temp_") {
+        let la_file_tam = path_str.starts_with("user://temp_");
+        if ket_qua && !la_file_tam {
             self.bai_hoc_mo = Some(path_str);
         }
-        let thong_bao = if ket_qua {
-            TranslationServer::singleton().translate("TAOTIM_SAVE_SUCCESS").to_string()
-        } else {
-            TranslationServer::singleton().translate("TAOTIM_SAVE_ERROR").to_string()
-        };
-        self.hien_thong_bao(
-            &thong_bao,
-            if ket_qua { "thanh_cong" } else { "loi" },
-        );
+        if !la_file_tam || !ket_qua {
+            let thong_bao = if ket_qua {
+                TranslationServer::singleton().translate("TAOTIM_SAVE_SUCCESS").to_string()
+            } else {
+                TranslationServer::singleton().translate("TAOTIM_SAVE_ERROR").to_string()
+            };
+            self.hien_thong_bao(
+                &thong_bao,
+                if ket_qua { "thanh_cong" } else { "loi" },
+            );
+        }
         ket_qua
     }
 
@@ -449,6 +519,9 @@ impl TaoTimNot {
             self.set_nguoi_tao(GString::from(data.nguoi_tao));
             self.danh_sach_bai = data.danh_sach_bai;
             self.cac_ghi_chu = data.cac_ghi_chu;
+            if self.cac_ghi_chu.len() < self.danh_sach_bai.len() {
+                self.cac_ghi_chu.resize(self.danh_sach_bai.len(), String::new());
+            }
             self.set_che_do_sua(false);
             self.lam_moi_danh_sach_ui();
             self.hien_thong_bao(
@@ -466,6 +539,7 @@ impl TaoTimNot {
 
     #[func]
     pub fn choi_thu_bai_hoc(&mut self) {
+        self.huy_phat_thu();
         if self.danh_sach_bai.is_empty() {
             self._khi_bam_them_buoc();
         }
@@ -583,10 +657,12 @@ impl IControl for TaoTimNot {
             cac_ghi_chu: Vec::new(),
             phim_dang_giu: Vec::new(),
             bai_hoc_mo: None,
+            phat_am_the_he: Arc::new(AtomicU64::new(0)),
         }
     }
 
     fn ready(&mut self) {
+        self.base_mut().set_process_input(true);
         let obj = self.to_gd();
         if let Some(mut input) = self
             .base_mut()
@@ -675,5 +751,58 @@ impl IControl for TaoTimNot {
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiMoJson") {
             d.connect("file_selected", &Callable::from_object_method(&obj, "mo_bai_hoc_json"));
         }
+    }
+
+    fn input(&mut self, event: Gd<InputEvent>) {
+        if !self.base().is_visible_in_tree() {
+            return;
+        }
+        let Ok(key_event) = event.try_cast::<InputEventKey>() else {
+            return;
+        };
+        if !key_event.is_pressed() || key_event.is_echo() {
+            return;
+        }
+        for path in ["HopThoaiLuuJson", "HopThoaiMoJson"] {
+            if let Some(d) = self.base().try_get_node_as::<FileDialog>(path) {
+                if d.is_visible() {
+                    return;
+                }
+            }
+        }
+        let key = key_event.get_keycode();
+        let ctrl = key_event.is_ctrl_pressed();
+        if let Some(mut vp) = self.base().get_viewport() {
+            if let Some(mut focus) = vp.gui_get_focus_owner() {
+                if focus.is_class("LineEdit") || focus.is_class("TextEdit") || focus.is_class("SpinBox") {
+                    if key == Key::ESCAPE {
+                        focus.release_focus();
+                        vp.set_input_as_handled();
+                    }
+                    return;
+                }
+            }
+        }
+        let mut handled = true;
+        if ctrl {
+            match key {
+                Key::S => self._mo_popup_luu(),
+                Key::O => self._mo_popup_mo(),
+                _ => handled = false,
+            }
+        } else if key == Key::DELETE {
+            self.xoa_buoc_dang_chon();
+        } else {
+            handled = false;
+        }
+        if handled {
+            if let Some(mut vp) = self.base().get_viewport() {
+                vp.set_input_as_handled();
+            }
+        }
+    }
+
+    fn exit_tree(&mut self) {
+        self.huy_phat_thu();
     }
 }

@@ -6,6 +6,7 @@ extends PhimTuDo
 @onready var btn_ghi_am = $ThanhThongTin/HBox/GhiAm_Btn
 @onready var btn_dung = $ThanhThongTin/HBox/Dung_Btn
 @onready var btn_phat = $ThanhThongTin/HBox/Phat_Btn
+@onready var btn_ve_menu = $ThanhThongTin/HBox/VeMenu_Btn
 
 @onready var hop_thoai_mo = $HopThoaiMoFile
 @onready var hop_thoai_luu = $HopThoaiLuuFile
@@ -26,7 +27,43 @@ func _ready():
 	connect("hieu_lenh_nha_phim", Callable(self, "_ket_thuc_hinh_not"))
 	connect("ket_thuc_phat_lai", Callable(self, "_on_ket_thuc_phat"))
 	
+	if btn_ve_menu:
+		btn_ve_menu.tooltip_text = "Quay về Menu chính (Esc)"
 	cap_nhat_giao_dien_nut()
+
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventKey):
+		return
+	var key_event := event as InputEventKey
+	if not key_event.pressed or key_event.echo:
+		return
+
+	var vp := get_viewport()
+	if vp:
+		var focus := vp.gui_get_focus_owner()
+		if focus and (focus is LineEdit or focus is TextEdit or focus is SpinBox):
+			if key_event.keycode == KEY_ESCAPE:
+				focus.release_focus()
+				vp.set_input_as_handled()
+			return
+
+	if (hop_thoai_mo and hop_thoai_mo.visible) or (hop_thoai_luu and hop_thoai_luu.visible):
+		return
+
+	if key_event.keycode == KEY_ESCAPE:
+		if lay_trang_thai() != 0:
+			_on_dung_btn_pressed()
+		_on_ve_menu_btn_pressed()
+		if vp:
+			vp.set_input_as_handled()
+	elif key_event.ctrl_pressed and key_event.keycode == KEY_O:
+		_on_mo_file_btn_pressed()
+		if vp:
+			vp.set_input_as_handled()
+	elif key_event.ctrl_pressed and key_event.keycode == KEY_S:
+		_on_luu_file_btn_pressed()
+		if vp:
+			vp.set_input_as_handled()
 
 func _on_nguoi_dung_bam(so_phim: int):
 	ghi_nhan_phim_bam(so_phim) 

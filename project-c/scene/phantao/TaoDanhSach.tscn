@@ -2,21 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
 [ext_resource type="PackedScene" uid="uid://bifbis7ohxpni" path="res://scene/menu/thong_bao.tscn" id="2_mhleg"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0, 0.36, 0.56, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.04, 0.2, 0.34, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.4, 0.78, 1, 0.8)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="3_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("1_font")
@@ -24,34 +10,6 @@ font_size = 28
 font_color = Color(0.95, 0.98, 1, 1)
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-content_margin_left = 14.0
-content_margin_right = 14.0
-bg_color = Color(0.12, 0.46, 0.74, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.55, 0.86, 1, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 14.0
-content_margin_right = 14.0
-bg_color = Color(0.15, 0.58, 0.35, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.5, 0.95, 0.68, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbl"]
 font = ExtResource("1_font")
@@ -66,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 
 [node name="Nen" type="Panel" parent="." unique_id=2035601569]
 layout_mode = 1
@@ -74,7 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+theme_type_variation = &"PanelBg"
 
 [node name="ThanhTren" type="Panel" parent="." unique_id=577693195]
 layout_mode = 1
@@ -83,7 +42,6 @@ anchor_left = 0.02
 anchor_top = 0.02
 anchor_right = 0.98
 anchor_bottom = 0.11
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=1794089231]
 clip_contents = true
@@ -94,7 +52,7 @@ anchor_right = 0.98914933
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 14
 alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -105,58 +63,59 @@ text = "TAODANHSACH_TITLE"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="QuetLai_Btn" type="Button" parent="ThanhTren/HBox" unique_id=652564451]
-custom_minimum_size = Vector2(160, 60)
-custom_maximum_size = Vector2(250, 90)
+custom_minimum_size = Vector2(125, 46)
+custom_maximum_size = Vector2(250, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Quét lại toàn bộ kho bài học"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_SCAN"
 
 [node name="ChonFileLe_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1986037971]
-custom_minimum_size = Vector2(180, 60)
-custom_maximum_size = Vector2(250, 90)
+custom_minimum_size = Vector2(140, 46)
+custom_maximum_size = Vector2(250, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Thêm một tệp bài học JSON lẻ vào chương"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_SELECT_LESSON"
 
 [node name="MoChuong_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1497226184]
-custom_minimum_size = Vector2(150, 60)
-custom_maximum_size = Vector2(250, 90)
+custom_minimum_size = Vector2(130, 46)
+custom_maximum_size = Vector2(250, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Mở tệp danh sách chương JSON (Ctrl+O)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_OPEN_CHAPTER"
 
 [node name="LuuChuong_Btn" type="Button" parent="ThanhTren/HBox" unique_id=479973031]
-custom_minimum_size = Vector2(160, 60)
-custom_maximum_size = Vector2(250, 90)
+custom_minimum_size = Vector2(135, 46)
+custom_maximum_size = Vector2(250, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Lưu tệp danh sách chương JSON (Ctrl+S)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_SAVE_CHAPTER"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=733744992]
-custom_minimum_size = Vector2(120, 60)
-custom_maximum_size = Vector2(250, 90)
+custom_minimum_size = Vector2(115, 46)
+custom_maximum_size = Vector2(250, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Quay về Menu chính (Esc)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_BACK_MENU"
 
 [node name="CotTrai" type="Panel" parent="." unique_id=1378726590]
@@ -166,7 +125,6 @@ anchor_left = 0.02
 anchor_top = 0.13
 anchor_right = 0.48
 anchor_bottom = 0.96
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="CotTrai" unique_id=216418694]
 layout_mode = 1
@@ -191,15 +149,18 @@ text = "TAODANHSACH_AVAILABLE_LESSONS"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="TimKiem_Input" type="LineEdit" parent="CotTrai/VBox/HangLoc" unique_id=1507014208]
-custom_minimum_size = Vector2(250, 40)
+custom_minimum_size = Vector2(140, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAODANHSACH_SEARCH"
 clear_button_enabled = true
 
 [node name="LocLoai_Option" type="OptionButton" parent="CotTrai/VBox/HangLoc" unique_id=2028397378]
-custom_minimum_size = Vector2(220, 40)
+custom_minimum_size = Vector2(160, 42)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
 selected = 0
 item_count = 6
 popup/item_0/text = "TAODANHSACH_ALL_TYPES"
@@ -218,15 +179,16 @@ popup/item_5/id = 5
 [node name="KhoBaiHoc_List" type="ItemList" parent="CotTrai/VBox" unique_id=1067038775]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 select_mode = 1
 
 [node name="ThemVaoChuong_Btn" type="Button" parent="CotTrai/VBox" unique_id=1885924854]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+tooltip_text = "Thêm các bài đang chọn sang danh sách chương"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 19
 text = "TAODANHSACH_ADD_TO_CHAPTER"
 
 [node name="CotPhai" type="Panel" parent="." unique_id=666104419]
@@ -236,7 +198,6 @@ anchor_left = 0.5
 anchor_top = 0.13
 anchor_right = 0.98
 anchor_bottom = 0.96
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="CotPhai" unique_id=1438701338]
 layout_mode = 1
@@ -265,12 +226,13 @@ label_settings = SubResource("LabelSettings_lbl")
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAODANHSACH_CHAPTER_PLACEHOLDER"
 
 [node name="BaiTrongChuong_List" type="ItemList" parent="CotPhai/VBox" unique_id=795907541]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 
 [node name="HangSuaNhanh" type="HBoxContainer" parent="CotPhai/VBox" unique_id=949210697]
 layout_mode = 2
@@ -280,11 +242,14 @@ theme_override_constants/separation = 10
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 placeholder_text = "TAODANHSACH_DISPLAY_NAME_PLACEHOLDER"
 
 [node name="LoaiBai_Option" type="OptionButton" parent="CotPhai/VBox/HangSuaNhanh" unique_id=2065742272]
 custom_minimum_size = Vector2(190, 42)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
 selected = 0
 item_count = 5
 popup/item_0/text = "choi_sheet"
@@ -301,9 +266,10 @@ popup/item_4/id = 4
 [node name="CapNhatBai_Btn" type="Button" parent="CotPhai/VBox/HangSuaNhanh" unique_id=265048493]
 custom_minimum_size = Vector2(125, 42)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Áp dụng tên và loại mới cho bài đang chọn"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 16
 text = "TAODANHSACH_EDIT_LESSON"
 
 [node name="HangDieuKhien" type="HBoxContainer" parent="CotPhai/VBox" unique_id=623012818]
@@ -312,27 +278,28 @@ theme_override_constants/separation = 14
 alignment = 1
 
 [node name="Len_Btn" type="Button" parent="CotPhai/VBox/HangDieuKhien" unique_id=205865504]
-custom_minimum_size = Vector2(170, 44)
+custom_minimum_size = Vector2(130, 44)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Đẩy bài đang chọn lên trên"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_MOVE_UP"
 
 [node name="Xuong_Btn" type="Button" parent="CotPhai/VBox/HangDieuKhien" unique_id=2055179762]
-custom_minimum_size = Vector2(170, 44)
+custom_minimum_size = Vector2(130, 44)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Đẩy bài đang chọn xuống dưới"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_MOVE_DOWN"
 
 [node name="XoaBai_Btn" type="Button" parent="CotPhai/VBox/HangDieuKhien" unique_id=907726225]
-custom_minimum_size = Vector2(190, 44)
+custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+tooltip_text = "Xóa bài học đang chọn khỏi chương (Delete)"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
+theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_REMOVE_FROM_CHAPTER"
 
 [node name="HopThoaiChonBaiLe" type="FileDialog" parent="." unique_id=1472131777]

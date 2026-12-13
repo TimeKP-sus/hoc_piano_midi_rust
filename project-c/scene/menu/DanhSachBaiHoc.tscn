@@ -222,7 +222,7 @@ content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.87857616, 0.58661175, 0.021698663, 1)
+bg_color = Color(0, 0, 0.28493494, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -405,24 +405,24 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel_khu_vuc")
 
 [node name="TieuDeChuong" type="Label" parent="menu_trai" unique_id=1751695437]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = -1
+anchor_top = 0.014899959
 anchor_right = 1.0
-offset_top = 14.0
-offset_bottom = 48.0
+anchor_bottom = 0.051085573
 grow_horizontal = 2
 text = "DANHSACH_CHAPTERS_TITLE"
 label_settings = SubResource("LabelSettings_tieu_de_cot")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Btn_MoPanelChuong" type="Button" parent="menu_trai" unique_id=1751695438]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 14.0
-offset_top = 56.0
-offset_right = -14.0
-offset_bottom = 104.0
+anchors_preset = -1
+anchor_left = 0.042148363
+anchor_top = 0.059599835
+anchor_right = 0.95785165
+anchor_bottom = 0.11068541
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_irrk0")
@@ -431,6 +431,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_c0nay")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quay_lai_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nut_loc_hover")
 text = "Tìm chương"
+metadata/_edit_use_anchors_ = true
 
 [node name="VScrollBar" type="VScrollBar" parent="menu_trai" unique_id=1625892632]
 visible = false
@@ -469,18 +470,18 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel_khu_vuc")
 
 [node name="TieuDeChuongDangChon" type="Label" parent="menu_giua" unique_id=1141818911]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 18.0
-offset_top = 14.0
-offset_right = -18.0
-offset_bottom = 48.0
+anchors_preset = -1
+anchor_left = 0.01792543
+anchor_top = 0.014899959
+anchor_right = 0.98207456
+anchor_bottom = 0.051085573
 grow_horizontal = 2
 text = "DANHSACH_ALL_LESSONS"
 label_settings = SubResource("LabelSettings_tieu_de_cot")
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="menu_giua" unique_id=1176077096]
 propagate_maximum_size = true
@@ -525,13 +526,15 @@ vertical_alignment = 1
 
 [node name="thong_tin" type="RichTextLabel" parent="menu_phai" unique_id=1977675641]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 58.0
-offset_right = -16.0
-offset_bottom = -16.0
+anchors_preset = -1
+anchor_left = 0.033
+anchor_top = 0.062000003
+anchor_right = 0.96700007
+anchor_bottom = 0.98300004
+offset_left = -0.22016144
+offset_top = -0.25519562
+offset_right = 0.22012329
+offset_bottom = -0.026855469
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(0.92, 0.97, 1, 1)

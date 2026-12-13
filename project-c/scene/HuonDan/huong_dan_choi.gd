@@ -82,7 +82,7 @@ Sheet nhạc cuộn ngang để bạn theo dõi các nốt trước khi chúng t
 [center][img=900]res://asset/huong_dan/choi_sheet_2.png[/img][/center]
 
 [b][color=#72EFDD]Đọc sheet và luyện tập[/color][/b]
-• Tên nốt trên thanh màu giúp bạn nhận ra cao độ; màu sắc hỗ trợ phân biệt các nốt.
+• Tên nốt trên thanh màu giúp bạn nhận ra cao độ; năm màu nốt 1 đến 5 ứng với số ngón tay từ ngón cái đến ngón út trên cả hai tay. Ở tay trái, ngón 5 là ngón út đặt ở nốt trầm bên trái và ngón 1 là ngón cái đặt ở nốt cao hơn bên phải.
 • Độ dài thanh nốt thể hiện thời gian cần giữ phím. Hãy chú ý các nốt kéo dài và phối hợp hai tay.
 • Bắt đầu với tốc độ vừa phải, nhìn vị trí nốt trên khuông rồi bấm phím tương ứng.
 

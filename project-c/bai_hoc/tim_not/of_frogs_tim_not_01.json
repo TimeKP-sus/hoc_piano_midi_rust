@@ -1,5 +1,5 @@
 {
-  "ten_bai_hoc": "Bài 1: Làm quen chủ đề mở đầu & bộ phím đen Giáng (Of Frogs & Lilypads)",
+  "ten_bai_hoc": "Bài 1: Làm quen chủ đề mở đầu và bộ phím đen giáng Of Frogs and Lilypads",
   "nguoi_tao": "TimeKP",
   "danh_sach_bai": [
     "58 55 56 58 55",
@@ -9,10 +9,10 @@
     "27 34_38 32 36_39 24 31_39"
   ],
   "cac_ghi_chu": [
-    "Mô-típ mở đầu tay phải ở quãng 5: A#5/Bb5 (58) - G5 (55) rồi luyến G#5/Ab5 (56) - A#5 (58) - G5 (55).",
-    "Câu đi xuống cuối câu A: F5 (53) - D#5/Eb5 (51) - C5 (48) rồi bật nhẹ D5 (50) - D#5 (51).",
-    "Câu rải đi lên cao trào đoạn đầu: G5 (55) - A#5 (58) - B5 (59) - D6 (62) - F6 (65) - A#5 (58).",
-    "Đoạn chuyển xuống quãng 4 ở nhịp 48: A#4 (46) - C5 (48) - A#4 (46) - G4 (43) - F4 (41) - D#4 (39).",
-    "Mẫu đệm nhịp 3/4 tay trái đầu bài: D#3 (27) -> A#3+D4, G#3 (32) -> C4+D#4, C3 (24) -> G3+D#4."
+    "Mô-típ mở đầu tay phải ở quãng 5 gồm Bb5 và G5, sau đó luyến qua Ab5, Bb5 rồi về G5.",
+    "Câu đi xuống cuối câu A gồm F5, Eb5 và C5 rồi bật nhẹ lên D5 và Eb5.",
+    "Câu rải đi lên cao trào đoạn đầu gồm G5, Bb5, B5, D6, F6 rồi rơi về Bb5.",
+    "Đoạn chuyển xuống quãng 4 ở nhịp 48 gồm Bb4, C5, Bb4, G4, F4 và Eb4.",
+    "Mẫu đệm nhịp 3/4 tay trái đầu bài gồm Eb3 nối cặp Bb3 - D4, Ab3 nối cặp C4 - Eb4 và C3 nối cặp G3 - Eb4."
   ]
 }

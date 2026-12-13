@@ -58,6 +58,7 @@ pub struct QuanLySheet {
 
     da_ket_thuc: bool,
     so_khuong_nhac_het_not: i32,
+    dang_cho_phim: bool,
 
     am_thanh_nhip: Option<Gd<AudioStreamPlayer2D>>,
     nhip_nguyen_truoc: i32,
@@ -114,6 +115,11 @@ impl QuanLySheet {
     #[func]
     pub fn get_bpm_goc(&self) -> f32 {
         if self.bpm_goc > 0.0 { self.bpm_goc } else { self.bpm }
+    }
+
+    #[func]
+    pub fn dang_bi_dung(&self) -> bool {
+        self.da_dung || self.dang_cho_phim
     }
 
     #[func]
@@ -215,6 +221,128 @@ impl QuanLySheet {
         danh_sach_phim_trong_area
     }
 
+    pub fn co_not_dang_cho(&self) -> bool {
+        if let Some(k1) = self.khuong_1.as_ref() {
+            if k1.bind().co_not_dang_cho() {
+                return true;
+            }
+        }
+        if let Some(k2) = self.khuong_2.as_ref() {
+            if k2.bind().co_not_dang_cho() {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Tìm và đánh nốt sớm nhất khớp `so_phim` trên cả 2 khuông (zero-allocation).
+    /// Trả về `Some((vi_tri_x, chieu_dai_duoi))` nếu trúng.
+    pub fn xu_ly_bam_phim_sheet(&mut self, so_phim: i32) -> Option<(f32, f32)> {
+        let cand_k1 = self
+            .khuong_1
+            .as_ref()
+            .and_then(|k| k.bind().xem_not_som_nhat_trong_vung(so_phim));
+        let cand_k2 = self
+            .khuong_2
+            .as_ref()
+            .and_then(|k| k.bind().xem_not_som_nhat_trong_vung(so_phim));
+
+        match (cand_k1, cand_k2) {
+            (Some((idx1, x1, d1)), Some((idx2, x2, d2))) => {
+                if x1 <= x2 {
+                    if let Some(k1) = self.khuong_1.as_mut() {
+                        k1.bind_mut().xac_nhan_danh_not_tai(idx1);
+                    }
+                    Some((x1, d1))
+                } else {
+                    if let Some(k2) = self.khuong_2.as_mut() {
+                        k2.bind_mut().xac_nhan_danh_not_tai(idx2);
+                    }
+                    Some((x2, d2))
+                }
+            }
+            (Some((idx1, x1, d1)), None) => {
+                if let Some(k1) = self.khuong_1.as_mut() {
+                    k1.bind_mut().xac_nhan_danh_not_tai(idx1);
+                }
+                Some((x1, d1))
+            }
+            (None, Some((idx2, x2, d2))) => {
+                if let Some(k2) = self.khuong_2.as_mut() {
+                    k2.bind_mut().xac_nhan_danh_not_tai(idx2);
+                }
+                Some((x2, d2))
+            }
+            (None, None) => None,
+        }
+    }
+
+    /// Tìm và nhả nốt đang giữ sớm nhất khớp `so_phim` trên cả 2 khuông (zero-allocation).
+    pub fn xu_ly_nha_phim_sheet(&mut self, so_phim: i32) -> Option<(f32, f32)> {
+        let cand_k1 = self
+            .khuong_1
+            .as_ref()
+            .and_then(|k| k.bind().xem_not_dang_giu(so_phim));
+        let cand_k2 = self
+            .khuong_2
+            .as_ref()
+            .and_then(|k| k.bind().xem_not_dang_giu(so_phim));
+
+        match (cand_k1, cand_k2) {
+            (Some((idx1, x1, d1)), Some((idx2, x2, d2))) => {
+                if x1 <= x2 {
+                    if let Some(k1) = self.khuong_1.as_mut() {
+                        k1.bind_mut().xac_nhan_nha_not_tai(idx1);
+                    }
+                    Some((x1, d1))
+                } else {
+                    if let Some(k2) = self.khuong_2.as_mut() {
+                        k2.bind_mut().xac_nhan_nha_not_tai(idx2);
+                    }
+                    Some((x2, d2))
+                }
+            }
+            (Some((idx1, x1, d1)), None) => {
+                if let Some(k1) = self.khuong_1.as_mut() {
+                    k1.bind_mut().xac_nhan_nha_not_tai(idx1);
+                }
+                Some((x1, d1))
+            }
+            (None, Some((idx2, x2, d2))) => {
+                if let Some(k2) = self.khuong_2.as_mut() {
+                    k2.bind_mut().xac_nhan_nha_not_tai(idx2);
+                }
+                Some((x2, d2))
+            }
+            (None, None) => None,
+        }
+    }
+
+    pub fn tim_mau_not_con_lai_trong_vung(&self, id_not: i32) -> Option<String> {
+        if let Some(k1) = self.khuong_1.as_ref() {
+            if let Some(mau) = k1.bind().tim_mau_not_con_lai_trong_vung(id_not) {
+                return Some(mau);
+            }
+        }
+        if let Some(k2) = self.khuong_2.as_ref() {
+            if let Some(mau) = k2.bind().tim_mau_not_con_lai_trong_vung(id_not) {
+                return Some(mau);
+            }
+        }
+        None
+    }
+
+    pub fn lay_cac_not_to_mau_trong_vung(&self) -> Vec<(i32, String)> {
+        let mut ds = Vec::new();
+        if let Some(k1) = self.khuong_1.as_ref() {
+            k1.bind().thu_thap_not_to_mau_trong_vung(&mut ds);
+        }
+        if let Some(k2) = self.khuong_2.as_ref() {
+            k2.bind().thu_thap_not_to_mau_trong_vung(&mut ds);
+        }
+        ds
+    }
+
     #[func]
     pub fn kiem_tra_ket_thuc(&mut self) {
         self.so_khuong_nhac_het_not += 1;
@@ -225,8 +353,8 @@ impl QuanLySheet {
             self.so_khuong_nhac_het_not = 0;
         }
     }
-    pub fn cat_nhat_nhip_label(&mut self, nhip_k: String) {
-        let nhip_k: &str = match nhip_k.as_str() {
+    pub fn cat_nhat_nhip_label(&mut self, nhip_k: impl AsRef<str>) {
+        let nhip_hien_thi: &str = match nhip_k.as_ref() {
             "4/4" => "4\n4",
             "3/4" => "3\n4",
             "3/8" => "3\n8",
@@ -235,10 +363,10 @@ impl QuanLySheet {
             _ => "4\n4",
         };
         if let Some(label) = self.nhip_k1_label.as_mut() {
-            label.set_text(&format!("{}", nhip_k));
+            label.set_text(nhip_hien_thi);
         }
         if let Some(label) = self.nhip_k2_label.as_mut() {
-            label.set_text(&format!("{}", nhip_k));
+            label.set_text(nhip_hien_thi);
         }
     }
     #[func]
@@ -266,15 +394,29 @@ impl QuanLySheet {
             khuong_str = String::from("12");
         }
 
-        godot_print!("Đang đọc file sheet từ: {}", self.duong_dan_sheet.to_string());
-        if let Some(bai_hat) = doc_file_json(&self.duong_dan_sheet.to_string()) {
-            self.ten_bai_hat = bai_hat.ten_bai_hat.into();
-            self.tac_gia = bai_hat.tac_gia.into();
-            self.nguoi_tao_sheet = bai_hat.nguoi_tao_sheet.into();
-            self.loai_vach_nhip = bai_hat.loai_vach_nhip.clone().into();
-            self.cat_nhat_nhip_label(self.loai_vach_nhip.clone().as_str().into());
-            self.bpm = bai_hat.bpm;
-            self.bpm_goc = bai_hat.bpm;
+        self.da_ket_thuc = false;
+        self.so_khuong_nhac_het_not = 0;
+        self.dang_cho_phim = false;
+
+        if let Some(k1) = self.khuong_1.as_mut() {
+            k1.bind_mut().xoa_tat_ca_not();
+        }
+        if let Some(k2) = self.khuong_2.as_mut() {
+            k2.bind_mut().xoa_tat_ca_not();
+        }
+
+        let duong_dan_str = self.duong_dan_sheet.to_string();
+        godot_print!("Đang đọc file sheet từ: {}", duong_dan_str);
+        if let Some(bai_hat) = doc_file_json(&duong_dan_str) {
+            self.ten_bai_hat = bai_hat.ten_bai_hat;
+            self.tac_gia = bai_hat.tac_gia;
+            self.nguoi_tao_sheet = bai_hat.nguoi_tao_sheet;
+            self.loai_vach_nhip = bai_hat.loai_vach_nhip;
+            let vach_nhip_tmp = self.loai_vach_nhip.clone();
+            self.cat_nhat_nhip_label(&vach_nhip_tmp);
+            let bpm_hop_le = if bai_hat.bpm > 0.0 { bai_hat.bpm } else { 80.0 };
+            self.bpm = bpm_hop_le;
+            self.bpm_goc = bpm_hop_le;
             self.duong_dan_nhac = bai_hat.duong_dan_nhac;
             self.duong_dan_loi = bai_hat.duong_dan_loi;
             self.do_tre_nhac_ms = bai_hat.do_tre_nhac_ms;
@@ -295,7 +437,7 @@ impl QuanLySheet {
             self.thoi_gian_ket_thuc_luyen_tap = None;
 
             let chuoi_tg: String = phan_thoi_gian.to_string();
-            let dang_luyen_tap = !chuoi_tg.is_empty() || self.cho_phep_cho || self.dang_luyen_tap_mode;
+            let dang_luyen_tap: bool = !chuoi_tg.is_empty() || self.cho_phep_cho || self.dang_luyen_tap_mode;
             self.dang_luyen_tap_mode = dang_luyen_tap;
             let cho_hien_ten_khac: bool = self.hien_thi_ten_khac && self.dang_luyen_tap_mode;
 
@@ -438,10 +580,10 @@ impl QuanLySheet {
         format!("{} - {}", dau, cuoi)
     }
     pub fn cap_nhat_hien_thi_mien(&mut self, mien_1: i32, mien_2: i32) {
-        if let Some(mut label) = self.mien_k1_label.clone() {
+        if let Some(label) = self.mien_k1_label.as_mut() {
             label.set_text(&Self::chuyen_doi_ten_mien(mien_1));
         }
-        if let Some(mut label) = self.mien_k2_label.clone() {
+        if let Some(label) = self.mien_k2_label.as_mut() {
             label.set_text(&Self::chuyen_doi_ten_mien(mien_2));
         }
     }
@@ -501,22 +643,18 @@ impl IControl for QuanLySheet {
     }
 
     fn process(&mut self, delta: f64) {
-        if self.cho_phep_cho {
-            let mut phai_cho: bool = false;
-            let ds_not: Vec<Gd<NotNhac>> = self.get_danh_sach_not_trong_area();
-
-            for not_node in ds_not {
-                let not_bind = not_node.bind();
-                if !not_bind.get_da_duoc_danh() && not_node.get_position().x <= 117.0 {
-                    phai_cho = true;
-                    break;
-                }
-            }
-            self.da_dung = phai_cho;
-        }
-
+        // Tạm dừng từ Menu luôn được ưu tiên và không bị chế độ chờ ghi đè
         if self.da_dung {
             return;
+        }
+
+        if self.cho_phep_cho {
+            self.dang_cho_phim = self.co_not_dang_cho();
+            if self.dang_cho_phim {
+                return;
+            }
+        } else {
+            self.dang_cho_phim = false;
         }
 
         self.thoi_gian += delta as f32;
@@ -529,7 +667,7 @@ impl IControl for QuanLySheet {
         }
 
         if let Some(ket_thuc_da_dich) = self.thoi_gian_ket_thuc_luyen_tap {
-            if nhip_hien_tai > ket_thuc_da_dich + 1.5 {
+            if nhip_hien_tai > ket_thuc_da_dich + 1.5 && !self.da_ket_thuc {
                 self.da_ket_thuc = true;
                 self.base_mut().set_process(false);
                 self.base_mut().emit_signal("bai_hat_ket_thuc", &[]);

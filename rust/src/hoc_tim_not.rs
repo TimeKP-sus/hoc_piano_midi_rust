@@ -1,5 +1,5 @@
 use godot::builtin::{ Callable, Color, GString };
-use godot::classes::{ Button, Control, FileAccess, Label };
+use godot::classes::{ Button, Control, FileAccess, IControl, Label };
 use godot::global::godot_print;
 use godot::obj::{ Gd, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, ToGodot, godot_api } };
@@ -49,6 +49,9 @@ pub struct HocTimNot {
     so_lan_sai: i32,
 
     ban_phim_midi: Option<Gd<BanPhimMidi>>,
+    diem_label: Option<Gd<Label>>,
+    ghi_chu_label: Option<Gd<Label>>,
+    phien_bai: u64,
 }
 
 #[godot_api]
@@ -83,7 +86,7 @@ impl HocTimNot {
 
     // ================= TÍNH NĂNG TÔ MÀU GỢI Ý =================
     fn lay_mau_sac_cho_phim(so_phim: i32) -> Color {
-        let vi_tri_not = so_phim % 12;
+        let vi_tri_not = so_phim.rem_euclid(12);
         match vi_tri_not {
             0 => Color::from_rgba(1.0, 0.2, 0.2, 0.9), // C  - Đỏ
             1 => Color::from_rgba(1.0, 0.4, 0.4, 0.9), // C# - Đỏ nhạt
@@ -185,7 +188,7 @@ impl HocTimNot {
         if self.dang_o_bai_so < self.cac_ghi_chu.len() {
             noi_dung_ghi_chu = self.cac_ghi_chu[self.dang_o_bai_so].clone();
         }
-        if let Some(mut label) = self.base().try_get_node_as::<Label>("ghi_chu") {
+        if let Some(label) = self.ghi_chu_label.as_mut() {
             label.set_text(&noi_dung_ghi_chu);
         }
 
@@ -203,7 +206,7 @@ impl HocTimNot {
 
     #[func]
     pub fn cap_nhat_diem(&mut self) {
-        if let Some(mut label) = self.base().try_get_node_as::<Label>("diem") {
+        if let Some(label) = self.diem_label.as_mut() {
             label.set_text(&format!("{}", self.diem));
         }
     }
@@ -297,9 +300,12 @@ impl HocTimNot {
         self.phim_da_doan_dung.clear(); // Xóa trắng để chuẩn bị cho nốt/hợp âm tiếp theo
 
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
-            let self_clone = self.base_mut();
-            let callable = self_clone.callable("chuyen_bai");
-            if let Some(mut tree) = self_clone.get_tree() {
+            let phien = self.phien_bai as i64;
+            let callable = self
+                .base()
+                .callable("chuyen_bai_theo_phien")
+                .bindv(&godot::builtin::varray![phien]);
+            if let Some(mut tree) = self.base().get_tree() {
                 if let Some(mut timer) = tree.create_timer(1.0) {
                     timer.connect("timeout", &callable);
                 }
@@ -332,11 +338,14 @@ impl HocTimNot {
         let mut ket_qua = Vec::new();
         for id in danh_sach_id {
             let ten = chuyen_id_thanh_ten(id, false);
-            if !ten.is_empty() {
-                let len = ten.len();
-                let phan_chu = &ten[..len - 1];
-                let phan_so = &ten[len - 1..];
-                ket_qua.push(format!("{}[font_size=80]{}[/font_size]", phan_chu, phan_so));
+            if let Some((last_idx, last_ch)) = ten.char_indices().next_back() {
+                if last_idx > 0 && last_ch.is_ascii_digit() {
+                    let phan_chu = &ten[..last_idx];
+                    let phan_so = &ten[last_idx..];
+                    ket_qua.push(format!("{}[font_size=80]{}[/font_size]", phan_chu, phan_so));
+                } else {
+                    ket_qua.push(ten.to_string());
+                }
             }
         }
         GString::from(format!("[center]{}[/center]", ket_qua.join(" ")))
@@ -359,11 +368,15 @@ impl HocTimNot {
 
     #[func]
     pub fn khoi_dong_bai_hoc(&mut self) {
+        self.xoa_mau_tat_ca_muc_tieu();
+        self.phien_bai = self.phien_bai.wrapping_add(1);
         self.dang_o_bai_so = 0;
         self.diem = 0;
         self.so_lan_dung = 0;
         self.so_lan_sai = 0;
         self.ban_phim_midi = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano");
+        self.diem_label = self.base().try_get_node_as::<Label>("diem");
+        self.ghi_chu_label = self.base().try_get_node_as::<Label>("ghi_chu");
 
         let btn_thoat_opt = self
             .base()
@@ -421,10 +434,19 @@ impl HocTimNot {
     }
 
     #[func]
+    pub fn chuyen_bai_theo_phien(&mut self, phien: i64) {
+        if phien as u64 != self.phien_bai {
+            return;
+        }
+        self.chuyen_bai();
+    }
+
+    #[func]
     pub fn chuyen_bai(&mut self) {
         self.dang_o_bai_so += 1;
 
         if self.dang_o_bai_so >= self.cac_bai_tim.len() {
+            self.xoa_mau_tat_ca_muc_tieu();
             self.luu_ket_qua_tim_not();
             self.base_mut().emit_signal("xong_het_bai", &[]);
             return;
@@ -434,6 +456,14 @@ impl HocTimNot {
 
     #[func]
     pub fn thoat_choi_thu(&mut self) {
+        self.xoa_mau_tat_ca_muc_tieu();
         self.base_mut().queue_free();
+    }
+}
+
+#[godot_api]
+impl IControl for HocTimNot {
+    fn exit_tree(&mut self) {
+        self.xoa_mau_tat_ca_muc_tieu();
     }
 }

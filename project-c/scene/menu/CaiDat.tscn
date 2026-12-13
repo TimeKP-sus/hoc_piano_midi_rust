@@ -21,34 +21,182 @@ shadow_size = 10
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("1_font")
-font_size = 30
+font_size = 28
 font_color = Color(0.95, 0.98, 1, 1)
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.12, 0.46, 0.74, 0.95)
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.42, 0.68, 0.95)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 3
-border_color = Color(0.55, 0.86, 1, 0.9)
+border_color = Color(0.5, 0.82, 1, 0.9)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.15, 0.58, 0.35, 0.95)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.18, 0.54, 0.84, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 3
-border_color = Color(0.5, 0.95, 0.68, 1)
+border_color = Color(0.75, 0.93, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.3, 0.52, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.78, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16, 0.24, 0.32, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.35, 0.45, 0.55, 0.5)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.92, 1, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.56, 0.38, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.45, 0.95, 0.72, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green_hover"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16, 0.68, 0.46, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.7, 1, 0.85, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.42, 0.28, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.88, 0.65, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.68, 0.16, 0.19, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 0.55, 0.55, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red_hover"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.84, 0.22, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 0.78, 0.78, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5, 0.11, 0.14, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.45, 0.45, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -68,31 +216,17 @@ corner_radius_bottom_left = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_section"]
 font = ExtResource("1_font")
-font_size = 24
+font_size = 23
 font_color = Color(0.45, 0.88, 1, 1)
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbl"]
 font = ExtResource("1_font")
-font_size = 20
+font_size = 19
 font_color = Color(0.9, 0.96, 1, 1)
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.68, 0.16, 0.18, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(1, 0.55, 0.55, 0.95)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [node name="ManHinhCaiDat" type="ManHinhCaiDat" unique_id=1847291034]
 anchors_preset = 15
@@ -113,10 +247,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 [node name="ThanhTren" type="Panel" parent="." unique_id=1299544050]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.04
-anchor_top = 0.03
-anchor_right = 0.96
-anchor_bottom = 0.12
+anchor_left = 0.03
+anchor_top = 0.025
+anchor_right = 0.97
+anchor_bottom = 0.115
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="HBox" type="HBoxContainer" parent="ThanhTren" unique_id=2098067096]
@@ -124,67 +258,86 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_right = -24.0
+offset_left = 22.0
+offset_right = -22.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="TieuDe" type="Label" parent="ThanhTren/HBox" unique_id=1811726817]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "CAIDAT_TITLE"
 label_settings = SubResource("LabelSettings_title")
+vertical_alignment = 1
 
 [node name="MacDinh_Btn" type="Button" parent="ThanhTren/HBox" unique_id=804958549]
-custom_minimum_size = Vector2(160, 48)
-custom_maximum_size = Vector2(400, 70)
+custom_minimum_size = Vector2(145, 46)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Khôi phục toàn bộ cài đặt về giá trị mặc định"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_RESET"
 
 [node name="LuuCaiDat_Btn" type="Button" parent="ThanhTren/HBox" unique_id=601987941]
-custom_minimum_size = Vector2(190, 48)
-custom_maximum_size = Vector2(400, 70)
+custom_minimum_size = Vector2(175, 46)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Lưu và áp dụng cài đặt ngay lập tức (Ctrl+S)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_SAVE_APPLY"
 
 [node name="VeMenu_Btn" type="Button" parent="ThanhTren/HBox" unique_id=2061483790]
-custom_minimum_size = Vector2(140, 48)
-custom_maximum_size = Vector2(400, 70)
+custom_minimum_size = Vector2(135, 46)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Quay về Menu chính (Esc)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_BACK_MENU"
 
 [node name="KhungChinh" type="Panel" parent="." unique_id=1064608043]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.04
-anchor_top = 0.15
-anchor_right = 0.96
-anchor_bottom = 0.94
+anchor_left = 0.03
+anchor_top = 0.135
+anchor_right = 0.97
+anchor_bottom = 0.96
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="HBox" type="HBoxContainer" parent="KhungChinh" unique_id=1509831418]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.9
-offset_left = 28.0
-offset_top = 24.0
-offset_right = -28.0
-offset_bottom = -12.0
-theme_override_constants/separation = 24
+anchor_bottom = 0.91
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -8.0
+theme_override_constants/separation = 20
 
 [node name="CotChoiNhac" type="Panel" parent="KhungChinh/HBox" unique_id=63370184]
 layout_mode = 2
@@ -196,13 +349,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = -24.0
-offset_bottom = -20.0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 16
 
 [node name="TieuDeNhac" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1129172392]
 layout_mode = 2
@@ -211,10 +364,10 @@ label_settings = SubResource("LabelSettings_section")
 
 [node name="HangTocDo" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1278505941]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangTocDo" unique_id=490506509]
-custom_minimum_size = Vector2(210, 0)
+custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 text = "CAIDAT_DEFAULT_SPEED"
 label_settings = SubResource("LabelSettings_lbl")
@@ -223,13 +376,14 @@ label_settings = SubResource("LabelSettings_lbl")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 min_value = 0.25
 max_value = 2.5
 step = 0.05
 value = 1.0
 
 [node name="TocDo_Val" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangTocDo" unique_id=1268818746]
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "1.00x"
 label_settings = SubResource("LabelSettings_lbl")
@@ -237,10 +391,10 @@ horizontal_alignment = 2
 
 [node name="HangDoTre" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=119296980]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangDoTre" unique_id=580405273]
-custom_minimum_size = Vector2(210, 0)
+custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 text = "CAIDAT_KEY_DELAY"
 label_settings = SubResource("LabelSettings_lbl")
@@ -249,11 +403,12 @@ label_settings = SubResource("LabelSettings_lbl")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 min_value = -200.0
 max_value = 200.0
 
 [node name="DoTre_Val" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangDoTre" unique_id=235308301]
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "0 ms"
 label_settings = SubResource("LabelSettings_lbl")
@@ -261,10 +416,10 @@ horizontal_alignment = 2
 
 [node name="HangAmLuong" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1387316229]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLuong" unique_id=361418409]
-custom_minimum_size = Vector2(210, 0)
+custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 text = "CAIDAT_MASTER_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
@@ -273,10 +428,11 @@ label_settings = SubResource("LabelSettings_lbl")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 value = 100.0
 
 [node name="AmLuong_Val" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLuong" unique_id=1247916433]
-custom_minimum_size = Vector2(60, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "100%"
 label_settings = SubResource("LabelSettings_lbl")
@@ -284,10 +440,10 @@ horizontal_alignment = 2
 
 [node name="HangAmPiano" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1387316230]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmPiano" unique_id=361418410]
-custom_minimum_size = Vector2(210, 0)
+custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 text = "CAIDAT_PIANO_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
@@ -296,10 +452,11 @@ label_settings = SubResource("LabelSettings_lbl")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 value = 100.0
 
 [node name="AmPiano_Val" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmPiano" unique_id=1247916434]
-custom_minimum_size = Vector2(60, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "100%"
 label_settings = SubResource("LabelSettings_lbl")
@@ -307,10 +464,10 @@ horizontal_alignment = 2
 
 [node name="HangAmNhac" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1387316231]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmNhac" unique_id=361418411]
-custom_minimum_size = Vector2(210, 0)
+custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 text = "CAIDAT_MUSIC_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
@@ -319,10 +476,11 @@ label_settings = SubResource("LabelSettings_lbl")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 value = 100.0
 
 [node name="AmNhac_Val" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmNhac" unique_id=1247916435]
-custom_minimum_size = Vector2(60, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "100%"
 label_settings = SubResource("LabelSettings_lbl")
@@ -330,10 +488,10 @@ horizontal_alignment = 2
 
 [node name="HangAmLoi" type="HBoxContainer" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=1387316232]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLoi" unique_id=361418412]
-custom_minimum_size = Vector2(210, 0)
+custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 text = "CAIDAT_VOCAL_VOLUME"
 label_settings = SubResource("LabelSettings_lbl")
@@ -342,10 +500,11 @@ label_settings = SubResource("LabelSettings_lbl")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 value = 100.0
 
 [node name="AmLoi_Val" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox/HangAmLoi" unique_id=1247916436]
-custom_minimum_size = Vector2(60, 0)
+custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 text = "100%"
 label_settings = SubResource("LabelSettings_lbl")
@@ -353,16 +512,24 @@ horizontal_alignment = 2
 
 [node name="GhiChuDoTre" type="Label" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=2261701]
 layout_mode = 2
+size_flags_vertical = 3
 text = "CAIDAT_DELAY_HINT"
 label_settings = SubResource("LabelSettings_lbl")
 autowrap_mode = 2
 
 [node name="GanPhimMidi_Btn" type="Button" parent="KhungChinh/HBox/CotChoiNhac/VBox" unique_id=2046285425]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
+tooltip_text = "Tùy chỉnh phím bàn phím máy tính tương ứng với các phím piano"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_BIND_KEYS"
 
 [node name="CotDoHoa" type="Panel" parent="KhungChinh/HBox" unique_id=801978375]
@@ -375,13 +542,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = -24.0
-offset_bottom = -20.0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 16
 
 [node name="TieuDeDoHoa" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=921699913]
 layout_mode = 2
@@ -390,20 +557,26 @@ label_settings = SubResource("LabelSettings_section")
 
 [node name="ToanManHinh_Check" type="CheckButton" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1689744172]
 layout_mode = 2
+tooltip_text = "Bật/Tắt chế độ toàn màn hình"
+mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_FULLSCREEN"
 
 [node name="VSync_Check" type="CheckButton" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1741654831]
 layout_mode = 2
+tooltip_text = "Đồng bộ khung hình với tần số quét màn hình"
+mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 button_pressed = true
 text = "CAIDAT_VSYNC"
 
 [node name="HangPhanGiai" type="HBoxContainer" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1031548556]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox/HangPhanGiai" unique_id=2067153680]
 layout_mode = 2
@@ -412,8 +585,17 @@ text = "CAIDAT_RESOLUTION"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="DoPhanGiai_Option" type="OptionButton" parent="KhungChinh/HBox/CotDoHoa/VBox/HangPhanGiai" unique_id=371385277]
-custom_minimum_size = Vector2(220, 44)
+custom_minimum_size = Vector2(210, 44)
 layout_mode = 2
+tooltip_text = "Chọn độ phân giải cửa sổ khi tắt toàn màn hình"
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 selected = 2
 item_count = 4
 popup/item_0/text = "CAIDAT_RES_720"
@@ -427,7 +609,7 @@ popup/item_3/id = 3
 
 [node name="HangFps" type="HBoxContainer" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1151060671]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox/HangFps" unique_id=1402685197]
 layout_mode = 2
@@ -436,8 +618,17 @@ text = "CAIDAT_FPS_LIMIT"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="GioiHanFps_Option" type="OptionButton" parent="KhungChinh/HBox/CotDoHoa/VBox/HangFps" unique_id=1347302626]
-custom_minimum_size = Vector2(220, 44)
+custom_minimum_size = Vector2(210, 44)
 layout_mode = 2
+tooltip_text = "Chọn giới hạn tốc độ khung hình tối đa"
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 selected = 1
 item_count = 6
 popup/item_0/text = "CAIDAT_FPS_UNLIMITED"
@@ -455,13 +646,16 @@ popup/item_5/id = 5
 
 [node name="HienThiFps_Check" type="CheckButton" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1369738850]
 layout_mode = 2
+tooltip_text = "Hiện bộ đếm FPS khi chơi"
+mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_SHOW_FPS"
 
 [node name="HangNgonNgu" type="HBoxContainer" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=1151060679]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Nhan" type="Label" parent="KhungChinh/HBox/CotDoHoa/VBox/HangNgonNgu" unique_id=1402685199]
 layout_mode = 2
@@ -470,8 +664,17 @@ text = "CAIDAT_LANGUAGE"
 label_settings = SubResource("LabelSettings_lbl")
 
 [node name="NgonNgu_Option" type="OptionButton" parent="KhungChinh/HBox/CotDoHoa/VBox/HangNgonNgu" unique_id=1347302629]
-custom_minimum_size = Vector2(220, 44)
+custom_minimum_size = Vector2(210, 44)
 layout_mode = 2
+tooltip_text = "Chọn ngôn ngữ hiển thị (Tiếng Việt / English)"
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 selected = 0
 item_count = 2
 popup/item_0/text = "CAIDAT_LANGUAGE_VI"
@@ -493,33 +696,41 @@ text = "CAIDAT_USER_DATA_TITLE"
 label_settings = SubResource("LabelSettings_section")
 
 [node name="XoaLichSu_Btn" type="Button" parent="KhungChinh/HBox/CotDoHoa/VBox" unique_id=535988443]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
+tooltip_text = "Xóa vĩnh viễn toàn bộ điểm số và lịch sử học tập (có hộp thoại xác nhận)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.96, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_red_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_DELETE_HISTORY"
 
 [node name="TrangThai_Label" type="Label" parent="KhungChinh" unique_id=957117344]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.91
+anchor_top = 0.915
 anchor_right = 1.0
 anchor_bottom = 0.99
-offset_left = 30.0
-offset_right = -30.0
+offset_left = 24.0
+offset_right = -24.0
 text = "CAIDAT_CONFIG_PATH"
 label_settings = SubResource("LabelSettings_lbl")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="PanelGanPhim" type="Panel" parent="." unique_id=1288734831]
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.2
-anchor_top = 0.1
-anchor_right = 0.8
-anchor_bottom = 0.9
+anchor_left = 0.18
+anchor_top = 0.08
+anchor_right = 0.82
+anchor_bottom = 0.92
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="PanelGanPhim" unique_id=1184850062]
@@ -543,8 +754,11 @@ horizontal_alignment = 1
 
 [node name="BatBanPhim_Check" type="CheckButton" parent="PanelGanPhim/VBox" unique_id=1792890841]
 layout_mode = 2
+tooltip_text = "Cho phép chơi piano bằng bàn phím máy tính"
+mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 button_pressed = true
 text = "CAIDAT_ALLOW_KEYBOARD"
 
@@ -552,6 +766,7 @@ text = "CAIDAT_ALLOW_KEYBOARD"
 layout_mode = 2
 text = "CAIDAT_KEYBOARD_BINDING_HINT"
 label_settings = SubResource("LabelSettings_lbl")
+autowrap_mode = 2
 
 [node name="Scroll" type="ScrollContainer" parent="PanelGanPhim/VBox" unique_id=1879614530]
 layout_mode = 2
@@ -565,31 +780,52 @@ theme_override_constants/separation = 8
 
 [node name="HangNut" type="HBoxContainer" parent="PanelGanPhim/VBox" unique_id=1963432115]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 alignment = 2
 
 [node name="MacDinhPhim_Btn" type="Button" parent="PanelGanPhim/VBox/HangNut" unique_id=1772688977]
-custom_minimum_size = Vector2(180, 44)
+custom_minimum_size = Vector2(165, 44)
 layout_mode = 2
+tooltip_text = "Khôi phục bộ phím piano mặc định"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_DEFAULT_KEYS"
 
 [node name="XoaHetPhim_Btn" type="Button" parent="PanelGanPhim/VBox/HangNut" unique_id=1295414582]
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
+tooltip_text = "Xóa tất cả phím đã gán"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.96, 1)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_red_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_red_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_CLEAR_KEYS"
 
 [node name="DongPanelPhim_Btn" type="Button" parent="PanelGanPhim/VBox/HangNut" unique_id=1750822936]
-custom_minimum_size = Vector2(140, 44)
+custom_minimum_size = Vector2(135, 44)
 layout_mode = 2
+tooltip_text = "Đóng bảng gán phím (Esc)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "CAIDAT_DONE"
 
 [node name="HopThoaiXoaLichSu" type="ConfirmationDialog" parent="." unique_id=1669665262]

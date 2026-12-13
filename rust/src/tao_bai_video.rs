@@ -8,12 +8,14 @@ use godot::{
         DirAccess,
         FileDialog,
         IControl,
+        InputEvent,
+        InputEventKey,
         ItemList,
         LineEdit,
         ProjectSettings,
         SpinBox,
         TranslationServer,
-    }, global::{ Error, godot_print }, meta::ToGodot, obj::{ Base, WithBaseField }, prelude::{ GodotClass, godot_api },
+    }, global::{ Error, Key, godot_print }, meta::ToGodot, obj::{ Base, Gd, WithBaseField }, prelude::{ GodotClass, godot_api },
 };
 
 use crate::{
@@ -209,8 +211,15 @@ impl TaoVideo {
     // ==================== THÊM / SỬA / XÓA MỐC THỜI GIAN ====================
     #[func]
     pub fn them_hoac_sua_moc(&mut self, thoi_gian: i32, tieu_de: GString) {
+        let thoi_gian = thoi_gian.max(0);
         let td = tieu_de.to_string().trim().to_string();
         if td.is_empty() {
+            self.hien_thong_bao(
+                &TranslationServer::singleton()
+                    .translate("TAOVIDEO_MARKER_TITLE_REQUIRED")
+                    .to_string(),
+                "canh_bao",
+            );
             return;
         }
 
@@ -392,14 +401,34 @@ impl TaoVideo {
         let thu_muc_video_goc = format!("{}bai_hoc/video", lay_duong_dan_goc());
         let thu_muc_video_abs = ps
             .globalize_path(&GString::from(&thu_muc_video_goc))
-            .to_string();
+            .to_string()
+            .replace('\\', "/");
         let _ = DirAccess::make_dir_recursive_absolute(&GString::from(&thu_muc_video_abs));
 
-        if duong_dan_goc.starts_with("bai_hoc/video/")
-            || duong_dan_goc.starts_with("res://bai_hoc/video/")
+        let duong_dan_goc_norm = duong_dan_goc.replace('\\', "/");
+        if duong_dan_goc_norm.starts_with("bai_hoc/video/")
+            || duong_dan_goc_norm.starts_with("res://bai_hoc/video/")
         {
-            let duong_dan_chuan = duong_dan_goc.trim_start_matches("res://");
+            let duong_dan_chuan = duong_dan_goc_norm.trim_start_matches("res://");
             return self.thuc_hien_luu_json(path, GString::from(duong_dan_chuan));
+        }
+
+        // Kiểm tra nếu đường dẫn tuyệt đối đã nằm sẵn trong thư mục `bai_hoc/video/` -> Tránh nhân bản file
+        let nguon_abs_str = ps
+            .globalize_path(&GString::from(&duong_dan_goc_norm))
+            .to_string()
+            .replace('\\', "/");
+        let thu_muc_prefix = format!("{}/", thu_muc_video_abs.trim_end_matches('/'));
+        if nguon_abs_str
+            .to_lowercase()
+            .starts_with(&thu_muc_prefix.to_lowercase())
+        {
+            let phan_tuong_doi = &nguon_abs_str[thu_muc_prefix.len()..];
+            if !phan_tuong_doi.is_empty() {
+                let duong_dan_chuan = format!("bai_hoc/video/{}", phan_tuong_doi);
+                self.set_duong_dan_video(GString::from(&duong_dan_chuan));
+                return self.thuc_hien_luu_json(path, GString::from(&duong_dan_chuan));
+            }
         }
 
         self.hien_thong_bao(
@@ -615,6 +644,7 @@ impl IControl for TaoVideo {
     }
 
     fn ready(&mut self) {
+        self.base_mut().set_process_input(true);
         let obj = self.to_gd();
         if let Some(mut b) = self.base_mut().try_get_node_as::<Button>("ThanhTren/HBox/MoJson_Btn") {
             b.connect("pressed", &Callable::from_object_method(&obj, "_mo_popup_mo"));
@@ -675,6 +705,52 @@ impl IControl for TaoVideo {
                 "files_dropped",
                 &Callable::from_object_method(&obj, "khi_keo_tha_file")
             );
+        }
+    }
+
+    fn input(&mut self, event: Gd<InputEvent>) {
+        let Ok(key_event) = event.try_cast::<InputEventKey>() else {
+            return;
+        };
+        if !key_event.is_pressed() || key_event.is_echo() {
+            return;
+        }
+        for path in ["HopThoaiChonVideo", "HopThoaiLuuJson", "HopThoaiMoJson"] {
+            if let Some(d) = self.base().try_get_node_as::<FileDialog>(path) {
+                if d.is_visible() {
+                    return;
+                }
+            }
+        }
+        let key = key_event.get_keycode();
+        let ctrl = key_event.is_ctrl_pressed();
+        if let Some(mut vp) = self.base().get_viewport() {
+            if let Some(mut focus) = vp.gui_get_focus_owner() {
+                if focus.is_class("LineEdit") || focus.is_class("TextEdit") || focus.is_class("SpinBox") {
+                    if key == Key::ESCAPE {
+                        focus.release_focus();
+                        vp.set_input_as_handled();
+                    }
+                    return;
+                }
+            }
+        }
+        let mut handled = true;
+        if ctrl {
+            match key {
+                Key::S => self._mo_popup_luu(),
+                Key::O => self._mo_popup_mo(),
+                _ => handled = false,
+            }
+        } else if key == Key::DELETE {
+            self._khi_bam_xoa_moc();
+        } else {
+            handled = false;
+        }
+        if handled {
+            if let Some(mut vp) = self.base().get_viewport() {
+                vp.set_input_as_handled();
+            }
         }
     }
 }

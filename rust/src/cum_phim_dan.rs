@@ -105,6 +105,13 @@ impl CumPhimDan {
     }
 
     #[func]
+    pub fn dung_to_tat_ca_phim(&mut self) {
+        for so_phim in 1..=12 {
+            self.dat_mau_phim(so_phim, Self::mau_mac_dinh(so_phim));
+        }
+    }
+
+    #[func]
     pub fn bam_phim_thu(&mut self, so_phim: i32) {
         // Màu xanh dương rõ nét khi bấm (không bị mờ)
         self.dat_mau_phim(so_phim, Color::from_rgba(0.2, 0.55, 1.0, 1.0));
