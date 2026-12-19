@@ -1,0 +1,26 @@
+{
+  "ten_bai_hoc": "Bài 1: Làm quen mẫu rải B - E - G của Moonlight Sonata",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "35 40 43",
+    "36 40 45",
+    "35 39 42",
+    "35 40 47",
+    "28 26 24 23 28"
+  ],
+  "cac_ghi_chu": [
+    "Mẫu rải chủ đạo tay phải B3, E4 và G4: bấm B3 bằng ngón 1, E4 bằng ngón 2 và G4 bằng ngón 4.",
+    "Mẫu rải chuyển lên C4, E4 và A4: nhích ngón 1 sang C4, giữ ngón 2 ở E4 và vươn ngón 5 lên A4.",
+    "Mẫu rải hợp âm Si trưởng có hai phím đen: bấm B3 bằng ngón 1, D#4 bằng ngón 2 và F#4 bằng ngón 3.",
+    "Mẫu rải có giai điệu B4 ở trên cùng: bấm B3 ngón 1, E4 ngón 2 rồi chạm nhẹ B4 bằng ngón út số 5.",
+    "Chuỗi nốt trầm đi xuống của tay trái: đặt cố định từ B2 đến E3 rồi bấm E3 ngón 2, D3 ngón 3, C3 ngón 4, B2 ngón 5 và quay về E3 ngón 2."
+  ],
+  "cac_mau_not": [
+    "p1 p2 p4",
+    "p1 p2 p5",
+    "p1 p2 p3",
+    "p1 p2 p5",
+    "t2 t3 t4 t5 t2"
+  ],
+  "hien_thi_ban_tay": true
+}

@@ -125,9 +125,16 @@ corner_radius_bottom_left = 24
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_size = 20
 
+[sub_resource type="LabelSettings" id="LabelSettings_ten_tong_ket"]
+font = ExtResource("5_0tk1u")
+font_size = 36
+font_color = Color(1, 0.92, 0.45, 1)
+outline_size = 8
+outline_color = Color(0.02, 0.1, 0.2, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_fkudg"]
 font = ExtResource("5_0tk1u")
-font_size = 40
+font_size = 38
 font_color = Color(1, 0.92, 0.45, 1)
 outline_size = 8
 outline_color = Color(0.02, 0.1, 0.2, 1)
@@ -359,158 +366,181 @@ text = "HOCNGHE_LISTEN_AGAIN"
 [node name="nen_tong_ket" type="Panel" parent="." unique_id=70579161]
 visible = false
 z_index = 45
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1082.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_f281m")
 
 [node name="tong_ket_nghe_sheet" type="Panel" parent="nen_tong_ket" unique_id=803424492]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.08
-anchor_top = 0.16
+anchor_top = 0.12
 anchor_right = 0.92
-anchor_bottom = 0.84
+anchor_bottom = 0.88
 theme_override_styles/panel = SubResource("StyleBoxFlat_3gx5h")
 script = ExtResource("4_xripp")
 
 [node name="ten" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=380802008]
-layout_mode = 0
-anchor_left = 0.04960317
-anchor_top = 0.031097105
-anchor_right = 0.94642854
-anchor_bottom = 0.20098947
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.04
+anchor_right = 0.95
+anchor_bottom = 0.21
 text = "HOCNGHE_LESSON_NAME"
-label_settings = SubResource("LabelSettings_fkudg")
+label_settings = SubResource("LabelSettings_ten_tong_ket")
+horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="nguoi_tao" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=973343118]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 148.0
-offset_right = 560.0
-offset_bottom = 204.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.24
+anchor_right = 0.56
+anchor_bottom = 0.31
 text = "HOCNGHE_CREATOR"
 label_settings = SubResource("LabelSettings_wryo6")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="diem_cu" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=4601031]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 232.88
-offset_right = 642.4
-offset_bottom = 292.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.34
+anchor_right = 0.56
+anchor_bottom = 0.42
 text = "HOCNGHE_PREVIOUS_SCORE"
 label_settings = SubResource("LabelSettings_7d2hr")
 vertical_alignment = 1
 
 [node name="diem" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=1930081769]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 302.88
-offset_right = 642.4
-offset_bottom = 367.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.43
+anchor_right = 0.58
+anchor_bottom = 0.53
 text = "HOCNGHE_TOTAL_SCORE"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="so_lan_dung" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=194042730]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 392.88
-offset_right = 562.4
-offset_bottom = 444.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.56
+anchor_right = 0.56
+anchor_bottom = 0.635
 text = "HOCNGHE_CORRECT_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="so_lan_sai" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=272656263]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 442.88
-offset_right = 562.4
-offset_bottom = 494.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.64
+anchor_right = 0.56
+anchor_bottom = 0.715
 text = "HOCNGHE_INCORRECT_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="so_lan_nghe_lai" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=1480239772]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 492.88
-offset_right = 562.4
-offset_bottom = 544.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.72
+anchor_right = 0.56
+anchor_bottom = 0.795
 text = "HOCNGHE_LISTEN_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="so_lan_doan" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=427437480]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 542.88
-offset_right = 562.4
-offset_bottom = 594.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.8
+anchor_right = 0.56
+anchor_bottom = 0.875
 text = "HOCNGHE_GUESS_COUNT"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="2" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=1275216203]
-layout_mode = 0
-offset_left = 1120.4
-offset_top = 176.88
-offset_right = 1500.4
-offset_bottom = 241.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.24
+anchor_right = 0.94
+anchor_bottom = 0.33
 text = "HOCNGHE_RANK"
 label_settings = SubResource("LabelSettings_fkudg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="danh_gia" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=543092222]
-layout_mode = 0
-offset_left = 1120.4
-offset_top = 190.88
-offset_right = 1500.4
-offset_bottom = 500.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.32
+anchor_right = 0.94
+anchor_bottom = 0.68
 text = "A"
 label_settings = SubResource("LabelSettings_mffsp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="do_chinh_xac" type="Label" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=1702513532]
-layout_mode = 0
-offset_left = 1060.0
-offset_top = 450.0
-offset_right = 1580.0
-offset_bottom = 510.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.58
+anchor_top = 0.68
+anchor_right = 0.96
+anchor_bottom = 0.77
 text = "HOCNGHE_COMPLETION"
 label_settings = SubResource("LabelSettings_78yj5")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ve_ds" type="Button" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=1582063370]
-layout_mode = 0
-offset_left = 1060.0
-offset_top = 610.0
-offset_right = 1295.0
-offset_bottom = 672.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.81
+anchor_right = 0.76
+anchor_bottom = 0.91
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("5_0tk1u")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_nghe_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_nghe_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_nghe_hover")
 text = "HOCNGHE_BACK_LIST"
 
 [node name="choi_lai" type="Button" parent="nen_tong_ket/tong_ket_nghe_sheet" unique_id=2136608503]
-layout_mode = 0
-offset_left = 1320.0
-offset_top = 610.0
-offset_right = 1555.0
-offset_bottom = 672.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78
+anchor_top = 0.81
+anchor_right = 0.94
+anchor_bottom = 0.91
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("5_0tk1u")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green")

@@ -1,0 +1,614 @@
+[gd_scene format=3 uid="uid://cgy0rudhc6u3y"]
+
+[ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
+[ext_resource type="Texture2D" uid="uid://sakaknsdb82k" path="res://asset/ban_tay/t1.png" id="2_t1"]
+[ext_resource type="Texture2D" uid="uid://r0phwh8sa7ns" path="res://asset/ban_tay/t2.png" id="3_t2"]
+[ext_resource type="Texture2D" uid="uid://chks5fk01c0x1" path="res://asset/ban_tay/t3.png" id="4_t3"]
+[ext_resource type="Texture2D" uid="uid://p0dqffa4qgno" path="res://asset/ban_tay/t4.png" id="5_t4"]
+[ext_resource type="Texture2D" uid="uid://cqsuuelg4qnv" path="res://asset/ban_tay/t5.png" id="6_t5"]
+[ext_resource type="Texture2D" uid="uid://yhg3v8bctokr" path="res://asset/ban_tay/p1.png" id="7_p1"]
+[ext_resource type="Texture2D" uid="uid://dd52eqtm2omp5" path="res://asset/ban_tay/p2.png" id="8_p2"]
+[ext_resource type="Texture2D" uid="uid://b5fnsqhjtu510" path="res://asset/ban_tay/p3.png" id="9_p3"]
+[ext_resource type="Texture2D" uid="uid://du1rwh4a1qxsj" path="res://asset/ban_tay/p4.png" id="10_p4"]
+[ext_resource type="Texture2D" uid="uid://bmfh7e27qhjw" path="res://asset/ban_tay/p5.png" id="11_p5"]
+[ext_resource type="Texture2D" uid="uid://b2bjkhab5umfr" path="res://asset/ban_tay/trai_mau.png" id="12_trai_mau"]
+[ext_resource type="Texture2D" uid="uid://cp6swg616lnmc" path="res://asset/ban_tay/phai_mau.png" id="13_phai_mau"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khung_tay"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.04, 0.17, 0.3, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.74, 0.98, 0.78)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.04, 0.1, 0.45)
+shadow_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_so_panel"]
+font = ExtResource("1_font")
+font_size = 13
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nhan_tay"]
+font = ExtResource("1_font")
+font_size = 11
+font_color = Color(0.78, 0.92, 1, 0.95)
+outline_size = 3
+outline_color = Color(0.02, 0.08, 0.16, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_so_ngon"]
+font = ExtResource("1_font")
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.7)
+
+[node name="BanTay" type="BanTay" unique_id=1382174152]
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelBanTayTren" type="PanelContainer" parent="." unique_id=1382174301]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.54
+anchor_top = 0.01
+anchor_right = 0.785
+anchor_bottom = 0.165
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_khung_tay")
+
+[node name="HBox" type="HBoxContainer" parent="PanelBanTayTren" unique_id=1382174302]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TayTrai" type="VBoxContainer" parent="PanelBanTayTren/HBox" unique_id=1382174303]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="KhungTay" type="AspectRatioContainer" parent="PanelBanTayTren/HBox/TayTrai" unique_id=1382174304]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+ratio = 0.7686
+
+[node name="LopTay" type="Control" parent="PanelBanTayTren/HBox/TayTrai/KhungTay" unique_id=1382174305]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Nen" type="TextureRect" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay" unique_id=1382174306]
+modulate = Color(0.55, 0.65, 0.78, 0.55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_trai_mau")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ngon5" type="TextureRect" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay" unique_id=1382174307]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0274
+anchor_top = 0.2141
+anchor_right = 0.1841
+anchor_bottom = 0.5277
+offset_top = -1.6304016
+mouse_filter = 2
+texture = ExtResource("6_t5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay/Ngon5" unique_id=1382174308]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "5"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon4" type="TextureRect" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay" unique_id=1382174309]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.209
+anchor_top = 0.109
+anchor_right = 0.3632
+anchor_bottom = 0.478
+mouse_filter = 2
+texture = ExtResource("5_t4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay/Ngon4" unique_id=1382174310]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "4"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon3" type="TextureRect" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay" unique_id=1382174311]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3881
+anchor_top = 0.0153
+anchor_right = 0.5473
+anchor_bottom = 0.4799
+offset_top = -1.0032005
+mouse_filter = 2
+texture = ExtResource("4_t3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay/Ngon3" unique_id=1382174312]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "3"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon2" type="TextureRect" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay" unique_id=1382174313]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5473
+anchor_top = 0.0899
+anchor_right = 0.7015
+anchor_bottom = 0.5029
+offset_right = 2.3982391
+offset_bottom = 2.7823944
+mouse_filter = 2
+texture = ExtResource("3_t2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay/Ngon2" unique_id=1382174314]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "2"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon1" type="TextureRect" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay" unique_id=1382174315]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6667
+anchor_top = 0.566
+anchor_right = 1.0
+anchor_bottom = 0.8031
+offset_top = 2.6959991
+offset_right = 2.3607635
+offset_bottom = 2.5535965
+mouse_filter = 2
+texture = ExtResource("2_t1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayTrai/KhungTay/LopTay/Ngon1" unique_id=1382174316]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.05
+anchor_right = 0.98
+anchor_bottom = 0.65
+text = "1"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NhanTay" type="Label" parent="PanelBanTayTren/HBox/TayTrai" unique_id=1382174317]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_nhan_tay")
+horizontal_alignment = 1
+
+[node name="TayPhai" type="VBoxContainer" parent="PanelBanTayTren/HBox" unique_id=1382174318]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="KhungTay" type="AspectRatioContainer" parent="PanelBanTayTren/HBox/TayPhai" unique_id=1382174319]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+ratio = 0.7686
+
+[node name="LopTay" type="Control" parent="PanelBanTayTren/HBox/TayPhai/KhungTay" unique_id=1382174320]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Nen" type="TextureRect" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay" unique_id=1382174321]
+modulate = Color(0.55, 0.65, 0.78, 0.55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_phai_mau")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ngon1" type="TextureRect" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay" unique_id=1382174322]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5507
+anchor_right = 0.3333
+anchor_bottom = 0.7878
+offset_left = -2.9608154
+offset_top = 4.899193
+offset_right = 0.150074
+offset_bottom = 3.7567978
+mouse_filter = 2
+texture = ExtResource("7_p1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay/Ngon1" unique_id=1382174323]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.05
+anchor_right = 0.65
+anchor_bottom = 0.65
+text = "1"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon2" type="TextureRect" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay" unique_id=1382174324]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2861
+anchor_top = 0.1205
+anchor_right = 0.4403
+anchor_bottom = 0.5335
+offset_left = -0.6258545
+offset_top = -3.1520004
+mouse_filter = 2
+texture = ExtResource("8_p2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay/Ngon2" unique_id=1382174325]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "2"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon3" type="TextureRect" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay" unique_id=1382174326]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4652
+anchor_top = 0.0153
+anchor_right = 0.6244
+anchor_bottom = 0.4799
+mouse_filter = 2
+texture = ExtResource("9_p3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay/Ngon3" unique_id=1382174327]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "3"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon4" type="TextureRect" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay" unique_id=1382174328]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6418
+anchor_top = 0.1071
+anchor_right = 0.796
+anchor_bottom = 0.4761
+mouse_filter = 2
+texture = ExtResource("10_p4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay/Ngon4" unique_id=1382174329]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "4"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ngon5" type="TextureRect" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay" unique_id=1382174330]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8308
+anchor_top = 0.1912
+anchor_right = 0.9876
+anchor_bottom = 0.5048
+mouse_filter = 2
+texture = ExtResource("11_p5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="PanelBanTayTren/HBox/TayPhai/KhungTay/LopTay/Ngon5" unique_id=1382174331]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.55
+text = "5"
+label_settings = SubResource("LabelSettings_so_panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NhanTay" type="Label" parent="PanelBanTayTren/HBox/TayPhai" unique_id=1382174332]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_nhan_tay")
+horizontal_alignment = 1
+
+[node name="T1" type="TextureRect" parent="." unique_id=1382174201]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 41.0
+mouse_filter = 2
+texture = ExtResource("2_t1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="T1" unique_id=1382174202]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45
+anchor_top = 0.04
+anchor_right = 0.98
+anchor_bottom = 0.58
+text = "1"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T2" type="TextureRect" parent="." unique_id=1382174203]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("3_t2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="T2" unique_id=1382174204]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.34
+text = "2"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T3" type="TextureRect" parent="." unique_id=1382174205]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 106.0
+mouse_filter = 2
+texture = ExtResource("4_t3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="T3" unique_id=1382174206]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.32
+text = "3"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T4" type="TextureRect" parent="." unique_id=1382174207]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 87.0
+mouse_filter = 2
+texture = ExtResource("5_t4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="T4" unique_id=1382174208]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.36
+text = "4"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T5" type="TextureRect" parent="." unique_id=1382174209]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 73.0
+mouse_filter = 2
+texture = ExtResource("6_t5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="T5" unique_id=1382174210]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.4
+text = "5"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1" type="TextureRect" parent="." unique_id=1382174211]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 41.0
+mouse_filter = 2
+texture = ExtResource("7_p1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="P1" unique_id=1382174212]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.04
+anchor_right = 0.55
+anchor_bottom = 0.58
+text = "1"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P2" type="TextureRect" parent="." unique_id=1382174213]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("8_p2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="P2" unique_id=1382174214]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.34
+text = "2"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P3" type="TextureRect" parent="." unique_id=1382174215]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 106.0
+mouse_filter = 2
+texture = ExtResource("9_p3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="P3" unique_id=1382174216]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.32
+text = "3"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P4" type="TextureRect" parent="." unique_id=1382174217]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 87.0
+mouse_filter = 2
+texture = ExtResource("10_p4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="P4" unique_id=1382174218]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.36
+text = "4"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P5" type="TextureRect" parent="." unique_id=1382174219]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 73.0
+mouse_filter = 2
+texture = ExtResource("11_p5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="So" type="Label" parent="P5" unique_id=1382174220]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02
+anchor_right = 1.0
+anchor_bottom = 0.4
+text = "5"
+label_settings = SubResource("LabelSettings_so_ngon")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -96,7 +96,7 @@ fn thu_thap_thong_tin_cac_chuong() -> Vec<ThongTinChuong> {
     let mut ket_qua = Vec::with_capacity(cac_chuong.len());
 
     for (ten_file, chuong) in cac_chuong {
-        let tong_bai = chuong.bai_hoc.len() as i32;
+        let tong_bai: i32 = chuong.bai_hoc.len() as i32;
         let mut so_bai_hoan_thanh: i32 = 0;
         let mut so_choi_sheet: i32 = 0;
         let mut so_luyen_tap: i32 = 0;

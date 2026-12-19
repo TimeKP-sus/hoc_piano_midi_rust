@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://0gn6uhig7bu0" path="res://scene/button/button_1.tscn" id="8_btn1"]
 [ext_resource type="Script" uid="uid://cc3htkv3exfwd" path="res://gd/fps.gd" id="9_fps"]
 [ext_resource type="PackedScene" uid="uid://mre47t220lg4" path="res://scene/menu/DanhSachBaiHoc.tscn" id="10_aporw"]
+[ext_resource type="PackedScene" uid="uid://cgy0rudhc6u3y" path="res://scene/BanTay.tscn" id="11_bantay"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khung_chinh"]
 bg_color = Color(0.04, 0.18, 0.32, 0.76)
@@ -80,9 +81,9 @@ corner_radius_bottom_left = 24
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_size = 20
 
-[sub_resource type="LabelSettings" id="LabelSettings_usfia"]
+[sub_resource type="LabelSettings" id="LabelSettings_ten_tong_ket"]
 font = ExtResource("3_aoeh1")
-font_size = 48
+font_size = 36
 font_color = Color(1, 0.92, 0.45, 1)
 outline_size = 8
 outline_color = Color(0.02, 0.1, 0.2, 1)
@@ -100,6 +101,13 @@ font_size = 30
 font_color = Color(0.75, 0.88, 0.98, 1)
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_usfia"]
+font = ExtResource("3_aoeh1")
+font_size = 38
+font_color = Color(1, 0.92, 0.45, 1)
+outline_size = 8
+outline_color = Color(0.02, 0.1, 0.2, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_1i2qx"]
 
@@ -236,6 +244,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="HocTimNot" type="HocTimNot" unique_id=284459642]
 cho_phep_to_mau_goi_y = true
+cho_phep_huong_dan_dat_tay = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -260,6 +269,14 @@ metadata/_edit_use_anchors_ = true
 
 [node name="MIDI" parent="." unique_id=1744579116 instance=ExtResource("1_k1v3p")]
 layout_mode = 1
+
+[node name="BanTay" parent="." unique_id=1744579117 instance=ExtResource("11_bantay")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ten_bai_hoc" type="Label" parent="." unique_id=510291742]
 layout_mode = 0
@@ -316,148 +333,170 @@ metadata/_edit_use_anchors_ = true
 [node name="nen_tong_ket" type="Panel" parent="." unique_id=734721359]
 visible = false
 z_index = 45
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1082.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k5650")
 
 [node name="tong_ket_tim_not" type="Panel" parent="nen_tong_ket" unique_id=1041614773]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.08
-anchor_top = 0.16
+anchor_top = 0.12
 anchor_right = 0.92
-anchor_bottom = 0.84
+anchor_bottom = 0.88
 theme_override_styles/panel = SubResource("StyleBoxFlat_ew5n2")
 script = ExtResource("3_tpj3j")
 
 [node name="ten" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=1771691400]
-layout_mode = 0
-anchor_left = 0.04960317
-anchor_top = 0.05012505
-anchor_right = 0.94642854
-anchor_bottom = 0.22137655
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.04
+anchor_right = 0.95
+anchor_bottom = 0.21
 text = "HOCTIM_LESSON_NAME"
-label_settings = SubResource("LabelSettings_usfia")
+label_settings = SubResource("LabelSettings_ten_tong_ket")
+horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="nguoi_tao" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=554531222]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 148.0
-offset_right = 560.0
-offset_bottom = 204.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.24
+anchor_right = 0.56
+anchor_bottom = 0.31
 text = "HOCTIM_CREATOR"
 label_settings = SubResource("LabelSettings_oawr8")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="diem_cu" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=770045719]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 246.88
-offset_right = 642.4
-offset_bottom = 306.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.35
+anchor_right = 0.56
+anchor_bottom = 0.43
 text = "HOCTIM_PREVIOUS_SCORE"
 label_settings = SubResource("LabelSettings_dq1tu")
 vertical_alignment = 1
 
 [node name="diem" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=871934055]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 316.88
-offset_right = 642.4
-offset_bottom = 381.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.44
+anchor_right = 0.58
+anchor_bottom = 0.54
 text = "HOCTIM_TOTAL_SCORE"
 label_settings = SubResource("LabelSettings_usfia")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="so_lan_dung" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=851538323]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 416.88
-offset_right = 562.4
-offset_bottom = 471.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.6
+anchor_right = 0.56
+anchor_bottom = 0.68
 text = "HOCTIM_CORRECT_COUNT"
 label_settings = SubResource("LabelSettings_gh8vj")
 vertical_alignment = 1
 
 [node name="so_lan_sai" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=132297995]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 471.88
-offset_right = 562.4
-offset_bottom = 526.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.69
+anchor_right = 0.56
+anchor_bottom = 0.77
 text = "HOCTIM_INCORRECT_COUNT"
 label_settings = SubResource("LabelSettings_gh8vj")
 vertical_alignment = 1
 
 [node name="so_lan_doan" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=1662148404]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 526.88
-offset_right = 562.4
-offset_bottom = 581.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.78
+anchor_right = 0.56
+anchor_bottom = 0.86
 text = "HOCTIM_GUESS_COUNT"
 label_settings = SubResource("LabelSettings_gh8vj")
 vertical_alignment = 1
 
 [node name="2" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=752407676]
-layout_mode = 0
-offset_left = 1120.4
-offset_top = 176.88
-offset_right = 1500.4
-offset_bottom = 241.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.24
+anchor_right = 0.94
+anchor_bottom = 0.33
 text = "HOCTIM_RANK"
 label_settings = SubResource("LabelSettings_usfia")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="danh_gia" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=925594675]
-layout_mode = 0
-offset_left = 1120.4
-offset_top = 204.88
-offset_right = 1500.4
-offset_bottom = 473.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.32
+anchor_right = 0.94
+anchor_bottom = 0.68
 text = "A"
 label_settings = SubResource("LabelSettings_y862k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="do_chinh_xac" type="Label" parent="nen_tong_ket/tong_ket_tim_not" unique_id=1074856980]
-layout_mode = 0
-offset_left = 1060.0
-offset_top = 450.0
-offset_right = 1580.0
-offset_bottom = 510.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.58
+anchor_top = 0.68
+anchor_right = 0.96
+anchor_bottom = 0.77
 text = "HOCTIM_COMPLETION"
 label_settings = SubResource("LabelSettings_fqxjo")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ve_ds" type="Button" parent="nen_tong_ket/tong_ket_tim_not" unique_id=1257339777]
-layout_mode = 0
-offset_left = 1060.0
-offset_top = 610.0
-offset_right = 1295.0
-offset_bottom = 672.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.81
+anchor_right = 0.76
+anchor_bottom = 0.91
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_aoeh1")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue")
 text = "HOCTIM_BACK_LIST"
 
 [node name="choi_lai" type="Button" parent="nen_tong_ket/tong_ket_tim_not" unique_id=1496328892]
-layout_mode = 0
-offset_left = 1320.0
-offset_top = 610.0
-offset_right = 1555.0
-offset_bottom = 672.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78
+anchor_top = 0.81
+anchor_right = 0.94
+anchor_bottom = 0.91
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_aoeh1")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green")
@@ -536,6 +575,19 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_item_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_item_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_item_hover")
 text = "HOCTIM_BACK_TO_CREATE"
+
+[node name="huong_dan_dat_tay" type="CheckButton" parent="NutMenu/Menu" unique_id=1998877666]
+layout_mode = 0
+offset_left = 835.0
+offset_top = 14.0
+offset_right = 1125.0
+offset_bottom = 64.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_fonts/font = ExtResource("3_aoeh1")
+theme_override_font_sizes/font_size = 19
+button_pressed = true
+text = "CHOISHEET_HAND_GUIDE"
 
 [node name="nut_menu" type="Button" parent="NutMenu" unique_id=680074442]
 layout_mode = 0

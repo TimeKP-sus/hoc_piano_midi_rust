@@ -1,5 +1,5 @@
 use godot::builtin::{ Callable, Color, GString };
-use godot::classes::{ Button, Control, FileAccess, IControl, Label };
+use godot::classes::{ Button, CheckButton, Control, FileAccess, IControl, Label };
 use godot::global::godot_print;
 use godot::obj::{ Gd, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, ToGodot, godot_api } };
@@ -7,9 +7,14 @@ use serde::Deserialize;
 use std::collections::HashSet;
 
 use crate::ban_phim_midi::BanPhimMidi;
+use crate::ban_tay::BanTay;
 use crate::check_ten_not::chuyen_id_thanh_ten;
 use crate::du_lieu_lich_su::DuLieuLichSu;
 use crate::hop_am::HopAm;
+
+fn bool_true_tim_not() -> bool {
+    true
+}
 
 #[derive(Deserialize, Debug)]
 pub struct BaiTimJson {
@@ -17,6 +22,10 @@ pub struct BaiTimJson {
     pub nguoi_tao: String,
     pub danh_sach_bai: Vec<String>,
     pub cac_ghi_chu: Option<Vec<String>>,
+    #[serde(default, alias = "cac_ngon_tay")]
+    pub cac_mau_not: Vec<String>,
+    #[serde(default = "bool_true_tim_not")]
+    pub hien_thi_ban_tay: bool,
 }
 
 #[derive(GodotClass)]
@@ -30,16 +39,20 @@ pub struct HocTimNot {
     #[export]
     pub cho_phep_to_mau_goi_y: bool, // Biến bật/tắt tính năng gợi ý
     #[export]
+    pub cho_phep_huong_dan_dat_tay: bool,
+    #[export]
     pub che_do_choi_thu: bool,
 
     ten_bai_hoc: GString,
     nguoi_tao: GString,
     cac_bai_tim: Vec<String>,
     cac_ghi_chu: Vec<String>,
+    cac_mau_not: Vec<String>,
 
     dang_o_bai_so: usize,
 
     muc_tieu_hien_tai: Vec<Vec<i32>>,
+    muc_tieu_mau_hien_tai: Vec<Vec<String>>,
     vi_tri_dang_danh: usize,
     phim_da_doan_dung: Vec<i32>,
 
@@ -49,10 +62,15 @@ pub struct HocTimNot {
     so_lan_sai: i32,
 
     ban_phim_midi: Option<Gd<BanPhimMidi>>,
+    ban_tay_node: Option<Gd<BanTay>>,
     diem_label: Option<Gd<Label>>,
     ghi_chu_label: Option<Gd<Label>>,
     phien_bai: u64,
+    luot_hop_am: u64,
+    da_bao_sai_luot_nay: bool,
 }
+
+const CUA_SO_HOP_AM_GIAY: f64 = 0.28;
 
 #[godot_api]
 impl HocTimNot {
@@ -85,24 +103,6 @@ impl HocTimNot {
     }
 
     // ================= TÍNH NĂNG TÔ MÀU GỢI Ý =================
-    fn lay_mau_sac_cho_phim(so_phim: i32) -> Color {
-        let vi_tri_not = so_phim.rem_euclid(12);
-        match vi_tri_not {
-            0 => Color::from_rgba(1.0, 0.2, 0.2, 0.9), // C  - Đỏ
-            1 => Color::from_rgba(1.0, 0.4, 0.4, 0.9), // C# - Đỏ nhạt
-            2 => Color::from_rgba(1.0, 0.6, 0.1, 0.9), // D  - Cam
-            3 => Color::from_rgba(1.0, 0.7, 0.4, 0.9), // D# - Cam nhạt
-            4 => Color::from_rgba(1.0, 0.9, 0.1, 0.9), // E  - Vàng
-            5 => Color::from_rgba(0.2, 0.8, 0.2, 0.9), // F  - Xanh lá
-            6 => Color::from_rgba(0.4, 0.9, 0.5, 0.9), // F# - Xanh ngọc
-            7 => Color::from_rgba(0.1, 0.6, 1.0, 0.9), // G  - Xanh dương
-            8 => Color::from_rgba(0.4, 0.7, 1.0, 0.9), // G# - Xanh lơ
-            9 => Color::from_rgba(0.6, 0.2, 1.0, 0.9), // A  - Tím
-            10 => Color::from_rgba(0.8, 0.4, 1.0, 0.9), // A# - Tím nhạt
-            11 => Color::from_rgba(1.0, 0.2, 0.7, 0.9), // B  - Hồng
-            _ => Color::from_rgba(1.0, 1.0, 1.0, 0.9),
-        }
-    }
     #[func]
     pub fn set_cho_phep_to_mau(&mut self, trang_thai: bool) {
         self.cho_phep_to_mau_goi_y = trang_thai;
@@ -125,10 +125,74 @@ impl HocTimNot {
     }
 
     #[func]
-    pub fn to_mau_muc_tieu_hien_tai(&mut self) {
-        if !self.cho_phep_to_mau_goi_y {
+    pub fn bat_tat_huong_dan_dat_tay(&mut self, bat: bool) {
+        self.cho_phep_huong_dan_dat_tay = bat;
+        if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/huong_dan_dat_tay") {
+            chk.set_pressed_no_signal(bat);
+        }
+        if let Some(mut chk_midi) = self.base().try_get_node_as::<CheckButton>("MIDI/PanelCaiDatDan/VBox/CheckHienBanTay") {
+            chk_midi.set_pressed_no_signal(bat);
+        }
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().bat_tat_ban_tay(bat);
+        }
+        if bat {
+            self.cap_nhat_ban_tay_muc_tieu_hien_tai();
+        }
+    }
+
+    fn lay_ma_ngon_tai(&self, vi_tri: usize, chi_so_trong_hop_am: usize) -> Option<&str> {
+        self.muc_tieu_mau_hien_tai
+            .get(vi_tri)
+            .and_then(|v| v.get(chi_so_trong_hop_am))
+            .map(|s| s.trim())
+            .filter(|s| {
+                !s.is_empty()
+                    && *s != "-"
+                    && *s != "0"
+                    && !s.eq_ignore_ascii_case("none")
+                    && !s.eq_ignore_ascii_case("khong")
+            })
+    }
+
+    /// Trả về `Some(Color)` nếu nốt có gán tay/ngón (`t1..t5`, `p1..p5`, `1..5`).
+    /// Trả về `None` nếu không có thông tin ngón -> KHÔNG tô màu phím.
+    fn lay_mau_hien_thi_cho_not(&self, vi_tri: usize, chi_so_trong_hop_am: usize) -> Option<Color> {
+        let ma = self.lay_ma_ngon_tai(vi_tri, chi_so_trong_hop_am)?;
+        BanTay::lay_mau_ngon_tu_ma(ma)
+    }
+
+    fn cap_nhat_ban_tay_muc_tieu_hien_tai(&mut self) {
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().xoa_tat_ca_goi_y();
+        }
+        if !self.cho_phep_huong_dan_dat_tay || self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
             return;
         }
+        let muc_tieu = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
+        let muc_tieu_mau = self
+            .muc_tieu_mau_hien_tai
+            .get(self.vi_tri_dang_danh)
+            .cloned()
+            .unwrap_or_default();
+
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            let mut bt_bind = bt.bind_mut();
+            for (idx, id_phim) in muc_tieu.into_iter().enumerate() {
+                if self.phim_da_doan_dung.contains(&id_phim) {
+                    continue;
+                }
+                if let Some(ma_ngon) = muc_tieu_mau.get(idx) {
+                    if let Some((la_tay_phai, ngon_idx)) = BanTay::phan_tich_ma_ngon(ma_ngon, id_phim) {
+                        bt_bind.hien_thi_ngon_cho_phim(la_tay_phai, ngon_idx, id_phim);
+                    }
+                }
+            }
+        }
+    }
+
+    #[func]
+    pub fn to_mau_muc_tieu_hien_tai(&mut self) {
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
             return;
         }
@@ -144,15 +208,29 @@ impl HocTimNot {
             }
         }
 
-        let muc_tieu = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
-        if let Some(ban_phim) = &mut self.ban_phim_midi {
-            for id_phim in muc_tieu {
-                if !self.phim_da_doan_dung.contains(&id_phim) {
-                    let mau: Color = Self::lay_mau_sac_cho_phim(id_phim);
-                    ban_phim.bind_mut().to_phim(id_phim, mau);
+        if self.cho_phep_to_mau_goi_y {
+            let muc_tieu = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
+            let vi_tri = self.vi_tri_dang_danh;
+            let ds_mau: Vec<(i32, Option<Color>)> = muc_tieu
+                .iter()
+                .enumerate()
+                .filter(|(_, id_phim)| !self.phim_da_doan_dung.contains(id_phim))
+                .map(|(i, &id_phim)| (id_phim, self.lay_mau_hien_thi_cho_not(vi_tri, i)))
+                .collect();
+
+            if let Some(ban_phim) = &mut self.ban_phim_midi {
+                let mut bp_bind = ban_phim.bind_mut();
+                for (id_phim, mau_opt) in ds_mau {
+                    if let Some(mau) = mau_opt {
+                        bp_bind.to_phim(id_phim, mau);
+                    } else {
+                        bp_bind.dung_to_phim(id_phim);
+                    }
                 }
             }
         }
+
+        self.cap_nhat_ban_tay_muc_tieu_hien_tai();
     }
 
     // ==========================================================
@@ -164,11 +242,21 @@ impl HocTimNot {
         }
 
         let chuoi_cau_hoi = self.cac_bai_tim[self.dang_o_bai_so].clone();
+        let chuoi_mau = self
+            .cac_mau_not
+            .get(self.dang_o_bai_so)
+            .cloned()
+            .unwrap_or_default();
 
         self.xoa_mau_tat_ca_muc_tieu();
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().xoa_tat_ca_goi_y();
+        }
         self.muc_tieu_hien_tai.clear();
+        self.muc_tieu_mau_hien_tai.clear();
 
-        for cum_str in chuoi_cau_hoi.split_whitespace() {
+        let cac_cum_mau: Vec<&str> = chuoi_mau.split_whitespace().collect();
+        for (cum_idx, cum_str) in chuoi_cau_hoi.split_whitespace().enumerate() {
             let mut hop_am = Vec::new();
             for id_str in cum_str.split('_') {
                 if let Ok(id) = id_str.parse::<i32>() {
@@ -176,12 +264,19 @@ impl HocTimNot {
                 }
             }
             if !hop_am.is_empty() {
+                let mau_cum: Vec<String> = cac_cum_mau
+                    .get(cum_idx)
+                    .map(|s| s.split('_').map(|m| m.trim().to_string()).collect())
+                    .unwrap_or_default();
                 self.muc_tieu_hien_tai.push(hop_am);
+                self.muc_tieu_mau_hien_tai.push(mau_cum);
             }
         }
 
         self.vi_tri_dang_danh = 0;
         self.phim_da_doan_dung.clear();
+        self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+        self.da_bao_sai_luot_nay = false;
         self.base_mut().call("xoa_cac_not_tim", &[]);
 
         let mut noi_dung_ghi_chu = String::new();
@@ -211,6 +306,40 @@ impl HocTimNot {
         }
     }
 
+    fn bao_sai_muc_tieu_hien_tai(&mut self) {
+        self.so_lan_sai += 1;
+        self.diem = (self.diem - 5).max(0);
+        let vi_tri_dang_danh = self.vi_tri_dang_danh as i32;
+        self.base_mut().call("hien_thi_not_tim_sai", &[vi_tri_dang_danh.to_variant()]);
+        self.cap_nhat_diem();
+    }
+
+    #[func]
+    pub fn kiem_tra_tre_hop_am(&mut self, phien: i64, bai_so: i64, vi_tri: i64, luot: i64) {
+        if phien as u64 != self.phien_bai
+            || bai_so as usize != self.dang_o_bai_so
+            || vi_tri as usize != self.vi_tri_dang_danh
+            || luot as u64 != self.luot_hop_am
+        {
+            return;
+        }
+        if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
+            return;
+        }
+        let muc_tieu_hop_am = &self.muc_tieu_hien_tai[self.vi_tri_dang_danh];
+        if muc_tieu_hop_am.len() <= 1 || self.phim_da_doan_dung.is_empty() {
+            return;
+        }
+        // Người chơi bấm riêng lẻ 1 phần của hợp âm mà không bấm đủ các phím còn lại trong cửa sổ đồng thời
+        if !self.da_bao_sai_luot_nay {
+            self.bao_sai_muc_tieu_hien_tai();
+        }
+        self.phim_da_doan_dung.clear();
+        self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+        self.da_bao_sai_luot_nay = false;
+        self.to_mau_muc_tieu_hien_tai();
+    }
+
     #[func]
     pub fn kiem_tra_phim(&mut self, so_phim: i32) {
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
@@ -219,6 +348,11 @@ impl HocTimNot {
 
         let muc_tieu_hop_am = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
 
+        if self.phim_da_doan_dung.is_empty() {
+            self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+            self.da_bao_sai_luot_nay = false;
+        }
+
         // 1. Lưu phím vừa bấm vào danh sách đang giữ (Dù đúng hay sai)
         if !self.phim_da_doan_dung.contains(&so_phim) {
             self.phim_da_doan_dung.push(so_phim);
@@ -226,24 +360,20 @@ impl HocTimNot {
 
         // 2. Xử lý phản hồi (Đúng/Sai)
         if muc_tieu_hop_am.contains(&so_phim) {
-            // Tắt màu gọi ý của nốt vừa đánh ĐÚNG
+            // Tắt màu gợi ý và ẩn ngón tay của nốt vừa đánh
             if self.cho_phep_to_mau_goi_y {
                 if let Some(ban_phim) = &mut self.ban_phim_midi {
                     ban_phim.bind_mut().dung_to_phim(so_phim);
                 }
             }
-        } else {
-            // Bấm nốt SAI
-            self.so_lan_sai += 1;
-            self.diem -= 5; // Trừ 5 điểm cho Tìm Nốt
-            if self.diem < 0 {
-                self.diem = 0;
+            if let Some(bt) = self.ban_tay_node.as_mut() {
+                bt.bind_mut().an_ngon_theo_phim(so_phim);
             }
-            let vi_tri_dang_danh = self.vi_tri_dang_danh as i32;
-            self.base_mut().call("hien_thi_not_tim_sai", &[vi_tri_dang_danh.to_variant()]);
+        } else if !self.da_bao_sai_luot_nay {
+            // Bấm nốt ngoài hợp âm -> Báo SAI ngay
+            self.da_bao_sai_luot_nay = true;
+            self.bao_sai_muc_tieu_hien_tai();
         }
-
-        self.cap_nhat_diem();
 
         // 3. KIỂM TRA ĐIỀU KIỆN THẮNG
         let hoan_thanh =
@@ -252,6 +382,24 @@ impl HocTimNot {
 
         if hoan_thanh {
             self.hoan_thanh_muc_tieu();
+            return;
+        }
+
+        // 4. Với hợp âm (>= 2 nốt): nếu chỉ bấm riêng 1 phím mà không bấm đủ hợp âm đồng thời -> hẹn giờ báo sai
+        if muc_tieu_hop_am.len() > 1 && self.phim_da_doan_dung.len() == 1 && !self.da_bao_sai_luot_nay {
+            let phien = self.phien_bai as i64;
+            let bai_so = self.dang_o_bai_so as i64;
+            let vi_tri = self.vi_tri_dang_danh as i64;
+            let luot = self.luot_hop_am as i64;
+            let callable = self
+                .base()
+                .callable("kiem_tra_tre_hop_am")
+                .bindv(&godot::builtin::varray![phien, bai_so, vi_tri, luot]);
+            if let Some(mut tree) = self.base().get_tree() {
+                if let Some(mut timer) = tree.create_timer(CUA_SO_HOP_AM_GIAY) {
+                    timer.connect("timeout", &callable);
+                }
+            }
         }
     }
 
@@ -261,17 +409,35 @@ impl HocTimNot {
             return;
         }
 
+        let dang_giu_phim_nay = self.phim_da_doan_dung.contains(&so_phim);
+        if !dang_giu_phim_nay {
+            return;
+        }
+
         // 1. Xóa phím vừa nhả khỏi danh sách đang giữ
         self.phim_da_doan_dung.retain(|&x| x != so_phim);
 
         let muc_tieu_hop_am = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
 
-        // 2. Nếu nhả ra 1 phím nằm trong mục tiêu, tô màu lại nó để gợi ý
-        if muc_tieu_hop_am.contains(&so_phim) {
+        // 2. Nếu nhả ra 1 phím nằm trong mục tiêu, tô màu lại (nếu có gán ngón) và hiện lại ngón tay để gợi ý
+        if let Some(chi_so_phim) = muc_tieu_hop_am.iter().position(|&id| id == so_phim) {
             if self.cho_phep_to_mau_goi_y {
-                let mau: Color = Self::lay_mau_sac_cho_phim(so_phim);
-                if let Some(ban_phim) = &mut self.ban_phim_midi {
-                    ban_phim.bind_mut().to_phim(so_phim, mau);
+                if let Some(mau) = self.lay_mau_hien_thi_cho_not(self.vi_tri_dang_danh, chi_so_phim) {
+                    if let Some(ban_phim) = &mut self.ban_phim_midi {
+                        ban_phim.bind_mut().to_phim(so_phim, mau);
+                    }
+                }
+            }
+            if self.cho_phep_huong_dan_dat_tay {
+                let ma_ngon_opt = self
+                    .lay_ma_ngon_tai(self.vi_tri_dang_danh, chi_so_phim)
+                    .map(|s| s.to_string());
+                if let Some(ma_ngon) = ma_ngon_opt {
+                    if let Some((la_tay_phai, ngon_idx)) = BanTay::phan_tich_ma_ngon(&ma_ngon, so_phim) {
+                        if let Some(bt) = self.ban_tay_node.as_mut() {
+                            bt.bind_mut().hien_thi_ngon_cho_phim(la_tay_phai, ngon_idx, so_phim);
+                        }
+                    }
                 }
             }
         }
@@ -283,6 +449,18 @@ impl HocTimNot {
 
         if hoan_thanh {
             self.hoan_thanh_muc_tieu();
+            return;
+        }
+
+        // 4. Nếu mục tiêu là hợp âm (>= 2 nốt) mà người chơi bấm riêng lẻ rồi nhả ra khi chưa đủ hợp âm -> Báo SAI ngay
+        if muc_tieu_hop_am.len() > 1 && muc_tieu_hop_am.contains(&so_phim) && !self.da_bao_sai_luot_nay {
+            self.da_bao_sai_luot_nay = true;
+            self.bao_sai_muc_tieu_hien_tai();
+        }
+
+        if self.phim_da_doan_dung.is_empty() {
+            self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+            self.da_bao_sai_luot_nay = false;
         }
     }
 
@@ -298,6 +476,8 @@ impl HocTimNot {
 
         self.vi_tri_dang_danh += 1;
         self.phim_da_doan_dung.clear(); // Xóa trắng để chuẩn bị cho nốt/hợp âm tiếp theo
+        self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+        self.da_bao_sai_luot_nay = false;
 
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
             let phien = self.phien_bai as i64;
@@ -358,6 +538,8 @@ impl HocTimNot {
             self.ten_bai_hoc = GString::from(du_lieu.ten_bai_hoc);
             self.nguoi_tao = GString::from(du_lieu.nguoi_tao);
             self.cac_bai_tim = du_lieu.danh_sach_bai;
+            self.cac_mau_not = du_lieu.cac_mau_not;
+            self.cho_phep_huong_dan_dat_tay = du_lieu.hien_thi_ban_tay;
             if let Some(ghi_chu) = du_lieu.cac_ghi_chu {
                 self.cac_ghi_chu = ghi_chu;
             } else {
@@ -375,8 +557,25 @@ impl HocTimNot {
         self.so_lan_dung = 0;
         self.so_lan_sai = 0;
         self.ban_phim_midi = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano");
+        self.ban_tay_node = self.base().try_get_node_as::<BanTay>("BanTay");
         self.diem_label = self.base().try_get_node_as::<Label>("diem");
         self.ghi_chu_label = self.base().try_get_node_as::<Label>("ghi_chu");
+
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().bat_tat_ban_tay(self.cho_phep_huong_dan_dat_tay);
+            bt.bind_mut().xoa_tat_ca_goi_y();
+        }
+
+        let call_dat_tay = self.base().callable("bat_tat_huong_dan_dat_tay");
+        if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/huong_dan_dat_tay") {
+            chk.set_pressed_no_signal(self.cho_phep_huong_dan_dat_tay);
+            if !chk.is_connected("toggled", &call_dat_tay) {
+                chk.connect("toggled", &call_dat_tay);
+            }
+        }
+        if let Some(mut chk_midi) = self.base().try_get_node_as::<CheckButton>("MIDI/PanelCaiDatDan/VBox/CheckHienBanTay") {
+            chk_midi.set_pressed_no_signal(self.cho_phep_huong_dan_dat_tay);
+        }
 
         let btn_thoat_opt = self
             .base()
@@ -408,6 +607,7 @@ impl HocTimNot {
             }
 
             self.lay_thong_tin_bai_hoc(path);
+            self.bat_tat_huong_dan_dat_tay(self.cho_phep_huong_dan_dat_tay);
             if let Some(mut label) = self.base().try_get_node_as::<Label>("ten_bai_hoc") {
                 label.set_text(&format!("{}", self.ten_bai_hoc));
             }
@@ -428,8 +628,8 @@ impl HocTimNot {
             return;
         }
         let ti_le: f32 = self.lay_ti_le_hoan_thanh();
-        let hang = DuLieuLichSu::tinh_hang(ti_le);
-        let mut ls = DuLieuLichSu::doc_lich_su();
+        let hang: &str = DuLieuLichSu::tinh_hang(ti_le);
+        let mut ls: DuLieuLichSu = DuLieuLichSu::doc_lich_su();
         ls.cap_nhat_ket_qua("tim_not", &self.duong_dan_bai_hoc.to_string(), self.diem, ti_le, hang);
     }
 
@@ -447,6 +647,9 @@ impl HocTimNot {
 
         if self.dang_o_bai_so >= self.cac_bai_tim.len() {
             self.xoa_mau_tat_ca_muc_tieu();
+            if let Some(bt) = self.ban_tay_node.as_mut() {
+                bt.bind_mut().xoa_tat_ca_goi_y();
+            }
             self.luu_ket_qua_tim_not();
             self.base_mut().emit_signal("xong_het_bai", &[]);
             return;
@@ -457,6 +660,9 @@ impl HocTimNot {
     #[func]
     pub fn thoat_choi_thu(&mut self) {
         self.xoa_mau_tat_ca_muc_tieu();
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().xoa_tat_ca_goi_y();
+        }
         self.base_mut().queue_free();
     }
 }
@@ -465,5 +671,8 @@ impl HocTimNot {
 impl IControl for HocTimNot {
     fn exit_tree(&mut self) {
         self.xoa_mau_tat_ca_muc_tieu();
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().xoa_tat_ca_goi_y();
+        }
     }
 }

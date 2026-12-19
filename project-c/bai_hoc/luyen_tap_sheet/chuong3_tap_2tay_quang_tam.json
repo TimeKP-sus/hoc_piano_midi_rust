@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 5: Ghép 2 tay chạy phím đơn quãng tám chậm",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/chuong3_chay_ngon_quang_tam.json",
+  "phan_thoi_gian": "0-32",
+  "khuong": "12",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": false,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 68.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "0": "Hai tay xuất phát cùng lúc: tay trái ngón 5 ở C3 và tay phải ngón 1 ở C4.",
+    "3": "Tay phải luồn ngón 1 vào F4 trước, sau đó tay trái vắt ngón 3 lên A3.",
+    "8": "Đi xuống đều nhịp: tay trái luồn ngón 1 ở G3 trước, tay phải vắt ngón 3 ở E4 sau.",
+    "16": "Lặp lại vòng hai mượt mà hơn và giữ tròn hai phách ở nốt kết."
+  }
+}

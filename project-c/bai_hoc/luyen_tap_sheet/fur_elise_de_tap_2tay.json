@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 6: Ghép 2 tay Für Elise bản dễ tốc độ chậm",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_de.json",
+  "phan_thoi_gian": "0-51",
+  "khuong": "12",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": false,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 72.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "2": "Tay phải mở đầu trước, tay trái chờ sẵn trên thế A2 đến E3.",
+    "6": "Đánh tay trái đúng phách đầu mỗi ô nhịp khi tay phải chạm A4, B4, C5.",
+    "27": "Vào Đoạn B giữ tay trái đi đều C3, B2, A2, E3 theo nhịp 3/4.",
+    "42": "Quay lại Đoạn A thật êm ái và giữ tròn hai tay ở nốt kết."
+  }
+}

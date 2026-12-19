@@ -10,9 +10,17 @@
   ],
   "cac_ghi_chu": [
     "Phím trắng nằm ngay bên trái cụm 2 phím đen luôn là nốt Đô. Đặt ngón 1 là ngón cái tay phải lên phím Đô giữa C4 và bấm đều ba lần.",
-    "Tìm ba nốt Đô liên tiếp trên đàn: dùng ngón 5 là ngón út tay trái bấm C3 trầm, dùng ngón 1 tay phải bấm C4 giữa và nhấc nhẹ tay phải lên bấm C5 cao.",
+    "Tìm ba nốt Đô liên tiếp trên đàn: dùng ngón 5 là ngón út tay trái bấm C3 trầm, dùng ngón 1 tay phải bấm C4 giữa và dùng ngón 5 tay phải bấm C5 cao.",
     "Phím trắng nằm ngay bên trái cụm 3 phím đen luôn là nốt Pha. Đặt ngón 1 tay phải trên C4 và ngón 4 là ngón áp út tay phải trên F4, bấm lần lượt C4, F4 rồi quay về C4.",
     "Ôn hai mốc định vị quan trọng nhất trên hai tay: tay trái dùng ngón 5 bấm C3 và ngón 2 là ngón trỏ bấm F3, sau đó tay phải dùng ngón 1 bấm C4 và ngón 4 bấm F4.",
-    "Đi ngược từ cao xuống thấp để ghi nhớ khoảng cách giữa các quãng tám: tay phải bấm C5, F4, C4 rồi kết thúc bằng ngón 5 tay trái ở C3."
-  ]
+    "Đi ngược từ cao xuống thấp để ghi nhớ khoảng cách giữa các quãng tám: tay phải dùng ngón 5 bấm C5, ngón 2 bấm F4, ngón 1 bấm C4 rồi kết thúc bằng ngón 5 tay trái ở C3."
+  ],
+  "cac_mau_not": [
+    "p1 p1 p1",
+    "t5 p1 p5",
+    "p1 p4 p1",
+    "t5 t2 p1 p4",
+    "p5 p2 p1 t5"
+  ],
+  "hien_thi_ban_tay": true
 }

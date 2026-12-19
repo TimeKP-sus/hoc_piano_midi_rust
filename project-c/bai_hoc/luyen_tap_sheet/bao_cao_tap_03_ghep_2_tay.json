@@ -1,0 +1,19 @@
+{
+  "ten_bai_hoc": "Bài 5: Ghép 2 tay Ode to Joy tốc độ chậm",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/bao_cao_ode_to_joy.json",
+  "khuong": "12",
+  "cho_phep_cho": false,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": true,
+  "to_mau_phim": true,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "do_tre_nhac_ms": 0.0,
+  "phan_thoi_gian": "0-32",
+  "bpm_tuy_chinh": 75.0,
+  "cac_ghi_chu": {
+    "0": "Ghép đều hai tay: tay trái giữ C3 ngón 5 khi tay phải vào E4 ngón 3.",
+    "16": "Giữ vững nhịp 4/4, tay trái đệm nhẹ C3 và G3.",
+    "28": "Hai tay cùng kết gọn gàng tại nốt Đô."
+  }
+}

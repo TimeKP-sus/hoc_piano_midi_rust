@@ -42,6 +42,8 @@ pub struct QuanLySheet {
     hien_thi_ten_khac: bool,
     #[export]
     cho_phep_to_mau_phim: bool,
+    #[export]
+    cho_phep_ban_tay: bool,
     dang_luyen_tap_mode: bool,
 
     #[export]
@@ -53,7 +55,7 @@ pub struct QuanLySheet {
     khuong_2: Option<Gd<KhuongNhac>>,
     thoi_gian_cho: f32,
 
-    // Lưu lại thời điểm kết thúc luyện tập (đã được trừ)
+    // Lưu lại thời điểm kết thúc luyện tập
     thoi_gian_ket_thuc_luyen_tap: Option<f32>,
 
     da_ket_thuc: bool,
@@ -85,6 +87,11 @@ impl QuanLySheet {
     #[func]
     pub fn bat_tat_to_mau_phim(&mut self, bat: bool) {
         self.cho_phep_to_mau_phim = bat && self.dang_luyen_tap_mode;
+    }
+
+    #[func]
+    pub fn bat_tat_ban_tay(&mut self, bat: bool) {
+        self.cho_phep_ban_tay = bat && self.dang_luyen_tap_mode;
     }
 
     #[func]
@@ -122,6 +129,26 @@ impl QuanLySheet {
         self.da_dung || self.dang_cho_phim
     }
 
+    /// Trả về true khi bài nhạc đang chạy (không bị tạm dừng bởi menu và chưa kết thúc).
+    pub fn dang_choi_sheet(&self) -> bool {
+        !self.da_dung && !self.da_ket_thuc
+    }
+
+    /// Kiểm tra xem trên 2 khuông có nốt chưa đánh nào đang nằm trong vùng đánh không.
+    pub fn co_not_trong_vung(&self) -> bool {
+        if let Some(k1) = self.khuong_1.as_ref() {
+            if k1.bind().co_not_trong_vung() {
+                return true;
+            }
+        }
+        if let Some(k2) = self.khuong_2.as_ref() {
+            if k2.bind().co_not_trong_vung() {
+                return true;
+            }
+        }
+        false
+    }
+
     #[func]
     pub fn bat_tat_cho_phep_xoa_not(&mut self, bat: bool) {
         if let Some(khuong) = self.khuong_1.as_mut() {
@@ -145,6 +172,8 @@ impl QuanLySheet {
         self.dang_luyen_tap_mode = la_luyen_tap;
         if !la_luyen_tap {
             self.bat_tat_hien_thi_ten_khac(false);
+            self.bat_tat_to_mau_phim(false);
+            self.bat_tat_ban_tay(false);
         }
     }
 
@@ -238,14 +267,15 @@ impl QuanLySheet {
     /// Tìm và đánh nốt sớm nhất khớp `so_phim` trên cả 2 khuông (zero-allocation).
     /// Trả về `Some((vi_tri_x, chieu_dai_duoi))` nếu trúng.
     pub fn xu_ly_bam_phim_sheet(&mut self, so_phim: i32) -> Option<(f32, f32)> {
-        let cand_k1 = self
+        let dang_cho = self.cho_phep_cho && (self.dang_cho_phim || self.co_not_dang_cho());
+        let cand_k1: Option<(usize, f32, f32)> = self
             .khuong_1
             .as_ref()
-            .and_then(|k| k.bind().xem_not_som_nhat_trong_vung(so_phim));
-        let cand_k2 = self
+            .and_then(|k| k.bind().xem_not_som_nhat_trong_vung(so_phim, dang_cho));
+        let cand_k2: Option<(usize, f32, f32)> = self
             .khuong_2
             .as_ref()
-            .and_then(|k| k.bind().xem_not_som_nhat_trong_vung(so_phim));
+            .and_then(|k| k.bind().xem_not_som_nhat_trong_vung(so_phim, dang_cho));
 
         match (cand_k1, cand_k2) {
             (Some((idx1, x1, d1)), Some((idx2, x2, d2))) => {
@@ -279,11 +309,11 @@ impl QuanLySheet {
 
     /// Tìm và nhả nốt đang giữ sớm nhất khớp `so_phim` trên cả 2 khuông (zero-allocation).
     pub fn xu_ly_nha_phim_sheet(&mut self, so_phim: i32) -> Option<(f32, f32)> {
-        let cand_k1 = self
+        let cand_k1: Option<(usize, f32, f32)> = self
             .khuong_1
             .as_ref()
             .and_then(|k| k.bind().xem_not_dang_giu(so_phim));
-        let cand_k2 = self
+        let cand_k2: Option<(usize, f32, f32)> = self
             .khuong_2
             .as_ref()
             .and_then(|k| k.bind().xem_not_dang_giu(so_phim));
@@ -333,7 +363,7 @@ impl QuanLySheet {
     }
 
     pub fn lay_cac_not_to_mau_trong_vung(&self) -> Vec<(i32, String)> {
-        let mut ds = Vec::new();
+        let mut ds: Vec<(i32, String)> = Vec::new();
         if let Some(k1) = self.khuong_1.as_ref() {
             k1.bind().thu_thap_not_to_mau_trong_vung(&mut ds);
         }
@@ -341,6 +371,18 @@ impl QuanLySheet {
             k2.bind().thu_thap_not_to_mau_trong_vung(&mut ds);
         }
         ds
+    }
+
+    pub fn lay_cac_not_theo_khuong_trong_vung(&self) -> (Vec<(i32, String)>, Vec<(i32, String)>) {
+        let mut ds_k1: Vec<(i32, String)> = Vec::new();
+        let mut ds_k2: Vec<(i32, String)> = Vec::new();
+        if let Some(k1) = self.khuong_1.as_ref() {
+            k1.bind().thu_thap_not_to_mau_trong_vung(&mut ds_k1);
+        }
+        if let Some(k2) = self.khuong_2.as_ref() {
+            k2.bind().thu_thap_not_to_mau_trong_vung(&mut ds_k2);
+        }
+        (ds_k1, ds_k2)
     }
 
     #[func]
@@ -643,7 +685,6 @@ impl IControl for QuanLySheet {
     }
 
     fn process(&mut self, delta: f64) {
-        // Tạm dừng từ Menu luôn được ưu tiên và không bị chế độ chờ ghi đè
         if self.da_dung {
             return;
         }
@@ -675,21 +716,26 @@ impl IControl for QuanLySheet {
             }
         }
 
-        // if self.hien_thi_thoi_gian {
-        //     self.thoi_gian_label.as_mut().map(|label| {
-        //         label.set_text(&format!("{:.2}", self.thoi_gian + self.thoi_gian_cho));
-        //     });
-        // }
+        if self.hien_thi_thoi_gian {
+            self.thoi_gian_label.as_mut().map(|label| {
+                label.set_text(&format!("{:.2}", self.thoi_gian + self.thoi_gian_cho));
+            });
+        }
 
         let khoang_cach_nhip: f32 = self.toc_do;
         let thoi_gian_hieu_dung: f32 = self.thoi_gian + self.do_tre_phim;
         let nhip_cho_khuong: f32 = (thoi_gian_hieu_dung * self.bpm) / 60.0;
 
+        let cho_phep_cho = self.cho_phep_cho;
         if let Some(khuong) = self.khuong_1.as_mut() {
-            khuong.bind_mut().xu_ly_di_chuyen_not(nhip_cho_khuong, khoang_cach_nhip);
+            let mut k = khuong.bind_mut();
+            k.set_che_do_cho(cho_phep_cho);
+            k.xu_ly_di_chuyen_not(nhip_cho_khuong, khoang_cach_nhip);
         }
         if let Some(khuong) = self.khuong_2.as_mut() {
-            khuong.bind_mut().xu_ly_di_chuyen_not(nhip_cho_khuong, khoang_cach_nhip);
+            let mut k = khuong.bind_mut();
+            k.set_che_do_cho(cho_phep_cho);
+            k.xu_ly_di_chuyen_not(nhip_cho_khuong, khoang_cach_nhip);
         }
     }
 }

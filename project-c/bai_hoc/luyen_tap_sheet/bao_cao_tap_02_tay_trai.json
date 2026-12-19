@@ -1,0 +1,19 @@
+{
+  "ten_bai_hoc": "Bài 4: Tập tay trái Ode to Joy có chế độ chờ",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/bao_cao_ode_to_joy.json",
+  "phan_thoi_gian": "0-32",
+  "khuong": "2",
+  "to_mau_phim": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 65.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "0": "Tay trái chỉ dùng 2 phím: ngón út số 5 ở C3 và ngón cái số 1 ở G3.",
+    "16": "Đánh luân phiên C3 ngón 5 và G3 ngón 1, mỗi nốt giữ 2 phách.",
+    "28": "Chạm G3 ngón 1 rồi kết êm tại C3 bằng ngón 5."
+  }
+}

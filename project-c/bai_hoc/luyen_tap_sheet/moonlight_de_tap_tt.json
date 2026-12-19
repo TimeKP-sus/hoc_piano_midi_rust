@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 5: Tập riêng tay trái dải trầm E3 đến B2",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/moonlight_sonata_de.json",
+  "phan_thoi_gian": "0-36",
+  "khuong": "2",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 60.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "0": "Đặt cố định tay trái từ B2 đến E3: B2 ngón 5, C3 ngón 4, D3 ngón 3, E3 ngón 2.",
+    "3": "Giữ tròn mỗi nốt trầm đi xuống thật êm từ E3 qua D3, C3 về B2.",
+    "12": "Vào đoạn giai điệu giữ chắc E3, C3, B2 rồi quay lại E3.",
+    "24": "Lặp lại đường trầm đi xuống và giữ tròn E3 ngón 2 ở ô kết."
+  }
+}

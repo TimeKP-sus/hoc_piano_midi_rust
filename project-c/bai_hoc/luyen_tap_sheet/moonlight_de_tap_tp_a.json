@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn mở đầu B - E - G có chế độ chờ",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/moonlight_sonata_de.json",
+  "phan_thoi_gian": "0-12",
+  "khuong": "1",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 56.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "0": "Rải đều và nhẹ tay phải theo chùm B3 ngón 1, E4 ngón 2, G4 ngón 4.",
+    "6": "Chuyển ngón 1 sang C4 rồi mở nhẹ ngón 5 chạm A4.",
+    "9": "Chú ý hai phím đen D#4 ngón 2 và F#4 ngón 3 trước khi quay về B3, E4, G4."
+  }
+}

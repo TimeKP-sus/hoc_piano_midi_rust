@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use crate::{ hop_am::HopAm, sf2_read };
 use crate::cum_phim_dan::CumPhimDan;
-use godot::builtin::{ Color, Variant };
+use godot::builtin::{ Color, Variant, Vector2 };
 use godot::global::MidiMessage;
 use godot::meta::ToGodot;
 use godot::{
@@ -96,6 +96,20 @@ impl BanPhimMidi {
         });
     }
 
+    #[func]
+    pub fn bat_am_thanh_not(&mut self, so_phim: i32, luc: i32) {
+        if (0..=83).contains(&so_phim) {
+            sf2_read::bat_not_nhac(so_phim + 24, luc.clamp(1, 127));
+        }
+    }
+
+    #[func]
+    pub fn tat_am_thanh_not(&mut self, so_phim: i32) {
+        if (0..=83).contains(&so_phim) {
+            sf2_read::tat_not_nhac(so_phim + 24);
+        }
+    }
+
     fn kiem_tra_phim_midi(&mut self, event: Gd<InputEvent>) {
         if let Ok(midi_event) = event.try_cast::<InputEventMidi>() {
             let tha_phim: MidiMessage = midi_event.get_message();
@@ -104,7 +118,6 @@ impl BanPhimMidi {
 
             match tha_phim {
                 MidiMessage::NOTE_ON if luc > 0 => {
-                    // Phát âm thanh SF2 trước khi dispatch tín hiệu Godot để giảm độ trễ input-to-audio
                     sf2_read::bat_not_nhac(nut, luc);
                     self.bam_phim(nut - 24);
                 }
@@ -290,6 +303,60 @@ impl BanPhimMidi {
         }
     }
 
+    fn lay_cum_ref(&self, id_cum: i32) -> Option<&Gd<CumPhimDan>> {
+        match id_cum {
+            1 => self.cum_1.as_ref(),
+            2 => self.cum_2.as_ref(),
+            3 => self.cum_3.as_ref(),
+            4 => self.cum_4.as_ref(),
+            5 => self.cum_5.as_ref(),
+            6 => self.cum_6.as_ref(),
+            7 => self.cum_7.as_ref(),
+            _ => None,
+        }
+    }
+
+    /// Trả về tọa độ đích toàn cục (global) để đầu ngón tay đặt lên phím `id_not` (0..=83) và cờ `la_phim_den`.
+    /// - Phím trắng: giữa ngang, 74% từ trên xuống.
+    /// - Phím đen: giữa ngang, 80% từ trên xuống.
+    pub fn lay_vi_tri_phim(&self, id_not: i32) -> Option<(Vector2, bool)> {
+        if !(0..=83).contains(&id_not) {
+            return None;
+        }
+        let id_cum: i32 = id_not / 12 + 1;
+        let so_phim_trong_cum: i32 = (id_not % 12) + 1;
+        let cum = self.lay_cum_ref(id_cum)?;
+        if !cum.is_instance_valid() {
+            return None;
+        }
+        let (rect, la_den) = cum.bind().lay_global_rect_phim(so_phim_trong_cum)?;
+        if rect.size.x <= 0.0 || rect.size.y <= 0.0 {
+            return None;
+        }
+        let ty_le_y = if la_den { 0.80 } else { 0.74 };
+        let dich = Vector2::new(
+            rect.position.x + rect.size.x * 0.5,
+            rect.position.y + rect.size.y * ty_le_y,
+        );
+        Some((dich, la_den))
+    }
+
+    /// Đo kích thước thực tế (global) của một phím trắng trên bàn phím ảo để scale ngón tay theo tỷ lệ.
+    pub fn lay_kich_thuoc_phim_trang(&self) -> Option<Vector2> {
+        for id_cum in [4, 1, 2, 3, 5, 6, 7] {
+            if let Some(cum) = self.lay_cum_ref(id_cum) {
+                if cum.is_instance_valid() {
+                    if let Some((rect, _)) = cum.bind().lay_global_rect_phim(1) {
+                        if rect.size.x > 1.0 && rect.size.y > 1.0 {
+                            return Some(rect.size);
+                        }
+                    }
+                }
+            }
+        }
+        None
+    }
+
     #[func]
     pub fn to_phim(&mut self, so_phim: i32, mau: Color) {
         let id_cum: i32 = so_phim / 12 + 1;
@@ -328,12 +395,13 @@ impl BanPhimMidi {
 
     pub fn bam_phim(&mut self, so_phim: i32) {
         self.danh_sach_phim_bam.insert(so_phim);
-        self.base_mut().emit_signal("phim_vua_duoc_bam", &[so_phim.to_variant()]);
-        self.cat_nhat_danh_sach_phim_bam();
 
         let id_cum: i32 = so_phim / 12 + 1;
         let so_phim_trong_cum = (so_phim % 12) + 1;
         self.goi_cum_phim_deferred(id_cum, "bam_phim_thu", &[so_phim_trong_cum.to_variant()]);
+
+        self.base_mut().emit_signal("phim_vua_duoc_bam", &[so_phim.to_variant()]);
+        self.cat_nhat_danh_sach_phim_bam();
     }
 
     pub fn bam_phim_tu_chuot(&mut self, so_phim: i32) {
@@ -344,11 +412,12 @@ impl BanPhimMidi {
     pub fn tha_phim(&mut self, so_phim: i32) {
         self.danh_sach_phim_bam.remove(&so_phim);
         self.cat_nhat_danh_sach_phim_bam();
-        self.base_mut().emit_signal("phim_vua_duoc_nha", &[so_phim.to_variant()]);
 
         let id_cum: i32 = so_phim / 12 + 1;
         let so_phim_trong_cum = (so_phim % 12) + 1;
         self.goi_cum_phim_deferred(id_cum, "tha_phim_thu", &[so_phim_trong_cum.to_variant()]);
+
+        self.base_mut().emit_signal("phim_vua_duoc_nha", &[so_phim.to_variant()]);
     }
 
     pub fn tha_phim_tu_chuot(&mut self, so_phim: i32) {

@@ -1,0 +1,40 @@
+{
+  "ten_chuong": "Beethoven - Für Elise — Bản Dễ",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen nốt chính Für Elise bản dễ",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/fur_elise_de_tim_not.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Cảm âm giai điệu Für Elise bản dễ",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/fur_elise_de_nghe_not.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_de_tap_tp_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Tập tay phải Đoạn B có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_de_tap_tp_b.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Tập riêng tay trái giữ nhịp trầm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_de_tap_tt.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Ghép 2 tay Für Elise bản dễ tốc độ chậm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/fur_elise_de_tap_2tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Chơi hoàn chỉnh Für Elise bản dễ",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/fur_elise_de.json"
+    }
+  ]
+}

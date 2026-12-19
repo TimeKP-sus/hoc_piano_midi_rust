@@ -16,5 +16,14 @@
     "Chạy ngón đi lên từ Đô đến Son qua các phím C4, D4, E4, F4 và G4.",
     "Chạy ngón đi xuống từ Son về Đô qua các phím G4, F4, E4, D4 và C4.",
     "Thử thách: bấm đồng thời ba phím C4, E4 và G4 bằng ngón 1, ngón 3 và ngón 5 tay phải để tạo thành hợp âm Đô trưởng."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1",
+    "p1 p2 p3",
+    "p4 p5",
+    "p1 p2 p3 p4 p5",
+    "p5 p4 p3 p2 p1",
+    "p1_p3_p5"
+  ],
+  "hien_thi_ban_tay": true
 }

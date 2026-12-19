@@ -58,6 +58,7 @@ func _on_hoc_nghe_not_xong_het_bai() -> void:
 		ve_ds_btn.text = tr("HOCNGHE_BACK_TO_CREATE")
 
 	ten.text = tr("HOCNGHE_LESSON_VALUE") % str(hoc_nghe_not.get_ten_bai_hoc())
+	_dieu_chinh_co_chu_ten(ten.text)
 	nguoi_tao.text = tr("HOCNGHE_CREATOR_VALUE") % str(hoc_nghe_not.get_nguoi_tao())
 
 	# Lấy dữ liệu thống kê từ Node Rust
@@ -109,3 +110,18 @@ func _on_hoc_nghe_not_xong_het_bai() -> void:
 	else:
 		danh_gia.text = "F"
 		danh_gia.modulate = Color.GRAY
+
+func _dieu_chinh_co_chu_ten(noi_dung: String) -> void:
+	if ten == null or ten.label_settings == null:
+		return
+	var ls: LabelSettings = ten.label_settings.duplicate()
+	var do_dai := noi_dung.length()
+	if do_dai > 75:
+		ls.font_size = 24
+	elif do_dai > 48:
+		ls.font_size = 28
+	elif do_dai > 30:
+		ls.font_size = 32
+	else:
+		ls.font_size = 36
+	ten.label_settings = ls

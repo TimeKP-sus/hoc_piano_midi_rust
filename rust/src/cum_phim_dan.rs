@@ -1,5 +1,5 @@
 use godot::{
-    builtin::{ Color, GString, Vector2 },
+    builtin::{ Color, GString, Rect2, Vector2 },
     classes::{ Control, IControl, Input, InputEvent, InputEventMouse, Label, TextureRect },
     global::MouseButton,
     obj::{ Base, Gd, WithBaseField },
@@ -40,6 +40,18 @@ impl CumPhimDan {
                 phim.set_modulate(mau);
             }
         }
+    }
+
+    /// Trả về hình chữ nhật toàn cục (`Rect2`) của phím (1..=12) và cờ `la_phim_den`.
+    pub fn lay_global_rect_phim(&self, so_phim_trong_cum: i32) -> Option<(Rect2, bool)> {
+        if !(1..=12).contains(&so_phim_trong_cum) {
+            return None;
+        }
+        let phim = self.cac_phim[(so_phim_trong_cum - 1) as usize].as_ref()?;
+        if !phim.is_instance_valid() {
+            return None;
+        }
+        Some((phim.get_global_rect(), Self::la_phim_den(so_phim_trong_cum)))
     }
 
     fn tinh_so_phim_toan_cuc(&self, so_phim_trong_cum: i32) -> i32 {

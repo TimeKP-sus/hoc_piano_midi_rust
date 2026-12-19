@@ -42,18 +42,20 @@ toc_do = 80.0
 hien_thi_thoi_gian = true
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.04375
+anchor_top = -0.013888888
+anchor_right = 0.9994792
+anchor_bottom = 0.9861111
 metadata/_edit_use_anchors_ = true
 
 [node name="ThanhThongTin" type="Panel" parent="." unique_id=1484156686]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = -16.0
-offset_bottom = 82.0
+anchors_preset = -1
+anchor_left = 0.008333334
+anchor_top = 0.011111111
+anchor_right = 0.9916667
+anchor_bottom = 0.075925924
 grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="HBox" type="HBoxContainer" parent="ThanhThongTin" unique_id=1734312126]
 layout_mode = 1
@@ -460,15 +462,13 @@ anchor_right = 1.0010417
 [node name="ThanhCongCuSoan" type="Panel" parent="." unique_id=1235392015]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.8611111
-anchor_right = 1.0
-anchor_bottom = 0.8611111
-offset_left = 16.0
-offset_top = -90.0
-offset_right = -16.0
-offset_bottom = -6.0
+anchor_left = 0.008333334
+anchor_top = 0.78518516
+anchor_right = 0.9916667
+anchor_bottom = 0.85555553
 grow_horizontal = 2
 grow_vertical = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="VBox" type="VBoxContainer" parent="ThanhCongCuSoan" unique_id=1080467951]
 layout_mode = 1

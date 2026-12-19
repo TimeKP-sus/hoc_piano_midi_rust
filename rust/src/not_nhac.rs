@@ -1,4 +1,5 @@
 use godot::builtin::{ Color, GString, NodePath, Rect2, Variant, Vector2 };
+use godot::classes::tween::{ EaseType, TransitionType };
 use godot::classes::{ Area2D, CollisionShape2D, IArea2D, Label, Object, Panel, RectangleShape2D, Tween };
 use godot::obj::{ Gd, NewGd, WithBaseField };
 use godot::{ obj::Base, prelude::{ godot_api, GodotClass } };
@@ -139,6 +140,7 @@ impl NotNhac {
         if let Some(label) = self.label_ten.as_mut() {
             label.set_position(self.label_pos_goc);
             label.set_scale(self.label_scale_goc);
+            label.set_modulate(Color::from_rgba(1.0, 1.0, 1.0, 1.0));
         }
 
         self.set_mau_not(mau_not);
@@ -204,12 +206,35 @@ impl NotNhac {
             }
             self.base_mut().queue_redraw();
         } else if chon {
-            self.base_mut().set_modulate(Color::from_rgba(1.4, 1.4, 0.3, 1.0));
-            self.base_mut().set_scale(Vector2::new(1.15, 1.15));
-        } else {
+            self.dam_bao_cache_node();
             self.base_mut().set_modulate(Color::from_rgba(1.0, 1.0, 1.0, 1.0));
-            let ti_le = if co_thang_giang(self.id_not) { 0.8 } else { 1.0 };
-            self.base_mut().set_scale(Vector2::new(ti_le, ti_le));
+            self.base_mut().set_scale(Vector2::new(1.10, 1.10));
+            if let Some(panel) = self.panel_nen.as_mut() {
+                panel.set_self_modulate(Color::from_rgba(1.0, 0.94, 0.30, 1.0));
+            }
+            if let Some(label) = self.label_ten.as_mut() {
+                label.set_modulate(Color::from_rgba(0.05, 0.08, 0.14, 1.0));
+            }
+        } else {
+            self.dam_bao_cache_node();
+            self.base_mut().set_modulate(Color::from_rgba(1.0, 1.0, 1.0, 1.0));
+            self.base_mut().set_scale(Vector2::new(1.0, 1.0));
+            let mau_hien_tai = self.mau_not.clone();
+            self.set_mau_not(&mau_hien_tai);
+            if co_thang_giang(self.id_not) {
+                if let Some(panel) = self.panel_nen.as_mut() {
+                    let mau_cu = panel.get_self_modulate();
+                    panel.set_self_modulate(Color::from_rgba(
+                        (mau_cu.r * 0.8).max(0.0),
+                        (mau_cu.g * 0.8).max(0.0),
+                        (mau_cu.b * 0.8).max(0.0),
+                        mau_cu.a,
+                    ));
+                }
+            }
+            if let Some(label) = self.label_ten.as_mut() {
+                label.set_modulate(Color::from_rgba(1.0, 1.0, 1.0, 1.0));
+            }
         }
     }
 
@@ -218,18 +243,20 @@ impl NotNhac {
         self.da_duoc_danh = true;
         self.huy_tween_hien_tai();
 
-        self.base_mut().set_modulate(Color::from_rgba(1.0, 0.9, 0.2, 1.0));
-        self.base_mut().set_scale(Vector2::new(1.2, 1.2));
+        self.base_mut().set_modulate(Color::from_rgba(1.38, 1.28, 0.65, 1.0));
+        self.base_mut().set_scale(Vector2::new(1.24, 1.24));
 
         let doi_tuong = self.base().clone().upcast::<Object>();
 
         let tween_opt = self.base_mut().create_tween();
         if let Some(mut tween) = tween_opt {
+            tween.set_trans(TransitionType::CUBIC);
+            tween.set_ease(EaseType::OUT);
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("scale"),
-                &Variant::from(Vector2::new(1.05, 1.05)),
-                0.15
+                &Variant::from(Vector2::new(1.06, 1.06)),
+                0.14
             );
             self.active_tween = Some(tween);
         }
@@ -243,17 +270,20 @@ impl NotNhac {
 
         let tween_opt = self.base_mut().create_tween();
         if let Some(mut tween) = tween_opt {
+            tween.set_parallel();
+            tween.set_trans(TransitionType::CUBIC);
+            tween.set_ease(EaseType::OUT);
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("modulate"),
-                &Variant::from(Color::from_rgba(0.2, 0.8, 1.0, 0.0)),
-                0.2
+                &Variant::from(Color::from_rgba(0.45, 0.98, 1.0, 0.0)),
+                0.18
             );
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("scale"),
-                &Variant::from(Vector2::new(0.8, 0.8)),
-                0.2
+                &Variant::from(Vector2::new(1.18, 1.18)),
+                0.18
             );
             self.active_tween = Some(tween);
         }
@@ -261,23 +291,26 @@ impl NotNhac {
 
     pub fn da_danh_trat(&mut self) {
         self.huy_tween_hien_tai();
-        self.base_mut().set_modulate(Color::from_rgba(1.0, 0.2, 0.2, 0.8));
+        self.base_mut().set_modulate(Color::from_rgba(1.35, 0.18, 0.18, 0.95));
 
         let doi_tuong = self.base().clone().upcast::<Object>();
 
         let tween_opt = self.base_mut().create_tween();
         if let Some(mut tween) = tween_opt {
+            tween.set_parallel();
+            tween.set_trans(TransitionType::CUBIC);
+            tween.set_ease(EaseType::OUT);
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("scale"),
-                &Variant::from(Vector2::new(0.5, 0.5)),
-                0.3
+                &Variant::from(Vector2::new(0.62, 0.62)),
+                0.26
             );
             tween.tween_property(
                 &doi_tuong,
                 &NodePath::from("modulate"),
-                &Variant::from(Color::from_rgba(1.0, 0.1, 0.1, 0.0)),
-                0.3
+                &Variant::from(Color::from_rgba(1.0, 0.08, 0.08, 0.0)),
+                0.26
             );
             self.active_tween = Some(tween);
         }
@@ -287,12 +320,12 @@ impl NotNhac {
         self.mau_not = mau.to_string();
         self.dam_bao_cache_node();
         let mau_sac: Color = match mau {
-            "1" => Color::from_rgba(0.85, 0.25, 0.25, 1.0),
-            "2" => Color::from_rgba(0.2, 0.75, 0.35, 1.0),
-            "3" => Color::from_rgba(0.25, 0.55, 0.9, 1.0),
-            "4" => Color::from_rgba(0.95, 0.75, 0.15, 1.0),
-            "5" => Color::from_rgba(0.6, 0.3, 0.8, 1.0),
-            _ => Color::from_rgba(0.88, 0.88, 0.88, 1.0),
+            "1" => Color::from_rgba(0.76, 0.28, 0.20, 1.0),
+            "2" => Color::from_rgba(0.14, 0.68, 0.36, 1.0),
+            "3" => Color::from_rgba(0.18, 0.52, 0.90, 1.0),
+            "4" => Color::from_rgba(0.96, 0.78, 0.14, 1.0),
+            "5" => Color::from_rgba(0.58, 0.28, 0.86, 1.0),
+            _ => Color::from_rgba(0.48, 0.56, 0.66, 1.0),
         };
 
         if let Some(panel) = self.panel_nen.as_mut() {
@@ -363,9 +396,9 @@ impl NotNhac {
             let chieu_cao_moi: f32 = size.y * 0.9; 
             panel.set_size(Vector2::new(size.x, chieu_cao_moi));
             
-            // Căn giữa lại trục Y sau khi thu nhỏ
+            // Căn giữa chính xác trục Y sau khi thu nhỏ
             let pos: Vector2 = panel.get_position();
-            panel.set_position(Vector2::new(pos.x, pos.y + 3.0));
+            panel.set_position(Vector2::new(pos.x, pos.y + (size.y - chieu_cao_moi) * 0.5));
             
             // Làm đậm màu nền hiện tại lên một chút (giảm độ sáng RGB đi 20%)
             let mau_cu: Color = panel.get_self_modulate();
@@ -378,11 +411,11 @@ impl NotNhac {
             panel.set_self_modulate(mau_dam_hon);
         }
 
-        // 2. Thu nhỏ chữ
+        // 2. Thu nhỏ chữ và căn giữa theo chiều cao mới
         if let Some(label) = self.label_ten.as_mut() {
             label.set_scale(Vector2::new(0.9, 0.9));
             let label_pos: Vector2 = label.get_position();
-            label.set_position(Vector2::new(label_pos.x, label_pos.y + 2.0));
+            label.set_position(Vector2::new(label_pos.x, label_pos.y + 1.0));
         }
     }
 }

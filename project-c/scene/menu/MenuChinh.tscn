@@ -115,17 +115,18 @@ outline_size = 6
 outline_color = Color(0.13657826, 0.483451, 0.7225683, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_chon_loai"]
-bg_color = Color(0.02, 0.16, 0.28, 0.96)
+bg_color = Color(0.08, 0.3, 0.48, 0.96)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.4, 0.78, 1, 1)
+border_color = Color(0.6, 0.9, 1, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-shadow_size = 20
+shadow_color = Color(0, 0.08, 0.16, 0.38)
+shadow_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjnyv"]
 content_margin_left = 28.0
@@ -162,8 +163,8 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nen_menu")
 
 [node name="110215" type="Sprite2D" parent="." unique_id=1849311134]
-position = Vector2(965.49994, 530.5)
-scale = Vector2(1.9350001, 1.6296852)
+position = Vector2(965.49994, 532.49994)
+scale = Vector2(1.9350001, 1.6236881)
 texture = ExtResource("1_4nvyv")
 
 [node name="CumTieuDe" type="VBoxContainer" parent="." unique_id=347353530]

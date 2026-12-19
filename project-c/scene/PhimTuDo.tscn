@@ -4,99 +4,37 @@
 [ext_resource type="Texture2D" uid="uid://bm5pmi4eqammk" path="res://asset/nen1.jpg" id="1_uelcm"]
 [ext_resource type="Script" uid="uid://b4npbwypdnpko" path="res://gd/phim_tu_do.gd" id="2_script"]
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="3_font"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_bar"]
-bg_color = Color(0.06, 0.08, 0.12, 0.95)
-border_width_bottom = 3
-border_color = Color(0.28, 0.34, 0.45, 0.9)
-shadow_color = Color(0, 0, 0, 0.5)
-shadow_size = 15
+[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="4_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("3_font")
-font_size = 28
-font_color = Color(0.45, 0.85, 1, 1)
-outline_size = 5
+font_size = 26
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_blue"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.16, 0.38, 0.68, 0.95)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_file"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.03, 0.14, 0.25, 0.88)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.35, 0.6, 0.95, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_red"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.75, 0.2, 0.25, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.95, 0.4, 0.4, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.18, 0.22, 0.28, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.35, 0.42, 0.52, 0.9)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.25, 0.3, 0.38, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.5, 0.6, 0.75, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_green"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.15, 0.55, 0.32, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.3, 0.8, 0.5, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+border_width_bottom = 2
+border_color = Color(0.4, 0.82, 1, 0.78)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_filename"]
 font = ExtResource("3_font")
-font_size = 20
-font_color = Color(0.95, 0.95, 0.5, 1)
-outline_size = 5
-outline_color = Color(0, 0, 0, 0.85)
-shadow_size = 3
-shadow_color = Color(0, 0, 0, 0.6)
+font_size = 19
+font_color = Color(1, 0.94, 0.55, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.9)
 
 [node name="PhimTuDo" type="PhimTuDo" unique_id=1018267489]
 anchors_preset = 15
@@ -104,6 +42,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("2_script")
 
 [node name="Nen1" type="Sprite2D" parent="." unique_id=2017986007]
@@ -114,7 +53,7 @@ texture = ExtResource("1_uelcm")
 [node name="VungNotBay" type="Control" parent="." unique_id=971412961]
 clip_contents = true
 layout_mode = 1
-anchor_top = 0.08
+anchor_top = 0.085
 anchor_right = 1.0
 anchor_bottom = 0.84
 grow_horizontal = 2
@@ -128,23 +67,24 @@ offset_top = -167.0
 
 [node name="ThanhThongTin" type="Panel" parent="." unique_id=1930909397]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 0.06944445
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 82.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bar")
-metadata/_edit_use_anchors_ = true
 
 [node name="HBox" type="HBoxContainer" parent="ThanhThongTin" unique_id=1577694295]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.015625
-anchor_right = 0.984375
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 15
-metadata/_edit_use_anchors_ = true
+theme_override_constants/separation = 12
 
 [node name="TieuDe" type="Label" parent="ThanhThongTin/HBox" unique_id=545074159]
 layout_mode = 2
@@ -157,10 +97,9 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(110, 46)
 layout_mode = 2
 size_flags_vertical = 4
-tooltip_text = "Mở file bản ghi JSON (Ctrl+O)"
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
+tooltip_text = "Mở tệp bản ghi JSON (Ctrl+O)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "PHIMTUDO_OPEN"
 
 [node name="LuuFile_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=409876789]
@@ -168,65 +107,66 @@ custom_minimum_size = Vector2(110, 46)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Lưu bản ghi hiện tại (Ctrl+S)"
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 17
 text = "PHIMTUDO_SAVE"
 
 [node name="GhiAm_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1220161293]
-custom_minimum_size = Vector2(150, 46)
+custom_minimum_size = Vector2(140, 46)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
+tooltip_text = "Bắt đầu ghi âm phần trình diễn"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
+theme_override_font_sizes/font_size = 17
 text = "PHIMTUDO_RECORD"
 
 [node name="Dung_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=502239572]
-custom_minimum_size = Vector2(120, 46)
+custom_minimum_size = Vector2(115, 46)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+tooltip_text = "Dừng ghi âm hoặc phát lại"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnOrange"
+theme_override_font_sizes/font_size = 17
 disabled = true
 text = "PHIMTUDO_STOP"
 
 [node name="Phat_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=621608894]
-custom_minimum_size = Vector2(150, 46)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
-text = "PHIMTUDO_PLAYBACK"
-
-[node name="VeMenu_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1751801296]
 custom_minimum_size = Vector2(140, 46)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Phát lại bản ghi hiện tại"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 17
+text = "PHIMTUDO_PLAYBACK"
+
+[node name="VeMenu_Btn" type="Button" parent="ThanhThongTin/HBox" unique_id=1751801296]
+custom_minimum_size = Vector2(125, 46)
+layout_mode = 2
+size_flags_vertical = 4
 tooltip_text = "Quay về Menu chính (Esc)"
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
 text = "PHIMTUDO_BACK_MENU"
 
 [node name="TenFilePhatLai_Label" type="Label" parent="." unique_id=84067417]
 visible = false
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 85.0
-offset_bottom = 120.0
+anchors_preset = -1
+anchor_left = 0.2
+anchor_right = 0.8
+offset_top = 92.0
+offset_bottom = 132.0
 grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_badge_file")
 text = "PHIMTUDO_NOW_PLAYING_DEFAULT"
 label_settings = SubResource("LabelSettings_filename")
 horizontal_alignment = 1
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="HopThoaiLuuFile" type="FileDialog" parent="." unique_id=5396781]
 title = "PHIMTUDO_SAVE_RECORDING"

@@ -1,0 +1,20 @@
+{
+  "ten_bai_hoc": "Bài 6: Ghép 2 tay Moonlight Sonata bản dễ tốc độ chậm",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/moonlight_sonata_de.json",
+  "phan_thoi_gian": "0-36",
+  "khuong": "12",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": false,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 62.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "0": "Giữ tay trái êm và dài ở phách đầu trong khi tay phải rải đều chùm B3, E4, G4.",
+    "12": "Tạo điểm nhấn dịu dàng ở các nốt đỉnh B4, C5, B4, A4, G4 của tay phải.",
+    "24": "Giữ nhịp 3/4 đều đặn, thả lỏng cổ tay cho tới nốt ngân cuối bài."
+  }
+}

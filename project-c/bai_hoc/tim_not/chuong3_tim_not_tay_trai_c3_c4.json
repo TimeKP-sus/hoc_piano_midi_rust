@@ -1,0 +1,23 @@
+{
+  "ten_bai_hoc": "Bài 2: Đánh phím đơn tay trái từ C3 đến C4",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "24 26 28 29 31",
+    "31 33 35 36",
+    "24 26 28 29 31 33 35 36",
+    "36 35 33 31 29 28 26 24"
+  ],
+  "cac_ghi_chu": [
+    "Khởi động nửa đầu quãng tám tay trái từ C3 đến G3 bằng năm ngón 5, 4, 3, 2 về ngón cái số 1 ở G3.",
+    "Từ G3 ngón 1 vắt ngón giữa số 3 qua ngón cái lên A3, tiếp theo B3 bằng ngón 2 và kết thúc ở C4 bằng ngón 1.",
+    "Ghép trọn quãng tám tay trái đi lên từ C3 đến C4 theo thứ tự ngón 5, 4, 3, 2, 1 rồi vắt ngón 3, 2, 1.",
+    "Đi xuống từ C4 về C3: bấm 1, 2, 3 về A3 rồi luồn ngón cái số 1 xuống dưới về G3, sau đó 2, 3, 4 và ngón út số 5 ở C3."
+  ],
+  "cac_mau_not": [
+    "t5 t4 t3 t2 t1",
+    "t1 t3 t2 t1",
+    "t5 t4 t3 t2 t1 t3 t2 t1",
+    "t1 t2 t3 t1 t2 t3 t4 t5"
+  ],
+  "hien_thi_ban_tay": true
+}

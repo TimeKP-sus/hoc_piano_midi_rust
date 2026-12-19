@@ -12,5 +12,12 @@
     "Cụm tiếp theo: bấm F#4 bằng ngón trỏ số 2 rồi sang phím đen G#4 bằng ngón giữa số 3.",
     "Câu đáp đi xuống: từ F#4 bằng ngón trỏ số 2 về phím đen D#4 bằng ngón cái số 1 rồi lặp lại.",
     "Ôn cố định thế tay phải đoạn 1 gồm ngón cái số 1 ở D#4, ngón trỏ số 2 ở F#4, ngón giữa số 3 ở G#4 và ngón út số 5 ở B4."
-  ]
+  ],
+  "cac_mau_not": [
+    "p2 p2 p5",
+    "p2 p2 p3 p3",
+    "p2 p1 p2 p1",
+    "p1 p2 p3 p5"
+  ],
+  "hien_thi_ban_tay": true
 }

@@ -1,0 +1,40 @@
+{
+  "ten_chuong": "Chương Báo Cáo Đồ Án",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Khởi động phím Đô, thế 5 ngón và hợp âm Đô trưởng",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/bao_cao_tim_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Cảm âm nhanh nốt liền kề và hợp âm Đô trưởng",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/bao_cao_nghe_not_01.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Tập tay phải Ode to Joy có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_01_tay_phai.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Tập tay trái Ode to Joy có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_02_tay_trai.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Ghép 2 tay Ode to Joy tốc độ chậm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_03_ghep_2_tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Chơi hoàn chỉnh Ode to Joy",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/bao_cao_ode_to_joy.json"
+    },
+    {
+      "ten_bai_hoc": "Video kiểm thử ứng dụng với Piano MIDI",
+      "loai_bai_hoc": "xem_video",
+      "duong_dan": "res://bai_hoc/xem_video/video_kim_th_ng_dng_vi_piano_midi_1797693314.json"
+    }
+  ]
+}

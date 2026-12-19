@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{ BTreeMap, HashSet };
 
 use godot::builtin::{ Callable, Color, GString, NodePath, PackedByteArray, Variant };
 use godot::classes::{
@@ -6,16 +6,19 @@ use godot::classes::{
     Button, CheckButton, Control, FileAccess, IControl, Label, Object, ResourceLoader,
     TranslationServer,
 };
+use godot::meta::ToGodot;
 use godot::obj::{ Gd, GdRef, NewGd, WithBaseField };
 use godot::{ obj::Base, prelude::{ GodotClass, godot_api } };
 
 use crate::ban_phim_midi::BanPhimMidi;
+use crate::ban_tay::BanTay;
 use crate::doc_sheet_json;
 use crate::du_lieu_lich_su::DuLieuLichSu;
 use crate::khuong_nhac::{ KhuongNhac, TOA_DO_X_DICH };
 use crate::quan_ly_sheet::QuanLySheet;
 
 const NGUONG_LECH_AUDIO_GIAY: f32 = 0.12;
+const MAU_PHIM_SAI: Color = Color::from_rgba(1.0, 0.08, 0.08, 1.0);
 
 #[derive(GodotClass)]
 #[class(init, base = Control)]
@@ -25,6 +28,7 @@ pub struct ChoiSheet {
     diem: i32,
     diem_ky_luc: i32,
     ban_phim_midi_node: Option<Gd<BanPhimMidi>>,
+    ban_tay_node: Option<Gd<BanTay>>,
     quan_ly_sheet_node: Option<Gd<QuanLySheet>>,
     nhac_player: Option<Gd<AudioStreamPlayer2D>>,
     loi_player: Option<Gd<AudioStreamPlayer2D>>,
@@ -43,6 +47,8 @@ pub struct ChoiSheet {
     phan_luyen_tap: bool,
     #[export]
     duong_dan_bai_hoc: GString,
+    #[export]
+    kiem_tra_bam_sai_phim: bool,
 
     cho_phep_phat_nhac: bool,
     cho_phep_phat_loi: bool,
@@ -60,10 +66,15 @@ pub struct ChoiSheet {
     so_phim_tot: i32,
     so_phim_kha: i32,
     so_phim_truot: i32,
+    so_phim_sai: i32,
+    cac_phim_to_sai: HashSet<i32>,
 }
 
 #[godot_api]
 impl ChoiSheet {
+    #[signal]
+    fn phim_bi_bam_sai(so_phim: i32, tong_so_phim_sai: i32);
+
     #[func]
     pub fn get_diem(&self) -> i32 {
         self.diem
@@ -79,6 +90,17 @@ impl ChoiSheet {
     #[func]
     pub fn get_so_phim_truot(&self) -> i32 {
         self.so_phim_truot
+    }
+    #[func]
+    pub fn get_so_phim_sai(&self) -> i32 {
+        self.so_phim_sai
+    }
+    #[func]
+    pub fn bat_tat_kiem_tra_bam_sai_phim(&mut self, bat: bool) {
+        self.kiem_tra_bam_sai_phim = bat;
+        if !bat {
+            self.xoa_to_mau_cac_phim_sai();
+        }
     }
 
     /// Tải file âm thanh hỗ trợ cả file trong gói res:// và file nằm ngoài thư mục khi xuất game
@@ -345,23 +367,77 @@ impl ChoiSheet {
     pub fn cat_nhat_diem_label(&mut self, diem_moi: i32) {
         self.diem = diem_moi;
         if let Some(label) = self.diem_label.as_mut() {
-            let template = TranslationServer::singleton()
+            let template: String = TranslationServer::singleton()
                 .translate("CHOISHEET_SCORE_FORMAT")
                 .to_string();
             label.set_text(&template.replace("%d", &self.diem.to_string()));
         }
     }
 
+    fn xoa_to_mau_cac_phim_sai(&mut self) {
+        let danh_sach: Vec<i32> = self.cac_phim_to_sai.drain().collect();
+        for id_not in danh_sach {
+            self.xu_ly_not_ra_area(id_not);
+        }
+    }
+
+    fn hieu_ung_nhap_nhay_diem_sai(&mut self) {
+        let Some(mut label) = self.diem_label.clone() else {
+            return;
+        };
+        label.set_modulate(Color::from_rgba(1.3, 0.22, 0.22, 1.0));
+        let doi_tuong: Gd<Object> = label.upcast::<Object>();
+        if let Some(mut tween) = self.base_mut().create_tween() {
+            tween.tween_property(
+                &doi_tuong,
+                &NodePath::from("modulate"),
+                &Variant::from(Color::from_rgba(1.0, 1.0, 1.0, 1.0)),
+                0.28,
+            );
+        }
+    }
+
+    fn xu_ly_bam_sai_phim(&mut self, so_phim: i32) {
+        self.so_phim_sai += 1;
+        self.diem = (self.diem - 25).max(0);
+        self.cat_nhat_diem_label(self.diem);
+        self.hieu_ung_nhap_nhay_diem_sai();
+
+        if (0..=83).contains(&so_phim) {
+            self.cac_phim_to_sai.insert(so_phim);
+            if let Some(midi) = self.ban_phim_midi_node.as_mut() {
+                midi.bind_mut().to_phim(so_phim, MAU_PHIM_SAI);
+            }
+        }
+
+        let tong_sai = self.so_phim_sai;
+        self.base_mut().emit_signal(
+            "phim_bi_bam_sai",
+            &[so_phim.to_variant(), tong_sai.to_variant()],
+        );
+    }
+
     #[func]
     pub fn kiem_tra_phim(&mut self, so_phim: i32) {
-        let Some(qls) = self.quan_ly_sheet_node.as_mut() else {
+        let (ket_qua_bam, dang_choi_hop_le) = {
+            let Some(qls) = self.quan_ly_sheet_node.as_mut() else {
+                return;
+            };
+            let mut b = qls.bind_mut();
+            let ket_qua = b.xu_ly_bam_phim_sheet(so_phim);
+            let hop_le = b.dang_choi_sheet()
+                && (b.get_thoi_gian() >= 0.0 || b.co_not_trong_vung());
+            (ket_qua, hop_le)
+        };
+
+        let Some((vi_tri_x, chieu_dai_duoi)) = ket_qua_bam else {
+            if self.kiem_tra_bam_sai_phim && dang_choi_hop_le {
+                self.xu_ly_bam_sai_phim(so_phim);
+            }
             return;
         };
 
-        let Some((vi_tri_x, chieu_dai_duoi)) = qls.bind_mut().xu_ly_bam_phim_sheet(so_phim) else {
-            return;
-        };
-
+        self.cac_phim_to_sai.remove(&so_phim);
         self.xu_ly_not_ra_area(so_phim);
 
         if chieu_dai_duoi < 0.0 {
@@ -370,7 +446,6 @@ impl ChoiSheet {
                 self.diem += 100;
                 self.so_phim_tot += 1;
             } else {
-                // Mọi nốt trong vùng đánh [90..170] đều có do_lech <= 40.0 nên không bị mất thống kê
                 self.diem += 50;
                 self.so_phim_kha += 1;
             }
@@ -380,6 +455,10 @@ impl ChoiSheet {
 
     #[func]
     pub fn xu_ly_nha_phim(&mut self, so_phim: i32) {
+        if self.cac_phim_to_sai.remove(&so_phim) {
+            self.xu_ly_not_ra_area(so_phim);
+        }
+
         let Some(qls) = self.quan_ly_sheet_node.as_mut() else {
             return;
         };
@@ -397,7 +476,6 @@ impl ChoiSheet {
                 self.diem += 50;
                 self.so_phim_kha += 1;
             } else {
-                // Nhả phím quá sớm so với độ dài đuôi nốt
                 self.so_phim_truot += 1;
             }
             self.cat_nhat_diem_label(self.diem);
@@ -423,6 +501,15 @@ impl ChoiSheet {
         self.so_phim_tot = 0;
         self.so_phim_kha = 0;
         self.so_phim_truot = 0;
+        self.so_phim_sai = 0;
+        self.xoa_to_mau_cac_phim_sai();
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            if self.phan_luyen_tap {
+                bt.bind_mut().xoa_tat_ca_goi_y();
+            } else {
+                bt.bind_mut().bat_tat_ban_tay(false);
+            }
+        }
         self.da_bat_dau_nhac = false;
         self.da_bat_dau_loi = false;
         if let Some(np) = self.nhac_player.as_mut() {
@@ -439,7 +526,6 @@ impl ChoiSheet {
     }
 
     /// Công thức thống nhất giữa Rust (lưu lịch sử) và GDScript (màn hình tổng kết):
-    /// Tốt = 100%, Khá = 50%, Trật = 0%
     #[func]
     pub fn lay_ti_le_hoan_thanh(&self) -> f32 {
         let tong_not = self
@@ -447,8 +533,9 @@ impl ChoiSheet {
             .as_ref()
             .map(|q| q.bind().get_tong_so_not_sheet())
             .unwrap_or(0);
-        let da_xu_ly = self.so_phim_tot + self.so_phim_kha + self.so_phim_truot;
-        let mau_so = tong_not.max(da_xu_ly);
+        let da_xu_ly: i32 = self.so_phim_tot + self.so_phim_kha + self.so_phim_truot;
+        let phat_sai: i32 = if self.kiem_tra_bam_sai_phim { self.so_phim_sai } else { 0 };
+        let mau_so: i32 = tong_not.max(da_xu_ly) + phat_sai;
         if mau_so <= 0 {
             return 0.0;
         }
@@ -479,14 +566,17 @@ impl ChoiSheet {
         if let Some(lp) = self.loi_player.as_mut() {
             lp.stop();
         }
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().xoa_tat_ca_goi_y();
+        }
 
         if self.duong_dan_bai_hoc.is_empty() || self.che_do_choi_thu {
             return;
         }
-        let ti_le = self.lay_ti_le_hoan_thanh();
-        let hang = DuLieuLichSu::tinh_hang(ti_le);
-        let che_do = self.lay_ten_che_do_luu();
-        let path_str = self.duong_dan_bai_hoc.to_string();
+        let ti_le: f32 = self.lay_ti_le_hoan_thanh();
+        let hang: &str = DuLieuLichSu::tinh_hang(ti_le);
+        let che_do: &str = self.lay_ten_che_do_luu();
+        let path_str: String = self.duong_dan_bai_hoc.to_string();
 
         let mut ls: DuLieuLichSu = DuLieuLichSu::doc_lich_su();
         self.diem_ky_luc = ls
@@ -499,12 +589,12 @@ impl ChoiSheet {
 
     fn lay_mau_to_phim(mau: &str) -> Color {
         match mau {
-            "1" => Color::from_rgba(0.85, 0.25, 0.25, 0.75),
-            "2" => Color::from_rgba(0.2, 0.75, 0.35, 0.75),
-            "3" => Color::from_rgba(0.25, 0.55, 0.9, 0.75),
-            "4" => Color::from_rgba(0.95, 0.75, 0.15, 0.75),
-            "5" => Color::from_rgba(0.6, 0.3, 0.8, 0.75),
-            _ => Color::from_rgba(0.2, 0.85, 1.0, 0.75),
+            "1" => Color::from_rgba(0.76, 0.28, 0.20, 0.90),
+            "2" => Color::from_rgba(0.14, 0.68, 0.36, 0.88),
+            "3" => Color::from_rgba(0.18, 0.52, 0.90, 0.88),
+            "4" => Color::from_rgba(0.96, 0.78, 0.14, 0.90),
+            "5" => Color::from_rgba(0.58, 0.28, 0.86, 0.88),
+            _ => Color::from_rgba(0.24, 0.78, 0.94, 0.85),
         }
     }
 
@@ -536,8 +626,8 @@ impl ChoiSheet {
             return;
         }
 
-        let nhip_hien_tai = nhip_bat_dau + thoi_gian * bpm / 60.0;
-        let pos = self
+        let nhip_hien_tai: f32 = nhip_bat_dau + thoi_gian * bpm / 60.0;
+        let pos: usize = self
             .cac_ghi_chu_da_sap_xep
             .partition_point(|(nhip, _)| *nhip <= nhip_hien_tai);
         let chi_so_moi = pos.checked_sub(1);
@@ -570,6 +660,36 @@ impl ChoiSheet {
                 let mut midi_bind = midi.bind_mut();
                 for (id_not, mau_not) in ds {
                     midi_bind.to_phim(id_not, Self::lay_mau_to_phim(&mau_not));
+                }
+            }
+        }
+    }
+
+    #[func]
+    pub fn bat_tat_huong_dan_dat_tay(&mut self, bat: bool) {
+        // Bắt buộc TẮT hoàn toàn trong chế độ Chơi Sheet hoàn chỉnh (!phan_luyen_tap)
+        let cho_phep: bool = bat && self.phan_luyen_tap;
+        if let Some(qls) = self.quan_ly_sheet_node.as_mut() {
+            qls.bind_mut().bat_tat_ban_tay(cho_phep);
+        }
+        if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/huong_dan_dat_tay") {
+            chk.set_pressed_no_signal(cho_phep);
+        }
+        if let Some(mut chk_midi) = self.base().try_get_node_as::<CheckButton>("MIDI/PanelCaiDatDan/VBox/CheckHienBanTay") {
+            chk_midi.set_pressed_no_signal(cho_phep);
+        }
+        if let Some(bt) = self.ban_tay_node.as_mut() {
+            bt.bind_mut().bat_tat_ban_tay(cho_phep);
+            if cho_phep {
+                if let Some(qls) = self.quan_ly_sheet_node.as_ref() {
+                    let (ds_k1, ds_k2) = qls.bind().lay_cac_not_theo_khuong_trong_vung();
+                    let mut bt_bind = bt.bind_mut();
+                    for (id_not, mau_not) in ds_k1 {
+                        bt_bind.xu_ly_not_vao_k1(id_not, GString::from(&mau_not));
+                    }
+                    for (id_not, mau_not) in ds_k2 {
+                        bt_bind.xu_ly_not_vao_k2(id_not, GString::from(&mau_not));
+                    }
                 }
             }
         }
@@ -623,6 +743,7 @@ impl ChoiSheet {
 impl IControl for ChoiSheet {
     fn ready(&mut self) {
         self.ban_phim_midi_node = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano");
+        self.ban_tay_node = self.base().try_get_node_as::<BanTay>("BanTay");
         self.quan_ly_sheet_node = self.base().try_get_node_as::<QuanLySheet>("QuanLySheet");
         self.nhac_player = self.base().try_get_node_as::<AudioStreamPlayer2D>("nhac");
         self.loi_player = self.base().try_get_node_as::<AudioStreamPlayer2D>("loi");
@@ -672,13 +793,19 @@ impl IControl for ChoiSheet {
                 chk.connect("toggled", &call_to_phim);
             }
         }
+        let call_dat_tay = self.base().callable("bat_tat_huong_dan_dat_tay");
+        if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/huong_dan_dat_tay") {
+            if !chk.is_connected("toggled", &call_dat_tay) {
+                chk.connect("toggled", &call_dat_tay);
+            }
+        }
         let call_nhac = self.base().callable("bat_tat_phat_nhac");
         if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/bat_tat_nhac") {
             if !chk.is_connected("toggled", &call_nhac) {
                 chk.connect("toggled", &call_nhac);
             }
         }
-        let call_loi = self.base().callable("bat_tat_phat_loi");
+        let call_loi: Callable = self.base().callable("bat_tat_phat_loi");
         if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/bat_tat_loi") {
             if !chk.is_connected("toggled", &call_loi) {
                 chk.connect("toggled", &call_loi);
@@ -701,6 +828,7 @@ impl IControl for ChoiSheet {
                         qls_bind.bat_tat_am_thanh_nhip(du_lieu_lt.cho_phep_am_thanh_nhip);
                         qls_bind.bat_tat_hien_thi_ten_khac(du_lieu_lt.hien_thi_ten_khac);
                         qls_bind.bat_tat_to_mau_phim(du_lieu_lt.to_mau_phim);
+                        qls_bind.bat_tat_ban_tay(du_lieu_lt.hien_thi_ban_tay);
 
                         qls_bind.khoi_tao_sheet(
                             du_lieu_lt.duong_dan_sheet.into(),
@@ -726,6 +854,15 @@ impl IControl for ChoiSheet {
                     if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/to_mau_phim") {
                         chk.set_pressed_no_signal(du_lieu_lt.to_mau_phim);
                     }
+                    if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/huong_dan_dat_tay") {
+                        chk.set_pressed_no_signal(du_lieu_lt.hien_thi_ban_tay);
+                    }
+                    if let Some(mut chk_midi) = self.base().try_get_node_as::<CheckButton>("MIDI/PanelCaiDatDan/VBox/CheckHienBanTay") {
+                        chk_midi.set_pressed_no_signal(du_lieu_lt.hien_thi_ban_tay);
+                    }
+                    if let Some(bt) = self.ban_tay_node.as_mut() {
+                        bt.bind_mut().bat_tat_ban_tay(du_lieu_lt.hien_thi_ban_tay);
+                    }
                     if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/bat_tat_nhac") {
                         chk.set_pressed_no_signal(du_lieu_lt.phat_nhac);
                     }
@@ -744,7 +881,21 @@ impl IControl for ChoiSheet {
                 self.cho_phep_phat_nhac = true;
                 self.cho_phep_phat_loi = true;
                 if let Some(quan_ly_sheet) = self.quan_ly_sheet_node.as_mut() {
-                    quan_ly_sheet.bind_mut().khoi_tao_sheet(duong_dan, "".into(), "".into());
+                    let mut qls_bind = quan_ly_sheet.bind_mut();
+                    qls_bind.set_che_do_luyen_tap(false);
+                    qls_bind.bat_tat_ban_tay(false);
+                    qls_bind.khoi_tao_sheet(duong_dan, "".into(), "".into());
+                }
+                if let Some(bt) = self.ban_tay_node.as_mut() {
+                    bt.bind_mut().bat_tat_ban_tay(false);
+                }
+                if let Some(mut chk) = self.base().try_get_node_as::<CheckButton>("NutMenu/Menu/huong_dan_dat_tay") {
+                    chk.set_pressed_no_signal(false);
+                    chk.set_visible(false);
+                }
+                if let Some(mut chk_midi) = self.base().try_get_node_as::<CheckButton>("MIDI/PanelCaiDatDan/VBox/CheckHienBanTay") {
+                    chk_midi.set_pressed_no_signal(false);
+                    chk_midi.set_visible(false);
                 }
                 self.thiet_lap_am_thanh_bai_hat();
                 self.set_thong_tin_bai_hat();
@@ -753,7 +904,7 @@ impl IControl for ChoiSheet {
 
         if let Some(mut btn_thoat) = self.base().try_get_node_as::<Button>("thoat_choi_thu") {
             btn_thoat.set_visible(self.che_do_choi_thu);
-            let callable_thoat = self.base().callable("thoat_choi_thu");
+            let callable_thoat: Callable = self.base().callable("thoat_choi_thu");
             if !btn_thoat.is_connected("button_down", &callable_thoat) {
                 btn_thoat.connect("button_down", &callable_thoat);
             }

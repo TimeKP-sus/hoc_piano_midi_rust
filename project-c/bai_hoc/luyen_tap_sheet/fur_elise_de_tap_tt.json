@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 5: Tập riêng tay trái giữ nhịp trầm",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_de.json",
+  "phan_thoi_gian": "0-51",
+  "khuong": "2",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 68.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "6": "Đặt cố định tay trái từ A2 đến E3: ngón út số 5 ở A2, ngón cái số 1 ở E3.",
+    "9": "Giữ đều mỗi nốt trầm hai phách: A2 ngón 5 sang E3 ngón 1.",
+    "27": "Vào Đoạn B đi xuống mềm mại: C3 ngón 3, B2 ngón 4, A2 ngón 5 rồi E3 ngón 1.",
+    "42": "Về lại đoạn cuối với A2 ngón 5, E3 ngón 1 và giữ êm A2 kết bài."
+  }
+}

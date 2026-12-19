@@ -16,5 +16,14 @@
     "Làm quen cặp phím đen A#4 cùng C#5 đặc trưng của hợp âm La7 trong bài Dark Waltz.",
     "Chuỗi đệm nhịp Waltz tay trái ở Đoạn A gồm Rê3 nối cặp A3 - C4, Son2 nối cặp D3 - F3, Đô3 nối cặp G3 - B3 và La2 nối cặp E3 - G3.",
     "Luyện thế bấm hợp âm 4 nốt đoạn cao trào gồm hợp âm Am7 trên A4 - C5 - E5 - A5, hợp âm G6 trên B4 - D5 - E5 - G5 và hợp âm Fmaj7 trên A4 - C5 - F5 - A5."
-  ]
+  ],
+  "cac_mau_not": [
+    "p5 p1_p2 p5 p1_p2",
+    "p5 p1_p2 p1_p5 p1_p5 p1_p5",
+    "p5 p1_p3 p3 p1 p3 p4",
+    "p2_p4 p1 p2_p4",
+    "t5 t2_t1 t5 t2_t1 t5 t2_t1 t5 t2_t1",
+    "p1_p2_p3_p5 p1_p2_p3_p5 p1_p2_p4_p5"
+  ],
+  "hien_thi_ban_tay": true
 }

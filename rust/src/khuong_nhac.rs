@@ -11,10 +11,11 @@ use crate::not_nhac::NotNhac;
 use crate::quan_ly_sheet::QuanLySheet;
 
 pub const TOA_DO_X_DICH: f32 = 130.0;
-pub const HIT_WINDOW_BAN_KINH: f32 = 40.0;
-pub const HIT_WINDOW_TRAI: f32 = TOA_DO_X_DICH - HIT_WINDOW_BAN_KINH; // 90.0
-pub const HIT_WINDOW_PHAI: f32 = TOA_DO_X_DICH + HIT_WINDOW_BAN_KINH; // 170.0
-pub const WAIT_MODE_X: f32 = 117.0;
+pub const HIT_WINDOW_TRAI: f32 = TOA_DO_X_DICH - 35.0; // 95.0
+pub const HIT_WINDOW_PHAI: f32 = TOA_DO_X_DICH + 22.0; // 152.0
+pub const WAIT_MODE_X: f32 = 122.0;
+const WAIT_HINT_X: f32 = 132.0;
+const WAIT_HIT_MAX_X: f32 = WAIT_MODE_X + 6.0; // 128.0
 const GIOI_HAN_TRAI: f32 = -100.0;
 const GIOI_HAN_XOA: f32 = -50.0;
 const GIOI_HAN_PHAI: f32 = 2100.0;
@@ -65,6 +66,7 @@ pub struct KhuongNhac {
     thoi_gian_hien_tai: f32,
     toc_do_chung: f32,
     pub nhip_moi_o: i32,
+    pub che_do_cho: bool,
 }
 
 #[godot_api]
@@ -156,25 +158,55 @@ impl KhuongNhac {
         false
     }
 
+    pub fn set_che_do_cho(&mut self, bat: bool) {
+        self.che_do_cho = bat;
+    }
+
     /// Tìm nốt sớm nhất khớp `so_phim` trong vùng đánh (không cấp phát Vec, không bind mọi nốt).
-    /// Trả về `Some((vi_tri_x, chieu_dai_duoi))` nếu tìm thấy.
-    pub fn xem_not_som_nhat_trong_vung(&self, so_phim: i32) -> Option<(usize, f32, f32)> {
+    /// Khi `dang_cho_phim == true`, chỉ chấp nhận nốt đang đứng chờ tại vạch (`vi_tri_x <= WAIT_HIT_MAX_X`),
+    /// tránh bắt nhầm nốt kế tiếp nằm phía sau bên phải.
+    pub fn xem_not_som_nhat_trong_vung(&self, so_phim: i32, dang_cho_phim: bool) -> Option<(usize, f32, f32)> {
+        let gioi_han_phai = if dang_cho_phim {
+            WAIT_HIT_MAX_X
+        } else {
+            HIT_WINDOW_PHAI
+        };
         for (offset, du_lieu) in self.cac_not_trong_khuong[self.chi_so_dau..].iter().enumerate() {
+            if du_lieu.da_xoa {
+                continue;
+            }
+            if du_lieu.vi_tri_x > gioi_han_phai && !du_lieu.da_vao_vung {
+                break;
+            }
+            if du_lieu.id_not == so_phim
+                && !du_lieu.da_duoc_danh
+                && du_lieu.vi_tri_x >= HIT_WINDOW_TRAI
+                && du_lieu.vi_tri_x <= gioi_han_phai
+            {
+                return Some((self.chi_so_dau + offset, du_lieu.vi_tri_x, du_lieu.chieu_dai_duoi));
+            }
+        }
+        None
+    }
+
+    /// Kiểm tra không cấp phát bộ nhớ xem hiện có nốt chưa đánh nào đang nằm trong vùng đánh không.
+    pub fn co_not_trong_vung(&self) -> bool {
+        for du_lieu in &self.cac_not_trong_khuong[self.chi_so_dau..] {
             if du_lieu.da_xoa {
                 continue;
             }
             if du_lieu.vi_tri_x > HIT_WINDOW_PHAI && !du_lieu.da_vao_vung {
                 break;
             }
-            if du_lieu.id_not == so_phim
+            if du_lieu.id_not != 100
                 && !du_lieu.da_duoc_danh
                 && du_lieu.vi_tri_x >= HIT_WINDOW_TRAI
                 && du_lieu.vi_tri_x <= HIT_WINDOW_PHAI
             {
-                return Some((self.chi_so_dau + offset, du_lieu.vi_tri_x, du_lieu.chieu_dai_duoi));
+                return true;
             }
         }
-        None
+        false
     }
 
     pub fn xac_nhan_danh_not_tai(&mut self, index: usize) {
@@ -342,8 +374,8 @@ impl KhuongNhac {
         };
 
         let do_lech_y: f32 = match check_ten_not::kiem_tra_ten_not_thang_giang(&ten_not) {
-            check_ten_not::LoaiDauHoa::Thang => -2.0,
-            check_ten_not::LoaiDauHoa::Giang => -2.0,
+            check_ten_not::LoaiDauHoa::Thang => 0.0,
+            check_ten_not::LoaiDauHoa::Giang => 0.0,
             check_ten_not::LoaiDauHoa::BinhThuong => 0.0,
         };
 
@@ -351,7 +383,6 @@ impl KhuongNhac {
     }
 
     fn tao_node_not_moi(&mut self, du_lieu: &DuLieuNot) -> Option<Gd<NotNhac>> {
-        // Tái sử dụng node từ pool cho nốt thường (không tái sử dụng vạch chuyển miền id == 100)
         if du_lieu.id_not != 100 {
             while let Some(mut node) = self.node_pool.pop() {
                 if node.is_instance_valid() {
@@ -371,8 +402,8 @@ impl KhuongNhac {
             }
         }
 
-        let scene = self.nut_scene.as_ref()?;
-        let mut not_nhac = scene.try_instantiate_as::<NotNhac>()?;
+        let scene: &Gd<PackedScene> = self.nut_scene.as_ref()?;
+        let mut not_nhac: Gd<NotNhac> = scene.try_instantiate_as::<NotNhac>()?;
 
         if du_lieu.id_not == 100 {
             {
@@ -393,7 +424,6 @@ impl KhuongNhac {
         }
 
         // Thêm vào cây trước để NotNhac::ready() lưu lại kích thước Panel/Label gốc từ .tscn,
-        // sau đó cấu hình qua tai_su_dung() để đảm bảo tính nhất quán với node pool.
         not_nhac.set_monitoring(false);
         not_nhac.set_monitorable(false);
         not_nhac.set_visible(false);
@@ -444,7 +474,7 @@ impl KhuongNhac {
         let (ten_not_str, toa_do_y) = Self::phan_tich_not(id_not, mien_bat_dau, chuyen_not, dung_giang);
         let ten_not: GString = ten_not_str.into();
         let ten_khac_gs: GString = ten_khac.into();
-        let chieu_dai_duoi = if nhip_giu > 0.0 && id_not != 100 {
+        let chieu_dai_duoi: f32 = if nhip_giu > 0.0 && id_not != 100 {
             nhip_giu * toc_do_chung
         } else {
             -1.0
@@ -529,9 +559,9 @@ impl KhuongNhac {
         self.toc_do_chung = toc_do_chung;
         self.base_mut().queue_redraw();
 
-        let so_luong_truoc = self.so_not_con_lai;
-        let cho_phep_xoa = self.cho_phep_xoa_not;
-        let tong_len = self.cac_not_trong_khuong.len();
+        let so_luong_truoc: usize = self.so_not_con_lai;
+        let cho_phep_xoa: bool = self.cho_phep_xoa_not;
+        let tong_len: usize = self.cac_not_trong_khuong.len();
 
         let mut i = self.chi_so_dau;
         while i < tong_len {
@@ -544,7 +574,7 @@ impl KhuongNhac {
                 TOA_DO_X_DICH + (self.cac_not_trong_khuong[i].nhip_dich - thoi_gian_hien_tai) * toc_do_chung;
             self.cac_not_trong_khuong[i].vi_tri_x = vi_tri_x;
 
-            let do_dai = self.cac_not_trong_khuong[i].chieu_dai_duoi.max(0.0);
+            let do_dai: f32 = self.cac_not_trong_khuong[i].chieu_dai_duoi.max(0.0);
             let toa_do_cuoi_x: f32 = vi_tri_x + do_dai;
 
             // Dừng sớm vì danh sách đã được sắp xếp theo nhip_dich tăng dần
@@ -570,8 +600,13 @@ impl KhuongNhac {
                         }
                     }
                 } else {
-                    // Nốt bước vào vùng đánh
-                    if !self.cac_not_trong_khuong[i].da_vao_vung && vi_tri_x <= HIT_WINDOW_PHAI {
+                    // Nốt bước vào vùng đánh (ở chế độ chờ thu hẹp ngưỡng phải để không sáng/bắt nhầm nốt kế tiếp)
+                    let nguong_vao_vung = if self.che_do_cho {
+                        WAIT_HINT_X
+                    } else {
+                        HIT_WINDOW_PHAI
+                    };
+                    if !self.cac_not_trong_khuong[i].da_vao_vung && vi_tri_x <= nguong_vao_vung {
                         self.cac_not_trong_khuong[i].da_vao_vung = true;
                         let mau_str = GString::from(&self.cac_not_trong_khuong[i].mau_not);
                         self.base_mut().call_deferred(
@@ -638,7 +673,7 @@ impl KhuongNhac {
             }
 
             // 3. CULLING & LAZY POOLING: Chỉ lấy node từ pool và cập nhật tọa độ khi nằm trong màn hình
-            let trong_man_hinh = toa_do_cuoi_x >= GIOI_HAN_TRAI && vi_tri_x <= GIOI_HAN_PHAI;
+            let trong_man_hinh: bool = toa_do_cuoi_x >= GIOI_HAN_TRAI && vi_tri_x <= GIOI_HAN_PHAI;
 
             if trong_man_hinh {
                 if self.cac_not_trong_khuong[i].not_node.is_none() {
@@ -720,7 +755,7 @@ impl KhuongNhac {
         };
 
         let (id, mau_str) = {
-            let b = not_nhac.bind();
+            let b: godot::prelude::GdRef<'_, NotNhac> = not_nhac.bind();
             (b.get_id_not(), GString::from(b.get_mau_not()))
         };
         self.cac_not_trong_area.push(not_nhac);
@@ -838,8 +873,8 @@ impl IControl for KhuongNhac {
         let nhip_min: f32 = self.thoi_gian_hien_tai + (-50.0 - TOA_DO_X_DICH) / self.toc_do_chung;
         let nhip_max: f32 = self.thoi_gian_hien_tai + (2040.0 - TOA_DO_X_DICH) / self.toc_do_chung;
 
-        let o_bat_dau = ((nhip_min / (self.nhip_moi_o as f32)).floor() as i32).max(0);
-        let o_ket_thuc = (nhip_max / (self.nhip_moi_o as f32)).ceil() as i32;
+        let o_bat_dau: i32 = ((nhip_min / (self.nhip_moi_o as f32)).floor() as i32).max(0);
+        let o_ket_thuc: i32 = (nhip_max / (self.nhip_moi_o as f32)).ceil() as i32;
         let mau_sac: Color = Color::from_rgba(0.7, 0.7, 0.7, 0.7);
         let do_day: f32 = 2.0;
 
@@ -848,7 +883,7 @@ impl IControl for KhuongNhac {
             let vi_tri_x = TOA_DO_X_DICH + (nhip - self.thoi_gian_hien_tai) * self.toc_do_chung;
 
             let diem_bat_dau: Vector2 = Vector2::new(vi_tri_x, 0.0);
-            let diem_ket_thuc: Vector2 = Vector2::new(vi_tri_x, 213.0);
+            let diem_ket_thuc: Vector2 = Vector2::new(vi_tri_x, 210.0);
             self.base_mut().draw_line_ex(diem_bat_dau, diem_ket_thuc, mau_sac).width(do_day).done();
         }
     }

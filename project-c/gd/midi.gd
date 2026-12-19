@@ -20,6 +20,7 @@ extends Control
 @onready var check_nhac_cu: CheckButton = $PanelCaiDatDan/VBox/CheckChonNhacCu
 @onready var dong_panel_btn: Button = $PanelCaiDatDan/VBox/HangTieuDe/DongPanel_Btn
 @onready var check_bam_chuot: CheckButton = $PanelCaiDatDan/VBox/CheckBamBangChuot
+@onready var check_hien_ban_tay: CheckButton = $PanelCaiDatDan/VBox/CheckHienBanTay
 
 @export var hien_thi_c: bool = true
 @export var hien_thi_all: bool = false
@@ -64,6 +65,17 @@ func _ready() -> void:
 	if check_bam_chuot:
 		check_bam_chuot.set_pressed_no_signal(bam_bang_chuot)
 		check_bam_chuot.toggled.connect(_khi_bat_tat_bam_bang_chuot)
+
+	if check_hien_ban_tay:
+		var parent_node: Node = get_parent()
+		var ban_tay_node: Node = parent_node.get_node_or_null("BanTay") if parent_node else null
+		var la_choi_sheet_thuong: bool = parent_node != null and parent_node.name == "ChoiSheet" and not bool(parent_node.get("phan_luyen_tap"))
+		if ban_tay_node == null or la_choi_sheet_thuong:
+			check_hien_ban_tay.visible = false
+		else:
+			check_hien_ban_tay.visible = true
+			check_hien_ban_tay.set_pressed_no_signal(bool(ban_tay_node.get("cho_phep_ban_tay")))
+			check_hien_ban_tay.toggled.connect(_khi_bat_tat_ban_tay)
 
 	_cap_nhat_trang_thai_an_hien()
 
@@ -113,6 +125,16 @@ func _khi_bat_tat_bam_bang_chuot(bat: bool) -> void:
 	if ban_phim_piano.has_method("bat_tat_bam_bang_chuot"):
 		ban_phim_piano.bat_tat_bam_bang_chuot(bat)
 	_goi_luu_cai_dat_dan()
+
+
+func _khi_bat_tat_ban_tay(bat: bool) -> void:
+	var parent_node := get_parent()
+	if parent_node and parent_node.has_method("bat_tat_huong_dan_dat_tay"):
+		parent_node.call("bat_tat_huong_dan_dat_tay", bat)
+	elif parent_node:
+		var ban_tay_node = parent_node.get_node_or_null("BanTay")
+		if ban_tay_node and ban_tay_node.has_method("bat_tat_ban_tay"):
+			ban_tay_node.call("bat_tat_ban_tay", bat)
 
 
 func _goi_luu_cai_dat_dan() -> void:

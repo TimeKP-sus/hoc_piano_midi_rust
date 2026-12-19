@@ -12,5 +12,12 @@
     "Cụm chạy nhanh luyến lên đỉnh E5: dùng ngón áp út số 4 ở D#5, ngón giữa số 3 ở C#5, quay lại D#5, chạm đỉnh E5 bằng ngón út số 5 rồi về D#5.",
     "Nhảy xuống G#4 bằng ngón cái số 1 rồi mở bàn tay lên C#5 bằng ngón áp út số 4 và B4 bằng ngón giữa số 3.",
     "Câu kết đặc trưng: đặt ngón giữa số 3 ở B4, lùi nửa cung sang phím đen A#4 bằng ngón trỏ số 2 rồi quay về B4."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1 p2 p3",
+    "p4 p3 p4 p5 p4",
+    "p1 p4 p3",
+    "p3 p2 p3"
+  ],
+  "hien_thi_ban_tay": true
 }

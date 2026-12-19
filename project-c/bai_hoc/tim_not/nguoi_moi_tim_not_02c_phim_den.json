@@ -10,9 +10,17 @@
   ],
   "cac_ghi_chu": [
     "Phím đen nằm ngay bên phải phím trắng là dấu thăng. Dùng tay phải bấm C4 bằng ngón 1, nhích nhẹ vào trong bấm phím đen C#4 bằng ngón 2, D4 bằng ngón 1, phím đen D#4 bằng ngón 3 và E4 bằng ngón 1.",
-    "Phím đen nằm ngay bên trái phím trắng gọi là dấu giáng. Đi ngược từ E4 xuống Eb4 bằng ngón 3, D4 bằng ngón 2, Db4 bằng ngón 2 và kết thúc ở C4 bằng ngón 1.",
-    "Làm quen cụm 3 phím đen ở quãng 4 từ F4 đến B4: dùng ngón 2, ngón 3 và ngón 4 bấm các phím đen F#4, G#4 và A#4, giữ bàn tay tiến nhẹ vào phía trong mặt phím.",
+    "Phím đen nằm ngay bên trái phím trắng gọi là dấu giáng. Đi ngược từ E4 bằng ngón 4 xuống Eb4 bằng ngón 3, D4 bằng ngón 1, Db4 bằng ngón 2 và kết thúc ở C4 bằng ngón 1.",
+    "Làm quen cụm 3 phím đen ở quãng 4 từ F4 đến B4: luân phiên ngón 1 trên phím trắng và dùng ngón 2, ngón 3, ngón 4 bấm các phím đen F#4, G#4 và A#4.",
     "Chỉ bấm năm phím đen của quãng 4 để nhớ vị trí: ngón 2 và ngón 3 trên cụm 2 phím đen C#4, D#4 rồi ngón 2, ngón 3, ngón 4 trên cụm 3 phím đen F#4, G#4, A#4.",
     "Luyện chuyển mượt giữa phím trắng và phím đen: ngón 1 ở C4, ngón 2 ở C#4, ngón 1 ở D4, ngón 3 ở F#4 và ngón 4 ở G4."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1 p2 p1 p3 p1",
+    "p4 p3 p1 p2 p1",
+    "p1 p2 p1 p3 p1 p4 p1",
+    "p2 p3 p2 p3 p4",
+    "p1 p2 p1 p3 p4"
+  ],
+  "hien_thi_ban_tay": true
 }

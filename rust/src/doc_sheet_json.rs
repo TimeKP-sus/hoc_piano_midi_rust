@@ -477,6 +477,8 @@ pub struct LuyenTapJson {
     #[serde(default = "bool_true")]
     pub to_mau_phim: bool,
     #[serde(default = "bool_true")]
+    pub hien_thi_ban_tay: bool,
+    #[serde(default = "bool_true")]
     pub phat_nhac: bool, 
     #[serde(default = "bool_true")]
     pub phat_loi: bool,
@@ -569,6 +571,10 @@ pub struct NgheTimNotJson {
     pub danh_sach_bai: Vec<String>,
     #[serde(default)]
     pub cac_ghi_chu: Vec<String>,
+    #[serde(default, alias = "cac_ngon_tay")]
+    pub cac_mau_not: Vec<String>,
+    #[serde(default = "bool_true")]
+    pub hien_thi_ban_tay: bool,
 }
 
 pub fn doc_file_nghe_tim_json(duong_dan: &str) -> Option<NgheTimNotJson> {

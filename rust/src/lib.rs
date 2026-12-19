@@ -2,6 +2,7 @@
 // mod midi_node;
 // mod midi_read;
 mod ban_phim_midi;
+mod ban_tay;
 mod cai_dat;
 mod check_fps;
 mod check_ten_not;
@@ -34,6 +35,7 @@ pub mod ham_phu;
 pub mod quan_ly_bai_hoc_json;
 pub mod quan_ly_import;
 pub mod quan_ly_export;
+
 use godot::prelude::*;
 
 pub struct RustExtension;

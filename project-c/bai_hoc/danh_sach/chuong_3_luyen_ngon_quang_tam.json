@@ -1,0 +1,35 @@
+{
+  "ten_chuong": "Chương 3: Luyện Phím Đơn Hai Tay Từ C3 Đến C5",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Đánh phím đơn tay phải từ C4 đến C5",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/chuong3_tim_not_tay_phai_c4_c5.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Đánh phím đơn tay trái từ C3 đến C4",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/chuong3_tim_not_tay_trai_c3_c4.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Luyện tay phải C4 đến C5 có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/chuong3_tap_tp_c4_c5.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Luyện tay trái C3 đến C4 có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/chuong3_tap_tt_c3_c4.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Ghép 2 tay chạy phím đơn quãng tám chậm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/chuong3_tap_2tay_quang_tam.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Chơi hoàn chỉnh bài chạy ngón quãng tám hai tay",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/chuong3_chay_ngon_quang_tam.json"
+    }
+  ]
+}

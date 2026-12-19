@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn A có chế độ chờ",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_de.json",
+  "phan_thoi_gian": "0-27",
+  "khuong": "1",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 62.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "2": "Lắc đều E5 bằng ngón 5 và D#5 bằng ngón 4 tay phải.",
+    "6": "Giữ êm A4 ngón 1 rồi rải lên C4, E4, A4.",
+    "9": "Chú ý phím đen G#4 bằng ngón 2 trước khi lên B4 và C5.",
+    "15": "Lặp lại câu mở đầu nhẹ nhàng và kết câu ở A4 bằng ngón 2."
+  }
+}

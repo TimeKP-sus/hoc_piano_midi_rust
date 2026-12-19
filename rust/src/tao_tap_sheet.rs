@@ -33,6 +33,7 @@ pub struct TaoTapLuyenSheet {
     cho_phep_am_thanh_nhip: bool,
     hien_thi_ten_khac: bool,
     to_mau_phim: bool,
+    hien_thi_ban_tay: bool,
     phat_nhac: bool,
     phat_loi: bool,
     nhip_bat_dau: f32,
@@ -195,6 +196,28 @@ impl TaoTapLuyenSheet {
             };
         }
         self.khuong.clone()
+    }
+
+    #[func]
+    pub fn set_hien_thi_ban_tay(&mut self, bat: bool) {
+        self.hien_thi_ban_tay = bat;
+        if let Some(mut chk) = self
+            .base_mut()
+            .try_get_node_as::<CheckButton>("KhungChinh/VBox/HangCauHinh/HienBanTay")
+        {
+            chk.set_pressed(bat);
+        }
+    }
+
+    #[func]
+    pub fn get_hien_thi_ban_tay(&self) -> bool {
+        if let Some(chk) = self
+            .base()
+            .try_get_node_as::<CheckButton>("KhungChinh/VBox/HangCauHinh/HienBanTay")
+        {
+            return chk.is_pressed();
+        }
+        self.hien_thi_ban_tay
     }
 
     #[func]
@@ -559,6 +582,7 @@ impl TaoTapLuyenSheet {
             cho_phep_am_thanh_nhip: self.get_cho_phep_am_thanh_nhip(),
             hien_thi_ten_khac: self.get_hien_thi_ten_khac(),
             to_mau_phim: self.get_to_mau_phim(),
+            hien_thi_ban_tay: self.get_hien_thi_ban_tay(),
             phat_nhac: self.get_phat_nhac(),
             phat_loi: self.get_phat_loi(),
             do_tre_nhac_ms: 0.0,
@@ -600,6 +624,7 @@ impl TaoTapLuyenSheet {
             self.set_cho_phep_am_thanh_nhip(data.cho_phep_am_thanh_nhip);
             self.set_hien_thi_ten_khac(data.hien_thi_ten_khac);
             self.set_to_mau_phim(data.to_mau_phim);
+            self.set_hien_thi_ban_tay(data.hien_thi_ban_tay);
             self.set_phat_nhac(data.phat_nhac);
             self.set_phat_loi(data.phat_loi);
             let parts: Vec<&str> = data.phan_thoi_gian.split('-').collect();
@@ -761,6 +786,7 @@ impl IControl for TaoTapLuyenSheet {
             cho_phep_am_thanh_nhip: true,
             hien_thi_ten_khac: true,
             to_mau_phim: true,
+            hien_thi_ban_tay: true,
             phat_nhac: true,
             phat_loi: true,
             nhip_bat_dau: 1.5,

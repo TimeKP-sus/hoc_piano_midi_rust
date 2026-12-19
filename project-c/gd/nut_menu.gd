@@ -27,7 +27,7 @@ func _ready() -> void:
 		nut_quay_lai.set("loai_nut", "chuyen scene")
 	var parent_node = get_parent()
 	if parent_node and parent_node.name == "ChoiSheet" and parent_node.phan_luyen_tap == false:
-		for path in ["Menu/bat_tat_nhip", "Menu/che_do_cho", "Menu/to_mau_phim"]:
+		for path in ["Menu/bat_tat_nhip", "Menu/che_do_cho", "Menu/to_mau_phim", "Menu/huong_dan_dat_tay"]:
 			var item = get_node_or_null(path)
 			if item:
 				item.visible = false

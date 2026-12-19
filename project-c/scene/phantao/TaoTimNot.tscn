@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ddusllkul0qg0" path="res://scene/MIDI.tscn" id="1_f57t8"]
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="2_font"]
 [ext_resource type="PackedScene" uid="uid://bifbis7ohxpni" path="res://scene/menu/thong_bao.tscn" id="3_1cvi5"]
-[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="4_theme"]
+[ext_resource type="Theme" uid="uid://du4la1m2fussh" path="res://asset/theme/editor_theme.tres" id="4_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("2_font")
@@ -14,10 +14,33 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbl"]
 font = ExtResource("2_font")
-font_size = 19
+font_size = 18
 font_color = Color(0.88, 0.96, 1, 1)
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("2_font")
+font_size = 15
+font_color = Color(0.75, 0.92, 1, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khung_chip"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.03, 0.13, 0.24, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.32, 0.72, 0.96, 0.65)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="TaoTimNot" type="TaoTimNot" unique_id=1777085924]
 anchors_preset = 15
@@ -122,13 +145,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 18.0
-offset_right = -24.0
-offset_bottom = -18.0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 9
 
 [node name="HangThongTin" type="HBoxContainer" parent="KhungSoan/VBox" unique_id=1429318180]
 layout_mode = 2
@@ -183,6 +206,13 @@ theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTIM_MERGE_CHORDS"
 
+[node name="HienBanTay_Check" type="CheckButton" parent="KhungSoan/VBox/HangSoanCau" unique_id=358832381]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+button_pressed = true
+text = "TAOTIM_HAND_GUIDE"
+
 [node name="XoaCuoi_Btn" type="Button" parent="KhungSoan/VBox/HangSoanCau" unique_id=1019375728]
 custom_minimum_size = Vector2(130, 42)
 layout_mode = 2
@@ -191,6 +221,163 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"BtnRed"
 theme_override_font_sizes/font_size = 16
 text = "TAOTIM_DELETE_NOTE"
+
+[node name="HangMauNgon" type="HBoxContainer" parent="KhungSoan/VBox" unique_id=1446360620]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NhanMauNgon" type="Label" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360621]
+custom_minimum_size = Vector2(102, 0)
+layout_mode = 2
+text = "TAOTIM_FINGER_COLOR"
+label_settings = SubResource("LabelSettings_lbl")
+
+[node name="BtnKhongTo" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360625]
+custom_minimum_size = Vector2(92, 38)
+layout_mode = 2
+tooltip_text = "Không gán ngón / Không tô màu phím"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "TAOTIM_NO_COLOR"
+
+[node name="Sep1" type="VSeparator" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360626]
+layout_mode = 2
+
+[node name="NhanTrai" type="Label" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360627]
+layout_mode = 2
+text = "TAOTIM_LEFT_SHORT"
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="BtnT5" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360628]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay trái - Ngón 5 (Út)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "T5"
+
+[node name="BtnT4" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360629]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay trái - Ngón 4 (Áp út)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "T4"
+
+[node name="BtnT3" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360630]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay trái - Ngón 3 (Giữa)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "T3"
+
+[node name="BtnT2" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360631]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay trái - Ngón 2 (Trỏ)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "T2"
+
+[node name="BtnT1" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360632]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay trái - Ngón 1 (Cái)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "T1"
+
+[node name="Sep2" type="VSeparator" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360633]
+layout_mode = 2
+
+[node name="NhanPhai" type="Label" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360634]
+layout_mode = 2
+text = "TAOTIM_RIGHT_SHORT"
+label_settings = SubResource("LabelSettings_sub")
+
+[node name="BtnP1" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360635]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay phải - Ngón 1 (Cái)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "P1"
+
+[node name="BtnP2" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360636]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay phải - Ngón 2 (Trỏ)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "P2"
+
+[node name="BtnP3" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360637]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay phải - Ngón 3 (Giữa)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "P3"
+
+[node name="BtnP4" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360638]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay phải - Ngón 4 (Áp út)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "P4"
+
+[node name="BtnP5" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360639]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Tay phải - Ngón 5 (Út)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "P5"
+
+[node name="Sep3" type="VSeparator" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360640]
+layout_mode = 2
+
+[node name="GanTatCa_Btn" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360641]
+custom_minimum_size = Vector2(108, 38)
+layout_mode = 2
+tooltip_text = "Áp dụng tay/ngón đang chọn cho toàn bộ chuỗi nốt hiện tại"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnGreen"
+theme_override_font_sizes/font_size = 14
+text = "TAOTIM_APPLY_ALL"
+
+[node name="XoaMau_Btn" type="Button" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360642]
+custom_minimum_size = Vector2(82, 38)
+layout_mode = 2
+tooltip_text = "Đặt toàn bộ chuỗi nốt về Không tô"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"BtnRed"
+theme_override_font_sizes/font_size = 14
+text = "TAOTIM_CLEAR_COLOR"
+
+[node name="ChuoiMau_Input" type="LineEdit" parent="KhungSoan/VBox/HangMauNgon" unique_id=1446360624]
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+placeholder_text = "TAOTIM_FINGER_COLOR_PLACEHOLDER"
+
+[node name="KhungGanNgon" type="PanelContainer" parent="KhungSoan/VBox" unique_id=1446360643]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_khung_chip")
+
+[node name="ScrollChip" type="ScrollContainer" parent="KhungSoan/VBox/KhungGanNgon" unique_id=1446360644]
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="DanhSachChipNot" type="HBoxContainer" parent="KhungSoan/VBox/KhungGanNgon/ScrollChip" unique_id=1446360645]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
 
 [node name="HangGhiChu" type="HBoxContainer" parent="KhungSoan/VBox" unique_id=293758510]
 layout_mode = 2

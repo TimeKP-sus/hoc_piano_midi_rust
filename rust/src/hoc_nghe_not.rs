@@ -59,7 +59,11 @@ pub struct HocNgheNot {
     ghi_chu_label: Option<Gd<Label>>,
     phat_am_the_he: Arc<AtomicU64>,
     phien_bai: u64,
+    luot_hop_am: u64,
+    da_bao_sai_luot_nay: bool,
 }
+
+const CUA_SO_HOP_AM_NGHE_GIAY: f64 = 0.28;
 
 #[godot_api]
 impl HocNgheNot {
@@ -128,8 +132,9 @@ impl HocNgheNot {
         }
 
         self.vi_tri_dang_danh = 0;
-        self.so_lan_nghe = 0;
         self.phim_da_doan_dung.clear();
+        self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+        self.da_bao_sai_luot_nay = false;
 
         self.base_mut().call("xoa_cac_not_doan", &[]);
 
@@ -157,18 +162,18 @@ impl HocNgheNot {
             self.base_mut().call("them_not_doan", &[chuoi_id.to_variant()]);
         }
 
-        self.phat_chuoi_am_thanh();
+        self.phat_am_thanh_noi_bo();
     }
 
     #[func]
     pub fn phat_chuoi_am_thanh(&mut self) {
         self.so_lan_nghe += 1;
+        self.diem = (self.diem - 5).max(0);
+        self.cap_nhat_diem();
+        self.phat_am_thanh_noi_bo();
+    }
 
-        if self.so_lan_nghe > 1 {
-            self.diem = (self.diem - 5).max(0);
-            self.cap_nhat_diem();
-        }
-
+    fn phat_am_thanh_noi_bo(&mut self) {
         let chuoi_can_phat: Vec<Vec<i32>> = self.muc_tieu_hien_tai.clone();
         if chuoi_can_phat.is_empty() {
             return;
@@ -224,11 +229,49 @@ impl HocNgheNot {
         }
     }
 
+    fn bao_sai_muc_tieu_hien_tai(&mut self) {
+        self.so_lan_sai += 1;
+        self.so_lan_doan += 1;
+        self.diem = (self.diem - 10).max(0);
+        let vi_tri_dang_danh = self.vi_tri_dang_danh as i32;
+        self.base_mut().call("hien_thi_not_doan_sai", &[vi_tri_dang_danh.to_variant()]);
+        self.cap_nhat_diem();
+    }
+
+    #[func]
+    pub fn kiem_tra_tre_hop_am(&mut self, phien: i64, bai_so: i64, vi_tri: i64, luot: i64) {
+        if phien as u64 != self.phien_bai
+            || bai_so as usize != self.dang_o_bai_so
+            || vi_tri as usize != self.vi_tri_dang_danh
+            || luot as u64 != self.luot_hop_am
+        {
+            return;
+        }
+        if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
+            return;
+        }
+        let muc_tieu_hop_am = &self.muc_tieu_hien_tai[self.vi_tri_dang_danh];
+        if muc_tieu_hop_am.len() <= 1 || self.phim_da_doan_dung.is_empty() {
+            return;
+        }
+        if !self.da_bao_sai_luot_nay {
+            self.bao_sai_muc_tieu_hien_tai();
+        }
+        self.phim_da_doan_dung.clear();
+        self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+        self.da_bao_sai_luot_nay = false;
+    }
+
     #[func]
     pub fn kiem_tra_phim(&mut self, so_phim: i32) {
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() { return; }
 
         let muc_tieu_hop_am = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
+
+        if self.phim_da_doan_dung.is_empty() {
+            self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+            self.da_bao_sai_luot_nay = false;
+        }
 
         // 1. Lưu phím vừa bấm vào danh sách đang giữ
         if !self.phim_da_doan_dung.contains(&so_phim) {
@@ -236,51 +279,80 @@ impl HocNgheNot {
         }
 
         // 2. Nếu phím vừa bấm không nằm trong hợp âm -> Báo lỗi sai và trừ điểm
-        if !muc_tieu_hop_am.contains(&so_phim) {
-            self.so_lan_sai += 1;
-            self.diem -= 10;
-            if self.diem < 0 { self.diem = 0; }
-            
-            let vi_tri_dang_danh = self.vi_tri_dang_danh as i32;
-            self.base_mut().call("hien_thi_not_doan_sai", &[vi_tri_dang_danh.to_variant()]);
+        if !muc_tieu_hop_am.contains(&so_phim) && !self.da_bao_sai_luot_nay {
+            self.da_bao_sai_luot_nay = true;
+            self.bao_sai_muc_tieu_hien_tai();
         }
-        
-        self.so_lan_doan += 1;
-        self.cap_nhat_diem();
 
-        // 3. KIỂM TRA ĐIỀU KIỆN THẮNG: 
+        // 3. KIỂM TRA ĐIỀU KIỆN THẮNG:
         // - Số lượng phím đang giữ BẰNG số lượng phím mục tiêu (không bị bấm thừa)
         // - VÀ tất cả các phím mục tiêu đều nằm trong danh sách đang giữ
-        let hoan_thanh = self.phim_da_doan_dung.len() == muc_tieu_hop_am.len() 
+        let hoan_thanh = self.phim_da_doan_dung.len() == muc_tieu_hop_am.len()
             && muc_tieu_hop_am.iter().all(|phim| self.phim_da_doan_dung.contains(phim));
 
         if hoan_thanh {
             self.hoan_thanh_muc_tieu();
+            return;
+        }
+
+        // 4. Với hợp âm (>= 2 nốt): nếu chỉ bấm riêng 1 phím mà không bấm đủ hợp âm đồng thời -> hẹn giờ báo sai
+        if muc_tieu_hop_am.len() > 1 && self.phim_da_doan_dung.len() == 1 && !self.da_bao_sai_luot_nay {
+            let phien = self.phien_bai as i64;
+            let bai_so = self.dang_o_bai_so as i64;
+            let vi_tri = self.vi_tri_dang_danh as i64;
+            let luot = self.luot_hop_am as i64;
+            let callable = self
+                .base()
+                .callable("kiem_tra_tre_hop_am")
+                .bindv(&godot::builtin::varray![phien, bai_so, vi_tri, luot]);
+            if let Some(mut tree) = self.base().get_tree() {
+                if let Some(mut timer) = tree.create_timer(CUA_SO_HOP_AM_NGHE_GIAY) {
+                    timer.connect("timeout", &callable);
+                }
+            }
         }
     }
 
     #[func]
     pub fn xu_ly_phim_nha(&mut self, so_phim: i32) {
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() { return; }
-        
+
+        let dang_giu_phim_nay = self.phim_da_doan_dung.contains(&so_phim);
+        if !dang_giu_phim_nay {
+            return;
+        }
+
         // Khi nhả phím ra, lập tức xóa nó khỏi danh sách đang giữ
         self.phim_da_doan_dung.retain(|&x| x != so_phim);
 
         let muc_tieu_hop_am = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
-        
+
         // Nếu người chơi đang giữ nốt (Đúng + Sai), việc nhả nốt Sai ra có thể làm hợp âm trở thành ĐÚNG toàn bộ
-        let hoan_thanh = self.phim_da_doan_dung.len() == muc_tieu_hop_am.len() 
+        let hoan_thanh = self.phim_da_doan_dung.len() == muc_tieu_hop_am.len()
             && muc_tieu_hop_am.iter().all(|phim| self.phim_da_doan_dung.contains(phim));
 
         if hoan_thanh {
             self.hoan_thanh_muc_tieu();
+            return;
+        }
+
+        // Nếu mục tiêu là hợp âm (>= 2 nốt) mà bấm riêng lẻ rồi nhả ra khi chưa đủ hợp âm -> Báo SAI ngay
+        if muc_tieu_hop_am.len() > 1 && muc_tieu_hop_am.contains(&so_phim) && !self.da_bao_sai_luot_nay {
+            self.da_bao_sai_luot_nay = true;
+            self.bao_sai_muc_tieu_hien_tai();
+        }
+
+        if self.phim_da_doan_dung.is_empty() {
+            self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+            self.da_bao_sai_luot_nay = false;
         }
     }
 
     fn hoan_thanh_muc_tieu(&mut self) {
         let muc_tieu_hop_am = self.muc_tieu_hien_tai[self.vi_tri_dang_danh].clone();
-        
+
         self.so_lan_dung += 1;
+        self.so_lan_doan += 1;
         self.diem += 100 * muc_tieu_hop_am.len() as i32; // Cộng điểm dựa trên số lượng nốt
 
         let vi_tri_dang_danh = self.vi_tri_dang_danh as i32;
@@ -288,6 +360,8 @@ impl HocNgheNot {
 
         self.vi_tri_dang_danh += 1;
         self.phim_da_doan_dung.clear(); // Xóa trắng để chuẩn bị cho nốt/hợp âm tiếp theo
+        self.luot_hop_am = self.luot_hop_am.wrapping_add(1);
+        self.da_bao_sai_luot_nay = false;
 
         if self.vi_tri_dang_danh >= self.muc_tieu_hien_tai.len() {
             let phien = self.phien_bai as i64;
@@ -375,6 +449,7 @@ impl HocNgheNot {
         self.so_lan_doan = 0;
         self.so_lan_dung = 0;
         self.so_lan_sai = 0;
+        self.so_lan_nghe = 0;
         self.ban_phim_midi = self.base().try_get_node_as::<BanPhimMidi>("MIDI/BanPhimPiano");
         self.nghe_lai_button = self.base().try_get_node_as::<Button>("nghe_lai");
         self.diem_label = self.base().try_get_node_as::<Label>("diem");

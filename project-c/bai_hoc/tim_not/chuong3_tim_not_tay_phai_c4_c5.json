@@ -1,0 +1,23 @@
+{
+  "ten_bai_hoc": "Bài 1: Đánh phím đơn tay phải từ C4 đến C5",
+  "nguoi_tao": "TimeKP",
+  "danh_sach_bai": [
+    "36 38 40 41",
+    "41 43 45 47 48",
+    "36 38 40 41 43 45 47 48",
+    "48 47 45 43 41 40 38 36"
+  ],
+  "cac_ghi_chu": [
+    "Bắt đầu tay phải với kỹ thuật luồn ngón cái: bấm C4 ngón 1, D4 ngón 2, E4 ngón 3 rồi luồn ngón cái số 1 xuống dưới sang F4.",
+    "Từ F4 giữ ngón cái số 1 rồi đi tiếp đều tay lên G4 ngón 2, A4 ngón 3, B4 ngón 4 và chạm C5 bằng ngón út số 5.",
+    "Ghép trọn quãng tám tay phải đi lên từ C4 đến C5 theo thứ tự ngón 1, 2, 3 rồi luồn ngón 1, 2, 3, 4, 5.",
+    "Đi xuống từ C5 về C4: bấm 5, 4, 3, 2, 1 về F4 rồi vắt ngón giữa số 3 qua ngón cái để bấm E4, D4 ngón 2 và C4 ngón 1."
+  ],
+  "cac_mau_not": [
+    "p1 p2 p3 p1",
+    "p1 p2 p3 p4 p5",
+    "p1 p2 p3 p1 p2 p3 p4 p5",
+    "p5 p4 p3 p2 p1 p3 p2 p1"
+  ],
+  "hien_thi_ban_tay": true
+}

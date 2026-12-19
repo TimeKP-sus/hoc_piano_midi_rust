@@ -16,5 +16,14 @@
     "Cụm đi lên đầu đoạn B gồm bốn phím trắng liền kề Si4, Đô5, Rê5 và Mi5.",
     "Làm quen năm nốt nền của tay trái gồm La3, Mi3, Đô4, Si3 và phím đen Son thăng 3.",
     "Quãng kết bài của tay trái là bấm đồng thời hai nốt La3 và Mi4."
-  ]
+  ],
+  "cac_mau_not": [
+    "p5 p4 p5 p4 p5",
+    "p2 p4 p3 p1",
+    "p1 p2 p4 p5",
+    "p1 p2 p3 p4",
+    "t2 t5 t1 t2 t3",
+    "t5_t1"
+  ],
+  "hien_thi_ban_tay": true
 }

@@ -279,7 +279,7 @@ z_index = 35
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.74600005
-anchor_top = -1.6810001
+anchor_top = -1.92
 anchor_right = 1.001
 anchor_bottom = -0.04
 offset_left = -0.32006836
@@ -365,6 +365,15 @@ theme_override_fonts/font = ExtResource("3_fontbd")
 theme_override_font_sizes/font_size = 16
 button_pressed = true
 text = "Cho phép bấm phím đàn bằng chuột"
+
+[node name="CheckHienBanTay" type="CheckButton" parent="PanelCaiDatDan/VBox" unique_id=434138552]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("3_fontbd")
+theme_override_font_sizes/font_size = 16
+button_pressed = true
+text = "MIDI_SHOW_HAND_GUIDE"
 
 [connection signal="button_down" from="OptionButton" to="OptionButton" method="_on_button_down"]
 [connection signal="item_selected" from="OptionButton" to="OptionButton" method="_on_item_selected"]

@@ -14,5 +14,13 @@
     "Câu rải đi lên cao trào đoạn đầu gồm G5, Bb5, B5, D6, F6 rồi rơi về Bb5.",
     "Đoạn chuyển xuống quãng 4 ở nhịp 48 gồm Bb4, C5, Bb4, G4, F4 và Eb4.",
     "Mẫu đệm nhịp 3/4 tay trái đầu bài gồm Eb3 nối cặp Bb3 - D4, Ab3 nối cặp C4 - Eb4 và C3 nối cặp G3 - Eb4."
-  ]
+  ],
+  "cac_mau_not": [
+    "p4 p2 p3 p4 p2",
+    "p4 p3 p1 p2 p3",
+    "p1 p2 p3 p4 p5 p2",
+    "p4 p5 p4 p3 p2 p1",
+    "t5 t2_t1 t5 t2_t1 t5 t3_t1"
+  ],
+  "hien_thi_ban_tay": true
 }

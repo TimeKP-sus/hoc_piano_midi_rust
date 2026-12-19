@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dejbk6cs66uvd" path="res://asset/khuongnhac.png" id="1_p5ytt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tdxtm"]
-size = Vector2(32, 229)
+size = Vector2(22, 229)
 
 [node name="Khuong" type="KhuongNhac" unique_id=1621573840]
 anchors_preset = -1
@@ -35,7 +35,7 @@ anchors_preset = -1
 anchor_left = 0.0671875
 anchor_top = 0.0045045046
 anchor_right = 0.06822917
-anchor_bottom = 0.990991
+anchor_bottom = 0.981982
 color = Color(0.22042385, 0.20923853, 0.7584716, 0.3019608)
 metadata/_edit_use_anchors_ = true
 

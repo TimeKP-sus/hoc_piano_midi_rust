@@ -1,0 +1,40 @@
+{
+  "ten_chuong": "Beethoven - Moonlight Sonata — Bản Dễ",
+  "bai_hoc": [
+    {
+      "ten_bai_hoc": "Bài 1: Làm quen mẫu rải B - E - G của Moonlight Sonata",
+      "loai_bai_hoc": "tim_not",
+      "duong_dan": "res://bai_hoc/tim_not/moonlight_de_tim_not.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 2: Cảm âm chùm rải B - E - G và âm trầm Moonlight Sonata",
+      "loai_bai_hoc": "nghe_va_doan_not",
+      "duong_dan": "res://bai_hoc/nghe_va_doan_not/moonlight_de_nghe_not.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 3: Tập tay phải Đoạn mở đầu B - E - G có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tp_a.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 4: Tập tay phải Đoạn giai điệu có chế độ chờ",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tp_b.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 5: Tập riêng tay trái dải trầm E3 đến B2",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tt.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 6: Ghép 2 tay Moonlight Sonata bản dễ tốc độ chậm",
+      "loai_bai_hoc": "tap_luyen_sheet",
+      "duong_dan": "res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_2tay.json"
+    },
+    {
+      "ten_bai_hoc": "Bài 7: Chơi hoàn chỉnh Moonlight Sonata bản dễ",
+      "loai_bai_hoc": "choi_sheet",
+      "duong_dan": "res://bai_hoc/choi_sheet/moonlight_sonata_de.json"
+    }
+  ]
+}

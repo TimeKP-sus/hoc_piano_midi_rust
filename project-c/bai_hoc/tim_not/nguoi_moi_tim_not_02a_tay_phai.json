@@ -14,5 +14,13 @@
     "Đi lên đủ năm phím trắng bằng cả năm ngón tay phải: ngón 1 ở C4, ngón 2 ở D4, ngón 3 ở E4, ngón 4 là ngón áp út ở F4 và ngón 5 là ngón út ở G4.",
     "Đi xuống từ G4 về C4 theo đúng thứ tự ngón 5, ngón 4, ngón 3, ngón 2 về ngón 1. Giữ cổ tay thả lỏng và không nhấc cao các ngón còn lại.",
     "Tập bấm cách phím trên thế 5 ngón tay phải: ngón 1 ở C4, ngón 3 ở E4, ngón 5 ở G4 rồi quay lại ngón 3 và kết thúc ở ngón 1."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1 p2 p1 p2",
+    "p1 p2 p3 p2 p1",
+    "p1 p2 p3 p4 p5",
+    "p5 p4 p3 p2 p1",
+    "p1 p3 p5 p3 p1"
+  ],
+  "hien_thi_ban_tay": true
 }

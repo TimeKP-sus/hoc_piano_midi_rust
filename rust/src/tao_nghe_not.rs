@@ -486,6 +486,8 @@ impl TaoNgheNot {
             nguoi_tao: self.get_nguoi_tao().to_string().trim().to_string(),
             danh_sach_bai: self.danh_sach_bai.clone(),
             cac_ghi_chu: self.cac_ghi_chu.clone(),
+            cac_mau_not: Vec::new(),
+            hien_thi_ban_tay: false,
         };
         let ket_qua = luu_file_nghe_tim_json(&path_str, &data);
         let la_file_tam = path_str.starts_with("user://temp_");

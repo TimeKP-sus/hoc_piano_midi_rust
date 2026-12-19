@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="1_font"]
 [ext_resource type="PackedScene" uid="uid://bifbis7ohxpni" path="res://scene/menu/thong_bao.tscn" id="2_mhleg"]
-[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="3_theme"]
+[ext_resource type="Theme" uid="uid://du4la1m2fussh" path="res://asset/theme/editor_theme.tres" id="3_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("1_font")
@@ -74,6 +74,7 @@ theme_override_font_sizes/font_size = 17
 text = "TAODANHSACH_SCAN"
 
 [node name="ChonFileLe_Btn" type="Button" parent="ThanhTren/HBox" unique_id=1986037971]
+visible = false
 custom_minimum_size = Vector2(140, 46)
 custom_maximum_size = Vector2(250, 72)
 layout_mode = 2

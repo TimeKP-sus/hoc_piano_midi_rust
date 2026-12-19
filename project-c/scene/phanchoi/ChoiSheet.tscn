@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dy51oyniurnd" path="res://gd/nut_menu.gd" id="8_nutmenu_gd"]
 [ext_resource type="PackedScene" uid="uid://0gn6uhig7bu0" path="res://scene/button/button_1.tscn" id="9_btn1"]
 [ext_resource type="PackedScene" uid="uid://mre47t220lg4" path="res://scene/menu/DanhSachBaiHoc.tscn" id="11_2qjue"]
+[ext_resource type="PackedScene" uid="uid://cgy0rudhc6u3y" path="res://scene/BanTay.tscn" id="12_bantay"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_diem"]
 content_margin_left = 20.0
@@ -62,9 +63,9 @@ corner_radius_bottom_left = 24
 shadow_color = Color(0, 0, 0, 0.55)
 shadow_size = 20
 
-[sub_resource type="LabelSettings" id="LabelSettings_fkudg"]
+[sub_resource type="LabelSettings" id="LabelSettings_ten_tong_ket"]
 font = ExtResource("3_4c48n")
-font_size = 48
+font_size = 36
 font_color = Color(1, 0.92, 0.45, 1)
 outline_size = 8
 outline_color = Color(0.02, 0.1, 0.2, 1)
@@ -82,6 +83,13 @@ font_size = 30
 font_color = Color(0.75, 0.88, 0.98, 1)
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fkudg"]
+font = ExtResource("3_4c48n")
+font_size = 38
+font_color = Color(1, 0.92, 0.45, 1)
+outline_size = 8
+outline_color = Color(0.02, 0.1, 0.2, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_1i2qx"]
 
@@ -236,6 +244,7 @@ corner_radius_bottom_left = 12
 
 [node name="ChoiSheet" type="ChoiSheet" unique_id=1216311425 node_paths=PackedStringArray("ten_bai_hat_label")]
 ten_bai_hat_label = NodePath("ten_bai_hat")
+kiem_tra_bam_sai_phim = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -273,17 +282,26 @@ offset_bottom = -0.16015625
 layout_mode = 1
 hien_thi_all = false
 
+[node name="BanTay" parent="." unique_id=1744579117 instance=ExtResource("12_bantay")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="diem" type="Label" parent="." unique_id=342717818]
 layout_mode = 0
-offset_left = 1580.0
-offset_top = 82.0
-offset_right = 1896.0
-offset_bottom = 148.0
+anchor_left = 0.8229167
+anchor_top = 0.075925924
+anchor_right = 0.9875
+anchor_bottom = 0.13703704
 theme_override_styles/normal = SubResource("StyleBoxFlat_badge_diem")
 text = "CHOISHEET_SCORE"
 label_settings = SubResource("LabelSettings_0iuma")
 horizontal_alignment = 2
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="ten_bai_hat" type="Label" parent="." unique_id=1651225093]
 layout_mode = 0
@@ -311,166 +329,203 @@ metadata/_edit_use_anchors_ = true
 [node name="nen_tong_ket" type="Panel" parent="." unique_id=922925555]
 visible = false
 z_index = 45
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1082.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_f281m")
 
 [node name="tong_ket_choi_sheet" type="Panel" parent="nen_tong_ket" unique_id=2121170518]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.08
-anchor_top = 0.16
+anchor_top = 0.12
 anchor_right = 0.92
-anchor_bottom = 0.84
+anchor_bottom = 0.88
 theme_override_styles/panel = SubResource("StyleBoxFlat_3gx5h")
 script = ExtResource("4_wryo6")
 
 [node name="ten" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=324165226]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 64.0
-offset_right = 680.0
-offset_bottom = 130.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.04
+anchor_right = 0.95
+anchor_bottom = 0.21
 text = "CHOISHEET_SONG_NAME"
-label_settings = SubResource("LabelSettings_fkudg")
+label_settings = SubResource("LabelSettings_ten_tong_ket")
+horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="tac_gia" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1313773051]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 148.0
-offset_right = 560.0
-offset_bottom = 198.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.24
+anchor_right = 0.56
+anchor_bottom = 0.31
 text = "CHOISHEET_AUTHOR"
 label_settings = SubResource("LabelSettings_wryo6")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="nguoi_tao" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1019663913]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 204.0
-offset_right = 560.0
-offset_bottom = 256.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.31
+anchor_right = 0.56
+anchor_bottom = 0.38
 text = "CHOISHEET_CREATOR"
 label_settings = SubResource("LabelSettings_wryo6")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="diem_cu" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=2034454112]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 275.88
-offset_right = 642.4
-offset_bottom = 335.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.42
+anchor_right = 0.56
+anchor_bottom = 0.5
 text = "CHOISHEET_RECORD_SCORE"
 label_settings = SubResource("LabelSettings_7d2hr")
 vertical_alignment = 1
 
 [node name="diem" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1434641284]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 345.88
-offset_right = 642.4
-offset_bottom = 410.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.5
+anchor_right = 0.58
+anchor_bottom = 0.6
 text = "CHOISHEET_TOTAL_SCORE"
 label_settings = SubResource("LabelSettings_fkudg")
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="1" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=299193277]
-layout_mode = 0
-offset_left = 580.0
-offset_top = 395.0
-offset_right = 880.0
-offset_bottom = 445.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36
+anchor_top = 0.62
+anchor_right = 0.56
+anchor_bottom = 0.7
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="tot" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=722266548]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 445.88
-offset_right = 482.40002
-offset_bottom = 497.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.62
+anchor_right = 0.56
+anchor_bottom = 0.695
 text = "CHOISHEET_GOOD"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="kha" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1899844430]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 493.88
-offset_right = 482.40002
-offset_bottom = 545.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.695
+anchor_right = 0.56
+anchor_bottom = 0.77
 text = "CHOISHEET_OK"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
 [node name="trat" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=421593834]
-layout_mode = 0
-offset_left = 182.40002
-offset_top = 541.88
-offset_right = 482.40002
-offset_bottom = 593.88
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.77
+anchor_right = 0.56
+anchor_bottom = 0.845
 text = "CHOISHEET_MISSED"
 label_settings = SubResource("LabelSettings_1i2qx")
 vertical_alignment = 1
 
+[node name="sai" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=421593835]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.845
+anchor_right = 0.56
+anchor_bottom = 0.92
+text = "CHOISHEET_WRONG"
+label_settings = SubResource("LabelSettings_1i2qx")
+vertical_alignment = 1
+
 [node name="2" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1043014066]
-layout_mode = 0
-offset_left = 1140.0
-offset_top = 110.0
-offset_right = 1520.0
-offset_bottom = 175.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.24
+anchor_right = 0.94
+anchor_bottom = 0.33
 text = "CHOISHEET_RANK"
 label_settings = SubResource("LabelSettings_fkudg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="danh_gia" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=45959168]
-layout_mode = 0
-offset_left = 1140.0
-offset_top = 150.0
-offset_right = 1520.0
-offset_bottom = 460.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.32
+anchor_right = 0.94
+anchor_bottom = 0.68
 text = "A"
 label_settings = SubResource("LabelSettings_mffsp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="do_chinh_xac" type="Label" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1915098588]
-layout_mode = 0
-offset_left = 1060.0
-offset_top = 450.0
-offset_right = 1580.0
-offset_bottom = 510.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.58
+anchor_top = 0.68
+anchor_right = 0.96
+anchor_bottom = 0.77
 text = "CHOISHEET_COMPLETION"
 label_settings = SubResource("LabelSettings_78yj5")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ve_ds" type="Button" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1697525415]
-layout_mode = 0
-offset_left = 1060.0
-offset_top = 610.0
-offset_right = 1295.0
-offset_bottom = 672.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.81
+anchor_right = 0.76
+anchor_bottom = 0.91
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_blue")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_blue_hover")
 text = "CHOISHEET_BACK_LIST"
 
 [node name="choi_lai" type="Button" parent="nen_tong_ket/tong_ket_choi_sheet" unique_id=1727917396]
-layout_mode = 0
-offset_left = 1320.0
-offset_top = 610.0
-offset_right = 1555.0
-offset_bottom = 672.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78
+anchor_top = 0.81
+anchor_right = 0.94
+anchor_bottom = 0.91
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_green")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_green_hover")
@@ -552,56 +607,74 @@ metadata/_edit_pinned_properties_ = [&"loai_nut"]
 
 [node name="bat_tat_nhip" type="CheckButton" parent="NutMenu/Menu" unique_id=1977084439]
 layout_mode = 0
-offset_left = 595.0
+offset_left = 590.0
 offset_top = 14.0
-offset_right = 815.0
+offset_right = 768.0
 offset_bottom = 64.0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 button_pressed = true
 text = "CHOISHEET_RHYTHM_SOUND"
 
 [node name="che_do_cho" type="CheckButton" parent="NutMenu/Menu" unique_id=591124188]
 layout_mode = 0
-offset_left = 830.0
+offset_left = 772.0
 offset_top = 14.0
-offset_right = 1045.0
+offset_right = 964.0
 offset_bottom = 64.0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "CHOISHEET_WAIT_FOR_KEY"
 
 [node name="hien_ten_khac" type="CheckButton" parent="NutMenu/Menu" unique_id=591124189]
 layout_mode = 0
-offset_left = 1055.0
+offset_left = 968.0
 offset_top = 14.0
-offset_right = 1240.0
+offset_right = 1134.0
 offset_bottom = 64.0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "CHOISHEET_NOTE_HINTS"
 
 [node name="to_mau_phim" type="CheckButton" parent="NutMenu/Menu" unique_id=591124190]
 layout_mode = 0
-offset_left = 1245.0
+offset_left = 1138.0
 offset_top = 14.0
-offset_right = 1415.0
+offset_right = 1296.0
 offset_bottom = 64.0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 18
 button_pressed = true
 text = "CHOISHEET_HIGHLIGHT_KEYS"
 
+[node name="huong_dan_dat_tay" type="CheckButton" parent="NutMenu/Menu" unique_id=591124193]
+layout_mode = 0
+offset_left = 1300.0
+offset_top = 14.0
+offset_right = 1544.0
+offset_bottom = 64.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_fonts/font = ExtResource("3_4c48n")
+theme_override_font_sizes/font_size = 18
+button_pressed = true
+text = "CHOISHEET_HAND_GUIDE"
+
 [node name="bat_tat_nhac" type="CheckButton" parent="NutMenu/Menu" unique_id=591124191]
 layout_mode = 0
-offset_left = 1420.0
+offset_left = 1548.0
 offset_top = 14.0
-offset_right = 1580.0
+offset_right = 1696.0
 offset_bottom = 64.0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 18
@@ -610,10 +683,11 @@ text = "CHOISHEET_MUSIC"
 
 [node name="bat_tat_loi" type="CheckButton" parent="NutMenu/Menu" unique_id=591124192]
 layout_mode = 0
-offset_left = 1585.0
+offset_left = 1700.0
 offset_top = 14.0
-offset_right = 1745.0
+offset_right = 1866.0
 offset_bottom = 64.0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
 theme_override_fonts/font = ExtResource("3_4c48n")
 theme_override_font_sizes/font_size = 18

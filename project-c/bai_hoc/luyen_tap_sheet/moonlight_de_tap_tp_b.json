@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 4: Tập tay phải Đoạn giai điệu có chế độ chờ",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/moonlight_sonata_de.json",
+  "phan_thoi_gian": "12-36",
+  "khuong": "1",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 56.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "12": "Nhấn rõ hơn một chút ở nốt đỉnh B4 bằng ngón út số 5 để nổi giai điệu.",
+    "15": "Vươn nhẹ ngón 5 lên C5 trên nền rải C4 và E4.",
+    "18": "Hạ dần giai điệu từ B4 xuống A4 bằng ngón 4 rồi về G4.",
+    "30": "Chậm rãi rải B3, D#4, F#4 và kết êm tại E4 bằng ngón 2."
+  }
+}

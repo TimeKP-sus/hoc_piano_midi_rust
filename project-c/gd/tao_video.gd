@@ -45,6 +45,7 @@ func load_va_phat_video(duong_dan: String) -> void:
 	var luong_moi = NativeVideoStream.new() 
 	luong_moi.file = duong_dan_tuyet_doi
 	
+	video.buffering_msec = 50
 	video.stream = luong_moi
 	video.play()
 	video.paused = false
@@ -106,12 +107,8 @@ func _on_thanh_tua_drag_ended(value_changed: bool) -> void:
 		video.paused = false
 		video_dang_chay = true
 	else:
+		video.paused = true
 		video_dang_chay = false
-		if value_changed:
-			video.paused = false
-			await get_tree().process_frame
-			await get_tree().process_frame
-			video.paused = true  
 
 # ----------------- HÀM ĐỊNH DẠNG THỜI GIAN -----------------
 func dinh_dang_thoi_gian(giay: float) -> String:

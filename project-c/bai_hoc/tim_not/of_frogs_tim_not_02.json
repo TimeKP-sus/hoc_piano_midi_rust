@@ -16,5 +16,14 @@
     "Nét rải quãng cao Phần 3/4 tại nhịp 202 gồm D6, F6, Bb5, F5 và Bb5.",
     "Chuỗi quãng 8 song song tay phải đoạn cao trào gồm G5 - G6, G#5 - G#6, A#5 - A#6, F5 - F6 và D#5 - D#6.",
     "Chuỗi bass rải rộng tay trái ở Phần 3/4 gồm Bb2 - Bb3 - D3 và Eb2 - Bb2 - G3."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1 p2 p1 p2 p3 p4 p5",
+    "p3 p5 p4 p3 p1",
+    "p4 p3 p2 p1 p3 p4",
+    "p4 p5 p2 p1 p3",
+    "p1_p5 p1_p5 p1_p5 p1_p5 p1_p5",
+    "t5 t1 t4 t5 t2 t1"
+  ],
+  "hien_thi_ban_tay": true
 }

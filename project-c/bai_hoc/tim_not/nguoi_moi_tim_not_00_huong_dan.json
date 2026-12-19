@@ -10,11 +10,20 @@
     "36"
   ],
   "cac_ghi_chu": [
-    "Chào mừng bạn đến với bài học đầu tiên. Đàn piano ảo gồm 84 phím chia thành 7 quãng tám từ trái sang phải. Hãy tìm cụm 2 phím đen ở giữa đàn, phím trắng ngay bên trái cụm đó là nốt Đô giữa C4. Nhấn phím C4 để chuyển sang hướng dẫn tiếp theo.",
+    "Chào mừng bạn đến với bài học đầu tiên. Đàn piano ảo gồm 84 phím chia thành 7 quãng tám từ trái sang phải. Hãy tìm cụm 2 phím đen ở giữa đàn, phím trắng ngay bên trái cụm đó là nốt Đô giữa C4. Nhấn phím C4 bằng ngón cái số 1 tay phải để chuyển sang hướng dẫn tiếp theo.",
     "Ngồi thẳng lưng và thả lỏng hai vai. Khum nhẹ năm ngón tay như đang ôm một quả bóng nhỏ, cổ tay giữ ngang bằng mặt phím. Đặt ngón 1 là ngón cái tay phải lên phím C4 rồi nhấn nhẹ để tiếp tục.",
-    "Cả hai bàn tay đều đánh số ngón giống nhau từ ngón cái ra ngón út: ngón 1 là ngón cái, ngón 2 là ngón trỏ, ngón 3 là ngón giữa, ngón 4 là ngón áp út và ngón 5 là ngón út",
-    "Vì hai bàn tay đối xứng nhau trên đàn nên thứ tự ngón từ trái sang phải sẽ ngược nhau. Ở tay phải, ngón 1 là ngón cái đặt ở nốt thấp bên trái như C4 và ngón 5 là ngón út đặt ở nốt cao hơn bên phải như G4. Ở tay trái, ngón 5 là ngón út đặt ở nốt thấp bên trái như C3 còn ngón 1 là ngón cái đặt ở nốt cao hơn bên phải như G3. Nhấn C4 để tiếp tục.",
-    "Trên khuông nhạc, năm màu nốt từ 1 đến 5 gắn trực tiếp với năm số ngón trên cả hai tay: đỏ là ngón 1, xanh lá là ngón 2, xanh dương là ngón 3, vàng là ngón 4 và tím là ngón 5. Nhấn C4 để xem quy tắc đọc nốt đơn và hợp âm.",
+    "Cả hai bàn tay đều đánh số ngón giống nhau từ ngón cái ra ngón út: ngón 1 là ngón cái, ngón 2 là ngón trỏ, ngón 3 là ngón giữa, ngón 4 là ngón áp út và ngón 5 là ngón út. Hãy bấm lần lượt năm nốt C4 đến G4 theo đúng ký hiệu P1 đến P5.",
+    "Vì hai bàn tay đối xứng nhau trên đàn nên thứ tự ngón từ trái sang phải sẽ ngược nhau. Ở tay phải, ký hiệu P1 đến P5 đi từ trái sang phải như C4 đến G4. Ở tay trái, ký hiệu T5 là ngón út nằm bên trái như C3 còn T1 là ngón cái nằm bên phải như G3. Nhấn C4 để tiếp tục.",
+    "Năm màu nốt gắn trực tiếp với năm số ngón trên cả hai tay: đỏ gạch là ngón 1, xanh lá là ngón 2, xanh dương là ngón 3, vàng là ngón 4 và tím là ngón 5. Nhãn P là tay phải, T là tay trái, còn nốt không gán ngón sẽ không tô màu phím. Nhấn C4 để tiếp tục.",
     "Khi các nốt đứng riêng lẻ, bạn bấm lần lượt từng phím một. Khi nhiều nốt xuất hiện cùng một ô hợp âm, bạn bấm đồng thời tất cả các phím đó cùng lúc. Nhấn C4 bằng ngón 1 tay phải để hoàn thành bài hướng dẫn."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1",
+    "p1",
+    "p1 p2 p3 p4 p5",
+    "p1",
+    "p1",
+    "p1"
+  ],
+  "hien_thi_ban_tay": true
 }

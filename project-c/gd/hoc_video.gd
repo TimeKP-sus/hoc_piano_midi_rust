@@ -66,6 +66,8 @@ func _ready() -> void:
 		var luong_moi = NativeVideoStream.new()
 		luong_moi.file = duong_dan_thuc
 
+		video.stop()
+		video.buffering_msec = 50
 		video.stream = luong_moi
 		video.play()
 		video.paused = false
@@ -173,12 +175,8 @@ func _on_thanh_tua_drag_ended(value_changed: bool) -> void:
 		video.paused = false
 		video_dang_chay = true
 	else:
+		video.paused = true
 		video_dang_chay = false
-		if value_changed:
-			video.paused = false
-			await get_tree().process_frame
-			await get_tree().process_frame
-			video.paused = true  
 
 # ================= NÚT TƯƠNG TÁC =================
 

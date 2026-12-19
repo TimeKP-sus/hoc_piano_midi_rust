@@ -1,0 +1,21 @@
+{
+  "ten_bai_hoc": "Bài 4: Tập tay phải Đoạn B có chế độ chờ",
+  "duong_dan_sheet": "res://bai_hoc/choi_sheet/fur_elise_de.json",
+  "phan_thoi_gian": "25-39",
+  "khuong": "1",
+  "to_mau_phim": true,
+  "hien_thi_ban_tay": true,
+  "cho_phep_cho": true,
+  "cho_phep_am_thanh_nhip": true,
+  "hien_thi_ten_khac": false,
+  "phat_nhac": false,
+  "phat_loi": false,
+  "bpm_tuy_chinh": 62.0,
+  "do_tre_nhac_ms": 0.0,
+  "cac_ghi_chu": {
+    "25": "Đi lên liền bậc B4, C5, D5 bằng ngón 2, 3, 4 để vào Đoạn B.",
+    "27": "Giữ E5 ngón 5 rồi hạ ngón 1 xuống G4 và bật lên F5, E5.",
+    "30": "Lặp lại mẫu tương tự đi xuống dần qua D5 và C5.",
+    "36": "Dừng nhẹ ở B4 ngón 3 rồi quay lại cặp E5 và D#5."
+  }
+}

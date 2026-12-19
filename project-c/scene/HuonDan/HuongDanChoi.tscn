@@ -2,22 +2,120 @@
 
 [ext_resource type="Script" uid="uid://k1qhslspxbyb" path="res://scene/HuonDan/huong_dan_choi.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dfrdk4gqc6ubn" path="res://asset/font/arialbd.ttf" id="2_rdiu1"]
-[ext_resource type="Theme" uid="uid://ca1hsjk8l33k7" path="res://asset/theme/theme_1.tres" id="3_theme"]
+[ext_resource type="Theme" path="res://asset/theme/editor_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://asset/ban_tay/trai_mau.png" id="4_trai_mau"]
+[ext_resource type="Texture2D" path="res://asset/ban_tay/phai_mau.png" id="5_phai_mau"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cjnyv"]
 font = ExtResource("2_rdiu1")
-font_size = 35
-outline_size = 10
+font_size = 28
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khung_noi_dung"]
-bg_color = Color(0.137255, 0.27451, 0.4, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
-shadow_color = Color(0, 0, 0, 0.25)
-shadow_size = 6
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("2_rdiu1")
+font_size = 18
+font_color = Color(0.55, 0.9, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_legend_box"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.07, 0.25, 0.4, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.88, 1, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hand_card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.16, 0.28, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.8, 0.98, 0.65)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.58, 0.24, 0.16, 1)
+border_width_bottom = 3
+border_color = Color(0.82, 0.48, 0.36, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f2"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.75, 0.35, 1)
+border_width_bottom = 3
+border_color = Color(0.55, 0.98, 0.68, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.25, 0.55, 0.9, 1)
+border_width_bottom = 3
+border_color = Color(0.6, 0.85, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.95, 0.75, 0.15, 1)
+border_width_bottom = 3
+border_color = Color(1, 0.92, 0.58, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.6, 0.3, 0.8, 1)
+border_width_bottom = 3
+border_color = Color(0.84, 0.62, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="HuongDanChoi" type="Control" unique_id=1524655017]
 layout_mode = 3
@@ -26,17 +124,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
-[node name="NenChinh" type="ColorRect" parent="." unique_id=356645299]
+[node name="NenChinh" type="Panel" parent="." unique_id=356645299]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-color = Color(0.956863, 0.945098, 0.917647, 1)
+theme_type_variation = &"PanelBg"
 
 [node name="KhungNoiDung" type="MarginContainer" parent="." unique_id=1680882494]
 layout_mode = 1
@@ -46,91 +144,315 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 20
 
 [node name="VBox" type="VBoxContainer" parent="KhungNoiDung" unique_id=1308867562]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ThanhTieuDe" type="HBoxContainer" parent="KhungNoiDung/VBox" unique_id=1583302663]
+[node name="ThanhTieuDe" type="Panel" parent="KhungNoiDung/VBox" unique_id=1583302663]
+custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
-theme_override_constants/separation = 20
 
-[node name="NutQuayLai" type="Button" parent="KhungNoiDung/VBox/ThanhTieuDe" unique_id=1129778118]
-custom_minimum_size = Vector2(180, 60)
-layout_mode = 2
-theme = ExtResource("3_theme")
-theme_override_font_sizes/font_size = 22
-text = "← Quay lại"
+[node name="HBox" type="HBoxContainer" parent="KhungNoiDung/VBox/ThanhTieuDe" unique_id=1583302664]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
 
-[node name="NhanTieuDe" type="Label" parent="KhungNoiDung/VBox/ThanhTieuDe" unique_id=1536628158]
+[node name="NhanTieuDe" type="Label" parent="KhungNoiDung/VBox/ThanhTieuDe/HBox" unique_id=1536628158]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.0352941, 0.137255, 0.235294, 1)
-theme_override_font_sizes/font_size = 32
-text = "HƯỚNG DẪN LUYỆN TẬP PIANO"
+text = "GUIDE_TITLE"
 label_settings = SubResource("LabelSettings_cjnyv")
-horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ThanhChonMuc" type="HBoxContainer" parent="KhungNoiDung/VBox" unique_id=337969171]
+[node name="NutQuayLai" type="Button" parent="KhungNoiDung/VBox/ThanhTieuDe/HBox" unique_id=1129778118]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Quay về Menu chính (Esc)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "GUIDE_BACK"
+
+[node name="NoiDungChinh" type="HBoxContainer" parent="KhungNoiDung/VBox" unique_id=337969171]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="ThanhMucLuc" type="Panel" parent="KhungNoiDung/VBox/NoiDungChinh" unique_id=337969172]
+custom_minimum_size = Vector2(285, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc" unique_id=337969173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 18.0
+offset_right = -16.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="NhanMucLuc" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=337969174]
+layout_mode = 2
+text = "GUIDE_SIDEBAR_TITLE"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=337969175]
+layout_mode = 2
+
+[node name="BtnBatDau" type="Button" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=1615479710]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "GUIDE_TAB_START"
+alignment = 0
+
+[node name="BtnCheDoHoc" type="Button" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=145372956]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "GUIDE_TAB_MODES"
+alignment = 0
+
+[node name="BtnNotVaKyTu" type="Button" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=145372957]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "GUIDE_TAB_NOTES"
+alignment = 0
+
+[node name="BtnMauNgon" type="Button" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=642557271]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "GUIDE_TAB_FINGERS"
+alignment = 0
+
+[node name="BtnSoanBai" type="Button" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=1299010225]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "GUIDE_TAB_EDITORS"
+alignment = 0
+
+[node name="BtnCaiDat" type="Button" parent="KhungNoiDung/VBox/NoiDungChinh/ThanhMucLuc/VBox" unique_id=1299010226]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "GUIDE_TAB_SETTINGS"
+alignment = 0
+
+[node name="KhungBoGoc" type="Panel" parent="KhungNoiDung/VBox/NoiDungChinh" unique_id=1103587029]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LeTrong" type="MarginContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc" unique_id=1660188995]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="CuonNoiDung" type="ScrollContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong" unique_id=1660188996]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="NoiDungVBox" type="VBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung" unique_id=1660188997]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="BangMauNgon" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox" unique_id=1660188998]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_legend_box")
+
+[node name="VBox" type="VBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon" unique_id=1660188999]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnTongQuan" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=1615479710]
-custom_minimum_size = Vector2(0, 56)
+[node name="NhanBangMau" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox" unique_id=1660189000]
+layout_mode = 2
+text = "GUIDE_LEGEND_TITLE"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="HangMau" type="HBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox" unique_id=1660189001]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ngon1" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau" unique_id=1660189002]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_theme")
-theme_override_font_sizes/font_size = 18
-text = "1. Bàn phím & MIDI"
+theme_override_styles/panel = SubResource("StyleBoxFlat_f1")
 
-[node name="BtnTimNot" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=145372956]
-custom_minimum_size = Vector2(0, 56)
+[node name="Lbl" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau/Ngon1" unique_id=1660189003]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_FINGER_1"
+horizontal_alignment = 1
+
+[node name="Ngon2" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau" unique_id=1660189004]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_theme")
-theme_override_font_sizes/font_size = 18
-text = "2. Tìm nốt"
+theme_override_styles/panel = SubResource("StyleBoxFlat_f2")
 
-[node name="BtnNgheNot" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=642557271]
-custom_minimum_size = Vector2(0, 56)
+[node name="Lbl" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau/Ngon2" unique_id=1660189005]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_FINGER_2"
+horizontal_alignment = 1
+
+[node name="Ngon3" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau" unique_id=1660189006]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_theme")
-theme_override_font_sizes/font_size = 18
-text = "3. Nghe đoán nốt"
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3")
 
-[node name="BtnChoiSheet" type="Button" parent="KhungNoiDung/VBox/ThanhChonMuc" unique_id=1299010225]
-custom_minimum_size = Vector2(0, 56)
+[node name="Lbl" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau/Ngon3" unique_id=1660189007]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_FINGER_3"
+horizontal_alignment = 1
+
+[node name="Ngon4" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau" unique_id=1660189008]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_theme")
-theme_override_font_sizes/font_size = 18
-text = "4. Tập & Chơi Sheet"
+theme_override_styles/panel = SubResource("StyleBoxFlat_f4")
 
-[node name="KhungBoGoc" type="PanelContainer" parent="KhungNoiDung/VBox" unique_id=1103587029]
+[node name="Lbl" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau/Ngon4" unique_id=1660189009]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_khung_noi_dung")
+theme_override_colors/font_color = Color(0.08, 0.1, 0.14, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_FINGER_4"
+horizontal_alignment = 1
 
-[node name="LeTrong" type="MarginContainer" parent="KhungNoiDung/VBox/KhungBoGoc" unique_id=1660188995]
-layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="NoiDungHuongDan" type="RichTextLabel" parent="KhungNoiDung/VBox/KhungBoGoc/LeTrong" unique_id=1497977259]
+[node name="Ngon5" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau" unique_id=1660189010]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_f5")
+
+[node name="Lbl" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangMau/Ngon5" unique_id=1660189011]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_FINGER_5"
+horizontal_alignment = 1
+
+[node name="HSep" type="HSeparator" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox" unique_id=1660189012]
+layout_mode = 2
+
+[node name="DoiXungTrai" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox" unique_id=1660189013]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_SYMMETRY_LEFT"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DoiXungPhai" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox" unique_id=1660189014]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.98, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_SYMMETRY_RIGHT"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HangAnhBanTay" type="HBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox" unique_id=1660189015]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="KhungTayTrai" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay" unique_id=1660189016]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hand_card")
+
+[node name="VBox" type="VBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay/KhungTayTrai" unique_id=1660189017]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AnhTayTrai" type="TextureRect" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay/KhungTayTrai/VBox" unique_id=1660189018]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_trai_mau")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NhanTayTrai" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay/KhungTayTrai/VBox" unique_id=1660189019]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_HAND_LEFT"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="KhungTayPhai" type="PanelContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay" unique_id=1660189020]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hand_card")
+
+[node name="VBox" type="VBoxContainer" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay/KhungTayPhai" unique_id=1660189021]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AnhTayPhai" type="TextureRect" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay/KhungTayPhai/VBox" unique_id=1660189022]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_phai_mau")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NhanTayPhai" type="Label" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox/BangMauNgon/VBox/HangAnhBanTay/KhungTayPhai/VBox" unique_id=1660189023]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.98, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "GUIDE_HAND_RIGHT"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NoiDungHuongDan" type="RichTextLabel" parent="KhungNoiDung/VBox/NoiDungChinh/KhungBoGoc/LeTrong/CuonNoiDung/NoiDungVBox" unique_id=1497977259]
+layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 2
-theme_override_colors/default_color = Color(0.960784, 0.968627, 0.980392, 1)
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/bold_font_size = 22
+theme_override_colors/default_color = Color(0.94, 0.97, 1, 1)
+theme_override_constants/line_separation = 6
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 20
 bbcode_enabled = true
+fit_content = true
+scroll_active = false
 autowrap_mode = 2
 selection_enabled = true

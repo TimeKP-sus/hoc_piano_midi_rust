@@ -14,5 +14,13 @@
     "Tập quãng ba trên phím E4 và G4 bằng ngón 3 và ngón 5 tay phải. Cố gắng để hai phím chạm đáy cùng một thời điểm.",
     "Di chuyển liên tiếp ba quãng ba tay phải: ngón 1 với 3 trên C4 và E4, ngón 2 với 4 trên D4 và F4, ngón 3 với 5 trên E4 và G4 rồi quay về C4 và E4.",
     "Tập quãng năm rộng hơn: tay phải bấm đồng thời C4 và G4 bằng ngón 1 và ngón 5, tay trái bấm C3 và G3 bằng ngón 5 là ngón út và ngón 1 là ngón cái, cuối cùng hai tay bấm đồng thời C3 bằng ngón 5 tay trái và C4 bằng ngón 1 tay phải."
-  ]
+  ],
+  "cac_mau_not": [
+    "p1 p3 p1_p3",
+    "p2 p4 p2_p4",
+    "p3 p5 p3_p5",
+    "p1_p3 p2_p4 p3_p5 p1_p3",
+    "p1_p5 t5_t1 t5_p1"
+  ],
+  "hien_thi_ban_tay": true
 }

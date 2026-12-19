@@ -5,7 +5,8 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fp46"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 3
-border_width_top = 1
+border_width_top = 2
+border_width_right = 1
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 6
@@ -20,31 +21,36 @@ anti_aliasing = false
 [sub_resource type="LabelSettings" id="LabelSettings_2o2pn"]
 line_spacing = 0.0
 font = ExtResource("1_8fp46")
-font_size = 17
-shadow_size = 0
+font_size = 20
+outline_size = 2
+outline_color = Color(0, 0, 0, 0.85)
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f281m"]
-size = Vector2(35, 26)
+size = Vector2(42, 28)
 
 [node name="Notnhac" type="NotNhac" unique_id=672420905]
 
 [node name="nen" type="Panel" parent="." unique_id=1714193262]
-offset_top = 1.0
-offset_right = 35.0
-offset_bottom = 22.0
+offset_top = -1.0
+offset_right = 42.0
+offset_bottom = 24.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8fp46")
 
 [node name="Label" type="Label" parent="." unique_id=1192582000]
 texture_filter = 2
-offset_left = 4.0
-offset_right = 55.0
-offset_bottom = 24.0
+offset_left = 5.0
+offset_top = -2.0
+offset_right = 62.0
+offset_bottom = 25.0
 label_settings = SubResource("LabelSettings_2o2pn")
 vertical_alignment = 1
 justification_flags = 162
 clip_text = true
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=286682726]
 visible = false
-position = Vector2(17.5, 11)
+position = Vector2(21, 11.5)
 shape = SubResource("RectangleShape2D_f281m")

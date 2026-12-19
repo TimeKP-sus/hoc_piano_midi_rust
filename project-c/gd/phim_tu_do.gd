@@ -16,6 +16,7 @@ extends PhimTuDo
 
 var cac_not_dang_giu = {}
 var cac_not_dang_bay = []
+var cac_phim_dang_phat_am = {}
 var toc_do_bay = 240.0 
 
 func _ready():
@@ -80,8 +81,12 @@ func _tao_hinh_not_bam(so_phim: int):
 	if cac_not_dang_giu.has(so_phim):
 		_ket_thuc_hinh_not(so_phim)
 	
-	if lay_trang_thai() == 2 and midi_piano and midi_piano.has_method("phat_am_thanh_not"):
-		midi_piano.phat_am_thanh_not(so_phim, 100, 300) 
+	if lay_trang_thai() == 2 and midi_piano:
+		if midi_piano.has_method("bat_am_thanh_not"):
+			midi_piano.bat_am_thanh_not(so_phim, 100)
+			cac_phim_dang_phat_am[so_phim] = true
+		elif midi_piano.has_method("phat_am_thanh_not"):
+			midi_piano.phat_am_thanh_not(so_phim, 100, 300)
 	
 	var thong_tin = get_thong_tin_phim(so_phim)
 	var panel = Panel.new()
@@ -114,12 +119,23 @@ func _tao_hinh_not_bam(so_phim: int):
 		cac_not_dang_giu[so_phim] = panel
 
 func _ket_thuc_hinh_not(so_phim: int):
+	if cac_phim_dang_phat_am.has(so_phim):
+		if midi_piano and midi_piano.has_method("tat_am_thanh_not"):
+			midi_piano.tat_am_thanh_not(so_phim)
+		cac_phim_dang_phat_am.erase(so_phim)
 	if cac_not_dang_giu.has(so_phim):
 		var panel = cac_not_dang_giu[so_phim]
 		cac_not_dang_giu.erase(so_phim)
 		cac_not_dang_bay.append(panel)
 
+func _tat_toan_bo_am_phat_lai():
+	if midi_piano and midi_piano.has_method("tat_am_thanh_not"):
+		for so_phim in cac_phim_dang_phat_am.keys():
+			midi_piano.tat_am_thanh_not(so_phim)
+	cac_phim_dang_phat_am.clear()
+
 func don_dep_not():
+	_tat_toan_bo_am_phat_lai()
 	for so_phim in cac_not_dang_giu:
 		if is_instance_valid(cac_not_dang_giu[so_phim]):
 			cac_not_dang_giu[so_phim].queue_free()
@@ -128,6 +144,9 @@ func don_dep_not():
 		if is_instance_valid(panel):
 			panel.queue_free()
 	cac_not_dang_bay.clear()
+
+func _exit_tree():
+	_tat_toan_bo_am_phat_lai()
 
 func _process(delta):
 	xu_ly_thoi_gian(delta)
@@ -156,6 +175,7 @@ func _ngat_toan_bo_not_dang_giu():
 	var cac_phim_dang_ket = cac_not_dang_giu.keys()
 	for so_phim in cac_phim_dang_ket:
 		_ket_thuc_hinh_not(so_phim)
+	_tat_toan_bo_am_phat_lai()
 
 func _on_dung_btn_pressed():
 	dung_hoat_dong()

@@ -231,6 +231,13 @@ theme_override_font_sizes/font_size = 15
 button_pressed = true
 text = "TAOTAP_HIGHLIGHT_KEYS"
 
+[node name="HienBanTay" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1045015199]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+button_pressed = true
+text = "TAOTAP_HAND_GUIDE"
+
 [node name="PhatNhac" type="CheckButton" parent="KhungChinh/VBox/HangCauHinh" unique_id=1045015168]
 layout_mode = 2
 mouse_default_cursor_shape = 2
