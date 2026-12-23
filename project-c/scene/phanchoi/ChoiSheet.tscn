@@ -284,11 +284,6 @@ hien_thi_all = false
 
 [node name="BanTay" parent="." unique_id=1744579117 instance=ExtResource("12_bantay")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="diem" type="Label" parent="." unique_id=342717818]
 layout_mode = 0

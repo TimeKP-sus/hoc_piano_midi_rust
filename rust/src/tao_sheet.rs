@@ -260,6 +260,9 @@ impl TaoSheet {
                 }
             }
         }
+        if crate::hop_thoai_chon_json::dang_mo_hop_thoai_chon_json(&*self.base()) {
+            return true;
+        }
         false
     }
 
@@ -1534,6 +1537,25 @@ impl TaoSheet {
 
     #[func]
     pub fn mo_hop_thoai_mo(&mut self) {
+        let chu_so_huu = self.to_gd().upcast::<Control>();
+        let mut dialog = crate::hop_thoai_chon_json::lay_hoac_tao_hop_thoai_chon_json(
+            &mut *self.base_mut(),
+            &chu_so_huu,
+            "_khi_chon_json_tu_hop_thoai",
+            "_khi_duyet_tep_ngoai",
+        );
+        dialog
+            .bind_mut()
+            .mo_chon(GString::from("choi_sheet"), GString::from("mo_sheet"));
+    }
+
+    #[func]
+    fn _khi_chon_json_tu_hop_thoai(&mut self, duong_dan: GString, _muc_dich: GString) {
+        self.thuc_hien_mo_file(duong_dan);
+    }
+
+    #[func]
+    fn _khi_duyet_tep_ngoai(&mut self, _muc_dich: GString) {
         if let Some(mut dialog) = self.hop_thoai_mo.clone() {
             dialog.popup_centered();
         }

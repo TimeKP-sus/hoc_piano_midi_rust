@@ -395,6 +395,18 @@ impl QuanLySheet {
             self.so_khuong_nhac_het_not = 0;
         }
     }
+
+    #[func]
+    pub fn ket_thuc_som(&mut self) {
+        if self.da_ket_thuc {
+            return;
+        }
+        self.da_ket_thuc = true;
+        self.da_dung = true;
+        self.dang_cho_phim = false;
+        self.base_mut().set_process(false);
+        self.base_mut().emit_signal("bai_hat_ket_thuc", &[]);
+    }
     pub fn cat_nhat_nhip_label(&mut self, nhip_k: impl AsRef<str>) {
         let nhip_hien_thi: &str = match nhip_k.as_ref() {
             "4/4" => "4\n4",

@@ -10,12 +10,8 @@ use godot::prelude::{GodotClass, godot_api};
 pub struct ThongBao {
     #[base]
     base: Base<Panel>,
-
-    /// Lưu vị trí gốc trên màn hình để làm mốc chạy hiệu ứng trượt
     vi_tri_goc: Vector2,
     da_luu_vi_tri: bool,
-
-    /// Quản lý Tween hiện tại để hủy nếu có thông báo mới đè lên liên tiếp
     tween_hien_tai: Option<Gd<Tween>>,
 
     /// Cho phép tự động hủy node (queue_free) sau khi biến mất (dùng khi instantiate động)
@@ -25,40 +21,31 @@ pub struct ThongBao {
 
 #[godot_api]
 impl ThongBao {
-    /// Tín hiệu phát ra ngay khi thông báo bắt đầu hiển thị
     #[signal]
     fn bat_dau_hien(noi_dung: GString);
-
-    /// Tín hiệu phát ra sau khi hiệu ứng biến mất hoàn tất
     #[signal]
     fn da_bien_mat();
 
-    /// Hàm chính: Khởi tạo và hiển thị thông báo với nội dung, màu chủ đạo và thời gian giữ trên màn hình
     #[func]
     pub fn hien_thong_bao(&mut self, noi_dung: GString, mau_sac: Color, thoi_gian_hien: f64) {
         if !self.da_luu_vi_tri {
             self.vi_tri_goc = self.base().get_position();
             self.da_luu_vi_tri = true;
         }
-
-        // Hủy hiệu ứng cũ nếu thông báo trước đó vẫn đang chạy dở
         if let Some(mut t) = self.tween_hien_tai.take() {
             if t.is_valid() {
                 t.kill();
             }
         }
 
-        // 1. Cập nhật văn bản vào Label
         if let Some(mut lbl) = self.base().try_get_node_as::<Label>("HBox/Label") {
             lbl.set_text(&noi_dung);
         } else if let Some(mut lbl) = self.base().try_get_node_as::<Label>("Label") {
             lbl.set_text(&noi_dung);
         }
 
-        // 2. Cập nhật màu sắc cho Thanh Điểm Nhấn và Viền Panel
         self.cap_nhat_mau_giao_dien(mau_sac);
 
-        // 3. Chuẩn bị trạng thái ban đầu trước khi chạy hiệu ứng Đến (ẩn và dịch lên trên 35px)
         let vi_tri_bat_dau = Vector2::new(self.vi_tri_goc.x, self.vi_tri_goc.y - 35.0);
         let vi_tri_ket_thuc = self.vi_tri_goc;
         let vi_tri_bien_mat = Vector2::new(self.vi_tri_goc.x, self.vi_tri_goc.y - 25.0);
@@ -69,7 +56,6 @@ impl ThongBao {
             .set_modulate(Color::from_rgba(1.0, 1.0, 1.0, 0.0));
         self.base_mut().set_visible(true);
 
-        // Phát tín hiệu bắt đầu hiện
         self.base_mut()
             .emit_signal("bat_dau_hien", &[Variant::from(noi_dung)]);
 
@@ -128,7 +114,6 @@ impl ThongBao {
                 1.0,
             );
 
-            // --- KẾT THÚC ---
             tween.set_parallel_ex().parallel(false).done();
             tween.tween_callback(&Callable::from_object_method(
                 &obj_gd,
@@ -224,7 +209,6 @@ impl IPanel for ThongBao {
     fn ready(&mut self) {
         self.vi_tri_goc = self.base().get_position();
         self.da_luu_vi_tri = true;
-        // Ẩn mặc định khi mới vào scene, chỉ hiện khi gọi hàm thông báo
         self.base_mut().set_visible(false);
     }
 }

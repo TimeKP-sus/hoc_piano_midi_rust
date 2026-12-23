@@ -16,9 +16,11 @@ pub const HIT_WINDOW_PHAI: f32 = TOA_DO_X_DICH + 22.0; // 152.0
 pub const WAIT_MODE_X: f32 = 122.0;
 const WAIT_HINT_X: f32 = 132.0;
 const WAIT_HIT_MAX_X: f32 = WAIT_MODE_X + 6.0; // 128.0
+
 const GIOI_HAN_TRAI: f32 = -100.0;
 const GIOI_HAN_XOA: f32 = -50.0;
 const GIOI_HAN_PHAI: f32 = 2100.0;
+
 
 pub struct DuLieuNot {
     pub id_not: i32,

@@ -539,6 +539,25 @@ impl TaoDanhSach {
     }
     #[func]
     fn _mo_popup_mo(&mut self) {
+        let chu_so_huu = self.to_gd().upcast::<Control>();
+        let mut dialog = crate::hop_thoai_chon_json::lay_hoac_tao_hop_thoai_chon_json(
+            &mut *self.base_mut(),
+            &chu_so_huu,
+            "_khi_chon_json_tu_hop_thoai",
+            "_khi_duyet_tep_ngoai",
+        );
+        dialog
+            .bind_mut()
+            .mo_chon(GString::from("danh_sach"), GString::from("mo_chuong"));
+    }
+
+    #[func]
+    fn _khi_chon_json_tu_hop_thoai(&mut self, duong_dan: GString, _muc_dich: GString) {
+        let _ = self.mo_chuong_json(duong_dan);
+    }
+
+    #[func]
+    fn _khi_duyet_tep_ngoai(&mut self, _muc_dich: GString) {
         if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiMoChuong") {
             d.popup_centered();
         }
@@ -658,6 +677,9 @@ impl IControl for TaoDanhSach {
             return;
         };
         if !key_event.is_pressed() || key_event.is_echo() {
+            return;
+        }
+        if crate::hop_thoai_chon_json::dang_mo_hop_thoai_chon_json(&*self.base()) {
             return;
         }
         for path in ["HopThoaiChonBaiLe", "HopThoaiLuuChuong", "HopThoaiMoChuong"] {

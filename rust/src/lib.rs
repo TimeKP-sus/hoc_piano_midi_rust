@@ -16,6 +16,7 @@ mod hoc_nghe_not;
 mod hoc_tim_not;
 mod hoc_video;
 mod hop_am;
+pub mod hop_thoai_chon_json;
 mod khuong_nhac;
 mod midi_read;
 mod not_nhac;

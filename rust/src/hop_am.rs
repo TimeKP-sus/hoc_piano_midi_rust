@@ -12,24 +12,19 @@ impl HopAm {
             "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
         ];
 
-        // 1. Tìm nốt bass (nốt trầm nhất đang bấm)
-        let phim_bass = *danh_sach_phim.iter().min().unwrap();
-        let not_bass = phim_bass.rem_euclid(12);
+        let phim_bass: i32 = *danh_sach_phim.iter().min().unwrap();
+        let not_bass: i32 = phim_bass.rem_euclid(12);
 
-        // Đưa về cao độ cơ bản (0..11) và loại bỏ trùng lặp (nốt trùng quãng tám)
         let mut cac_not_co_ban: Vec<i32> = danh_sach_phim
             .iter()
             .map(|&not| not.rem_euclid(12))
             .collect();
         cac_not_co_ban.sort_unstable();
         cac_not_co_ban.dedup();
-
-        // Nếu bấm nhiều phím nhưng cùng 1 tên nốt (VD: C3 + C4) thì không phải hợp âm
         if cac_not_co_ban.len() < 2 {
             return String::new();
         }
 
-        // 2. Thư viện công thức hợp âm bằng bitmask
         const MAJOR: u16 = (1 << 0) | (1 << 4) | (1 << 7);
         const MINOR: u16 = (1 << 0) | (1 << 3) | (1 << 7);
         const AUG: u16   = (1 << 0) | (1 << 4) | (1 << 8);
@@ -51,7 +46,6 @@ impl HopAm {
         const MINADD9: u16  = MINOR | (1 << 2);
         const MMAJ7: u16    = MINOR | (1 << 11);
 
-        // 3. Ưu tiên nốt bass làm gốc trước
         let mut cac_not_uu_tien = vec![not_bass];
         for &not in &cac_not_co_ban {
             if not != not_bass {
@@ -67,7 +61,6 @@ impl HopAm {
                 bitmask |= 1 << khoang_cach;
             }
 
-            // Không hiện hợp âm đảo cho Power Chord 2 nốt (tránh E + A hiện thành A5/E)
             if bitmask == POWER5 && not_goc != not_bass {
                 continue;
             }
@@ -96,12 +89,11 @@ impl HopAm {
 
             let ten_goc = ten_not[not_goc as usize];
 
-            // 4. Trả về đúng chuẩn ký hiệu hợp âm (không ghép số quãng tám)
             if not_goc != not_bass {
                 let ten_bass = ten_not[not_bass as usize];
-                return format!("{}{}/{}", ten_goc, loai_hop_am, ten_bass); // VD: C/E, Am/C
+                return format!("{}{}/{}", ten_goc, loai_hop_am, ten_bass);
             } else {
-                return format!("{}{}", ten_goc, loai_hop_am); // VD: Cm, A5, Gmaj7
+                return format!("{}{}", ten_goc, loai_hop_am);
             }
         }
 

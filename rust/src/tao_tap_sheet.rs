@@ -717,9 +717,16 @@ impl TaoTapLuyenSheet {
 
     #[func]
     fn _mo_popup_sheet(&mut self) {
-        if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiChonSheet") {
-            d.popup_centered();
-        }
+        let chu_so_huu = self.to_gd().upcast::<Control>();
+        let mut dialog = crate::hop_thoai_chon_json::lay_hoac_tao_hop_thoai_chon_json(
+            &mut *self.base_mut(),
+            &chu_so_huu,
+            "_khi_chon_json_tu_hop_thoai",
+            "_khi_duyet_tep_ngoai",
+        );
+        dialog
+            .bind_mut()
+            .mo_chon(GString::from("choi_sheet"), GString::from("chon_sheet"));
     }
     #[func]
     pub fn luu_thanh_file_moi(&mut self) {
@@ -762,7 +769,35 @@ impl TaoTapLuyenSheet {
     }
     #[func]
     fn _mo_popup_mo(&mut self) {
-        if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>("HopThoaiMoJson") {
+        let chu_so_huu = self.to_gd().upcast::<Control>();
+        let mut dialog = crate::hop_thoai_chon_json::lay_hoac_tao_hop_thoai_chon_json(
+            &mut *self.base_mut(),
+            &chu_so_huu,
+            "_khi_chon_json_tu_hop_thoai",
+            "_khi_duyet_tep_ngoai",
+        );
+        dialog
+            .bind_mut()
+            .mo_chon(GString::from("luyen_tap_sheet"), GString::from("mo_luyen_tap"));
+    }
+
+    #[func]
+    fn _khi_chon_json_tu_hop_thoai(&mut self, duong_dan: GString, muc_dich: GString) {
+        if muc_dich.to_string() == "chon_sheet" {
+            self._khi_chon_file_sheet(duong_dan);
+        } else {
+            let _ = self.mo_bai_luyen_tap(duong_dan);
+        }
+    }
+
+    #[func]
+    fn _khi_duyet_tep_ngoai(&mut self, muc_dich: GString) {
+        let ten_node = if muc_dich.to_string() == "chon_sheet" {
+            "HopThoaiChonSheet"
+        } else {
+            "HopThoaiMoJson"
+        };
+        if let Some(mut d) = self.base_mut().try_get_node_as::<FileDialog>(ten_node) {
             d.popup_centered();
         }
     }

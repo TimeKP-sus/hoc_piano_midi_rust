@@ -26,6 +26,14 @@ func _ready() -> void:
 		nut_quay_lai.set("path_scene_den", load("res://scene/menu/DanhSachBaiHoc.tscn"))
 		nut_quay_lai.set("loai_nut", "chuyen scene")
 	var parent_node = get_parent()
+	if parent_node and quan_ly_sheet != null and quan_ly_sheet.has_method("ket_thuc_som"):
+		if nut_quay_lai and nut_quay_lai is BaseButton:
+			var btn_ql := nut_quay_lai as BaseButton
+			var cb_goc := Callable(btn_ql, "_on_button_down")
+			if btn_ql.is_connected("button_down", cb_goc):
+				btn_ql.disconnect("button_down", cb_goc)
+			if not btn_ql.button_down.is_connected(_khi_bam_quay_lai_choi_sheet):
+				btn_ql.button_down.connect(_khi_bam_quay_lai_choi_sheet)
 	if parent_node and parent_node.name == "ChoiSheet" and parent_node.phan_luyen_tap == false:
 		for path in ["Menu/bat_tat_nhip", "Menu/che_do_cho", "Menu/to_mau_phim", "Menu/huong_dan_dat_tay"]:
 			var item = get_node_or_null(path)
@@ -92,3 +100,22 @@ func _on_nut_menu_button_down() -> void:
 			.set_trans(Tween.TRANS_CUBIC)\
 			.set_ease(Tween.EASE_IN)
 		dang_mo = false
+
+func _dong_menu_khong_tiep_tuc() -> void:
+	if menu_tween and menu_tween.is_valid():
+		menu_tween.kill()
+	menu.position = vt_ban_dau
+	dang_mo = false
+
+func _khi_bam_quay_lai_choi_sheet() -> void:
+	_dong_menu_khong_tiep_tuc()
+	var parent_node = get_parent()
+	var nen_tong_ket = parent_node.get_node_or_null("nen_tong_ket") if parent_node else null
+	if nen_tong_ket and nen_tong_ket.visible:
+		if parent_node and parent_node.get("che_do_choi_thu"):
+			parent_node.call("thoat_choi_thu")
+		else:
+			get_tree().change_scene_to_file("res://scene/menu/DanhSachBaiHoc.tscn")
+		return
+	if quan_ly_sheet != null and quan_ly_sheet.has_method("ket_thuc_som"):
+		quan_ly_sheet.call("ket_thuc_som")

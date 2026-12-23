@@ -1,49 +1,31 @@
 {
   "danh_sach_ket_qua": {
-    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_01.json": {
-      "loai_che_do": "nghe_va_doan_not",
-      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_01.json",
-      "diem_cao_nhat": 1340,
-      "ti_le_hoan_thanh": 70.0,
+    "tim_not|res://bai_hoc/tim_not/fur_elise_tim_not_01.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/fur_elise_tim_not_01.json",
+      "diem_cao_nhat": 1185,
+      "ti_le_hoan_thanh": 85.18519,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "B"
     },
-    "choi_sheet|res://bai_hoc/choi_sheet/nhap_mon_twinkle_star_01.json": {
+    "choi_sheet|res://bai_hoc/choi_sheet/chuong3_chay_ngon_quang_tam.json": {
       "loai_che_do": "choi_sheet",
-      "duong_dan_bai": "res://bai_hoc/choi_sheet/nhap_mon_twinkle_star_01.json",
-      "diem_cao_nhat": 200,
-      "ti_le_hoan_thanh": 6.7567563,
+      "duong_dan_bai": "res://bai_hoc/choi_sheet/chuong3_chay_ngon_quang_tam.json",
+      "diem_cao_nhat": 225,
+      "ti_le_hoan_thanh": 8.433735,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "F"
     },
-    "xem_video|res://bai_hoc/xem_video/video_kim_th_ng_dng_vi_piano_midi_1797693314.json": {
-      "loai_che_do": "xem_video",
-      "duong_dan_bai": "res://bai_hoc/xem_video/video_kim_th_ng_dng_vi_piano_midi_1797693314.json",
-      "diem_cao_nhat": 99,
-      "ti_le_hoan_thanh": 99.293686,
-      "so_lan_choi": 3,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
-    },
-    "tim_not|res://bai_hoc/tim_not/music_box_tim_not_01.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/music_box_tim_not_01.json",
-      "diem_cao_nhat": 750,
-      "ti_le_hoan_thanh": 93.75,
-      "so_lan_choi": 2,
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bao_cao_tap_03_ghep_2_tay.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_03_ghep_2_tay.json",
+      "diem_cao_nhat": 4950,
+      "ti_le_hoan_thanh": 94.871796,
+      "so_lan_choi": 6,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "A"
-    },
-    "tim_not|res://bai_hoc/tim_not/bao_cao_tim_not_01.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/bao_cao_tim_not_01.json",
-      "diem_cao_nhat": 700,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 18,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S+"
     },
     "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_02.json": {
       "loai_che_do": "nghe_va_doan_not",
@@ -54,28 +36,19 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "D"
     },
+    "tim_not|res://bai_hoc/tim_not/music_box_tim_not_01.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/music_box_tim_not_01.json",
+      "diem_cao_nhat": 750,
+      "ti_le_hoan_thanh": 93.75,
+      "so_lan_choi": 2,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "A"
+    },
     "xem_video|res://bai_hoc/xem_video/kiem_thu_video_2_1795573463.json": {
       "loai_che_do": "xem_video",
       "duong_dan_bai": "res://bai_hoc/xem_video/kiem_thu_video_2_1795573463.json",
       "diem_cao_nhat": 100,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
-    },
-    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/moonlight_de_nghe_not.json": {
-      "loai_che_do": "nghe_va_doan_not",
-      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/moonlight_de_nghe_not.json",
-      "diem_cao_nhat": 1290,
-      "ti_le_hoan_thanh": 92.85714,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "A"
-    },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_twinkle_01.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_twinkle_01.json",
-      "diem_cao_nhat": 1600,
       "ti_le_hoan_thanh": 100.0,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,
@@ -90,77 +63,14 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S+"
     },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bao_cao_tap_03_ghep_2_tay.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_03_ghep_2_tay.json",
-      "diem_cao_nhat": 4950,
-      "ti_le_hoan_thanh": 94.871796,
-      "so_lan_choi": 6,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "A"
-    },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_02_tay_trai.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_02_tay_trai.json",
-      "diem_cao_nhat": 1100,
-      "ti_le_hoan_thanh": 66.66667,
+    "choi_sheet|res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json": {
+      "loai_che_do": "choi_sheet",
+      "duong_dan_bai": "res://bai_hoc/choi_sheet/of_frogs__lilypads_1796377828.json",
+      "diem_cao_nhat": 150,
+      "ti_le_hoan_thanh": 0.23121387,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,
-      "hang_tot_nhat": "C"
-    },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bao_cao_tap_02_tay_trai.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_02_tay_trai.json",
-      "diem_cao_nhat": 2500,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 8,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S+"
-    },
-    "tim_not|res://bai_hoc/tim_not/nhap_mon_tim_not_01.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/nhap_mon_tim_not_01.json",
-      "diem_cao_nhat": 950,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 2,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
-    },
-    "tim_not|res://bai_hoc/tim_not/nguoi_moi_tim_not_00_huong_dan.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/nguoi_moi_tim_not_00_huong_dan.json",
-      "diem_cao_nhat": 500,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 8,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S+"
-    },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_01_tay_phai_a.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_01_tay_phai_a.json",
-      "diem_cao_nhat": 2200,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
-    },
-    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/nhap_mon_nghe_not_01.json": {
-      "loai_che_do": "nghe_va_doan_not",
-      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/nhap_mon_nghe_not_01.json",
-      "diem_cao_nhat": 1600,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
-    },
-    "tim_not|res://bai_hoc/tim_not/dark_walt_tim_not_01.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/dark_walt_tim_not_01.json",
-      "diem_cao_nhat": 2370,
-      "ti_le_hoan_thanh": 44.615383,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "D"
+      "hang_tot_nhat": "F"
     },
     "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/nguoi_moi_nghe_not_00_buoc_dau.json": {
       "loai_che_do": "nghe_va_doan_not",
@@ -171,32 +81,14 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "B"
     },
-    "tim_not|res://bai_hoc/tim_not/fur_elise_tim_not_01.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/fur_elise_tim_not_01.json",
-      "diem_cao_nhat": 1185,
-      "ti_le_hoan_thanh": 85.18519,
-      "so_lan_choi": 1,
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tp_a.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tp_a.json",
+      "diem_cao_nhat": 2325,
+      "ti_le_hoan_thanh": 81.666664,
+      "so_lan_choi": 2,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "B"
-    },
-    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/bridge_guard_nghe_not_01.json": {
-      "loai_che_do": "nghe_va_doan_not",
-      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/bridge_guard_nghe_not_01.json",
-      "diem_cao_nhat": 1970,
-      "ti_le_hoan_thanh": 35.820896,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "D"
-    },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_01_tay_phai.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_01_tay_phai.json",
-      "diem_cao_nhat": 1450,
-      "ti_le_hoan_thanh": 96.42857,
-      "so_lan_choi": 1,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
     },
     "choi_sheet|res://bai_hoc/choi_sheet/bao_cao_ode_to_joy.json": {
       "loai_che_do": "choi_sheet",
@@ -207,32 +99,32 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S"
     },
-    "xem_video|res://bai_hoc/xem_video/video_1795574163.json": {
-      "loai_che_do": "xem_video",
-      "duong_dan_bai": "res://bai_hoc/xem_video/video_1795574163.json",
-      "diem_cao_nhat": 100,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 7,
+    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/moonlight_de_nghe_not.json": {
+      "loai_che_do": "nghe_va_doan_not",
+      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/moonlight_de_nghe_not.json",
+      "diem_cao_nhat": 1290,
+      "ti_le_hoan_thanh": 92.85714,
+      "so_lan_choi": 1,
       "da_hoan_thanh": true,
-      "hang_tot_nhat": "S"
+      "hang_tot_nhat": "A"
     },
-    "choi_sheet|res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json": {
-      "loai_che_do": "choi_sheet",
-      "duong_dan_bai": "res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json",
-      "diem_cao_nhat": 1125,
-      "ti_le_hoan_thanh": 35.48387,
-      "so_lan_choi": 3,
-      "da_hoan_thanh": true,
-      "hang_tot_nhat": "D"
-    },
-    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tp_a.json": {
-      "loai_che_do": "luyen_tap_sheet",
-      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/moonlight_de_tap_tp_a.json",
-      "diem_cao_nhat": 2325,
-      "ti_le_hoan_thanh": 81.666664,
-      "so_lan_choi": 2,
+    "tim_not|res://bai_hoc/tim_not/bridge_guard_tim_not_01.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/bridge_guard_tim_not_01.json",
+      "diem_cao_nhat": 1915,
+      "ti_le_hoan_thanh": 82.97873,
+      "so_lan_choi": 5,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "B"
+    },
+    "xem_video|res://bai_hoc/xem_video/cch_t_tay_1795836253.json": {
+      "loai_che_do": "xem_video",
+      "duong_dan_bai": "res://bai_hoc/xem_video/cch_t_tay_1795836253.json",
+      "diem_cao_nhat": 100,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 16,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
     },
     "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/music_box_tap_01_full.json": {
       "loai_che_do": "luyen_tap_sheet",
@@ -252,6 +144,51 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "B"
     },
+    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_01.json": {
+      "loai_che_do": "nghe_va_doan_not",
+      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/music_box_nghe_not_01.json",
+      "diem_cao_nhat": 1340,
+      "ti_le_hoan_thanh": 70.0,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "B"
+    },
+    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/bridge_guard_nghe_not_01.json": {
+      "loai_che_do": "nghe_va_doan_not",
+      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/bridge_guard_nghe_not_01.json",
+      "diem_cao_nhat": 1970,
+      "ti_le_hoan_thanh": 35.820896,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "D"
+    },
+    "tim_not|res://bai_hoc/tim_not/nguoi_moi_tim_not_00_huong_dan.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/nguoi_moi_tim_not_00_huong_dan.json",
+      "diem_cao_nhat": 500,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 8,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S+"
+    },
+    "xem_video|res://bai_hoc/xem_video/video_1795574163.json": {
+      "loai_che_do": "xem_video",
+      "duong_dan_bai": "res://bai_hoc/xem_video/video_1795574163.json",
+      "diem_cao_nhat": 100,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 7,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
+    },
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_02_tay_trai.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_02_tay_trai.json",
+      "diem_cao_nhat": 1100,
+      "ti_le_hoan_thanh": 66.66667,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "C"
+    },
     "tim_not|res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json": {
       "loai_che_do": "tim_not",
       "duong_dan_bai": "res://bai_hoc/tim_not/nguoi_moi_tim_not_01_moc_do.json",
@@ -261,23 +198,23 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S+"
     },
-    "tim_not|res://bai_hoc/tim_not/bridge_guard_tim_not_01.json": {
+    "tim_not|res://bai_hoc/tim_not/bao_cao_tim_not_01.json": {
       "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/bridge_guard_tim_not_01.json",
-      "diem_cao_nhat": 1915,
-      "ti_le_hoan_thanh": 82.97873,
-      "so_lan_choi": 5,
+      "duong_dan_bai": "res://bai_hoc/tim_not/bao_cao_tim_not_01.json",
+      "diem_cao_nhat": 700,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 18,
       "da_hoan_thanh": true,
-      "hang_tot_nhat": "B"
+      "hang_tot_nhat": "S+"
     },
-    "tim_not|res://bai_hoc/tim_not/moonlight_de_tim_not.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/moonlight_de_tim_not.json",
-      "diem_cao_nhat": 750,
-      "ti_le_hoan_thanh": 42.5,
-      "so_lan_choi": 2,
+    "choi_sheet|res://bai_hoc/choi_sheet/nhap_mon_twinkle_star_01.json": {
+      "loai_che_do": "choi_sheet",
+      "duong_dan_bai": "res://bai_hoc/choi_sheet/nhap_mon_twinkle_star_01.json",
+      "diem_cao_nhat": 200,
+      "ti_le_hoan_thanh": 6.7567563,
+      "so_lan_choi": 1,
       "da_hoan_thanh": true,
-      "hang_tot_nhat": "D"
+      "hang_tot_nhat": "F"
     },
     "tim_not|res://bai_hoc/tim_not/music_box_tim_not_02.json": {
       "loai_che_do": "tim_not",
@@ -288,11 +225,11 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "B"
     },
-    "tim_not|res://bai_hoc/tim_not/chuong3_tim_not_tay_phai_c4_c5.json": {
-      "loai_che_do": "tim_not",
-      "duong_dan_bai": "res://bai_hoc/tim_not/chuong3_tim_not_tay_phai_c4_c5.json",
-      "diem_cao_nhat": 1245,
-      "ti_le_hoan_thanh": 96.15385,
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_01_tay_phai_a.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bridge_guard_tap_01_tay_phai_a.json",
+      "diem_cao_nhat": 2200,
+      "ti_le_hoan_thanh": 100.0,
       "so_lan_choi": 1,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S"
@@ -306,23 +243,104 @@
       "da_hoan_thanh": true,
       "hang_tot_nhat": "C"
     },
-    "xem_video|res://bai_hoc/xem_video/cch_t_tay_1795836253.json": {
-      "loai_che_do": "xem_video",
-      "duong_dan_bai": "res://bai_hoc/xem_video/cch_t_tay_1795836253.json",
-      "diem_cao_nhat": 100,
-      "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 16,
+    "tim_not|res://bai_hoc/tim_not/chuong3_tim_not_tay_phai_c4_c5.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/chuong3_tim_not_tay_phai_c4_c5.json",
+      "diem_cao_nhat": 1245,
+      "ti_le_hoan_thanh": 96.15385,
+      "so_lan_choi": 1,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S"
+    },
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bao_cao_tap_02_tay_trai.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_02_tay_trai.json",
+      "diem_cao_nhat": 2500,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 8,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S+"
+    },
+    "choi_sheet|res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json": {
+      "loai_che_do": "choi_sheet",
+      "duong_dan_bai": "res://bai_hoc/choi_sheet/nguoi_moi_luyen_ngon_01.json",
+      "diem_cao_nhat": 1125,
+      "ti_le_hoan_thanh": 35.48387,
+      "so_lan_choi": 3,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "D"
+    },
+    "xem_video|res://bai_hoc/xem_video/video_kim_th_ng_dng_vi_piano_midi_1797693314.json": {
+      "loai_che_do": "xem_video",
+      "duong_dan_bai": "res://bai_hoc/xem_video/video_kim_th_ng_dng_vi_piano_midi_1797693314.json",
+      "diem_cao_nhat": 99,
+      "ti_le_hoan_thanh": 99.293686,
+      "so_lan_choi": 3,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
+    },
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_01_tay_phai.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/nguoi_moi_tap_01_tay_phai.json",
+      "diem_cao_nhat": 1450,
+      "ti_le_hoan_thanh": 96.42857,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
+    },
+    "tim_not|res://bai_hoc/tim_not/moonlight_de_tim_not.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/moonlight_de_tim_not.json",
+      "diem_cao_nhat": 750,
+      "ti_le_hoan_thanh": 42.5,
+      "so_lan_choi": 2,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "D"
+    },
+    "nghe_va_doan_not|res://bai_hoc/nghe_va_doan_not/nhap_mon_nghe_not_01.json": {
+      "loai_che_do": "nghe_va_doan_not",
+      "duong_dan_bai": "res://bai_hoc/nghe_va_doan_not/nhap_mon_nghe_not_01.json",
+      "diem_cao_nhat": 1600,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
+    },
+    "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_twinkle_01.json": {
+      "loai_che_do": "luyen_tap_sheet",
+      "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/nhap_mon_tap_twinkle_01.json",
+      "diem_cao_nhat": 1600,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
+    },
+    "tim_not|res://bai_hoc/tim_not/dark_walt_tim_not_01.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/dark_walt_tim_not_01.json",
+      "diem_cao_nhat": 2370,
+      "ti_le_hoan_thanh": 44.615383,
+      "so_lan_choi": 1,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "D"
     },
     "luyen_tap_sheet|res://bai_hoc/luyen_tap_sheet/bao_cao_tap_01_tay_phai.json": {
       "loai_che_do": "luyen_tap_sheet",
       "duong_dan_bai": "res://bai_hoc/luyen_tap_sheet/bao_cao_tap_01_tay_phai.json",
       "diem_cao_nhat": 3200,
       "ti_le_hoan_thanh": 100.0,
-      "so_lan_choi": 11,
+      "so_lan_choi": 12,
       "da_hoan_thanh": true,
       "hang_tot_nhat": "S+"
+    },
+    "tim_not|res://bai_hoc/tim_not/nhap_mon_tim_not_01.json": {
+      "loai_che_do": "tim_not",
+      "duong_dan_bai": "res://bai_hoc/tim_not/nhap_mon_tim_not_01.json",
+      "diem_cao_nhat": 950,
+      "ti_le_hoan_thanh": 100.0,
+      "so_lan_choi": 2,
+      "da_hoan_thanh": true,
+      "hang_tot_nhat": "S"
     }
   }
 }

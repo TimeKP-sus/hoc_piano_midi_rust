@@ -436,7 +436,7 @@ impl BanPhimMidi {
             .get_connected_midi_inputs()
             .get(0)
             .unwrap_or_else(|| GString::from(""));
-        let midi_input_text = self.midi_input.clone();
+        let midi_input_text: GString = self.midi_input.clone();
         godot_print!("Midi: {}", midi_input_text);
         if let Some(label_midi) = self.label_midi.as_mut() {
             label_midi.set_text(&midi_input_text);

@@ -410,7 +410,7 @@ impl ChoiSheet {
             }
         }
 
-        let tong_sai = self.so_phim_sai;
+        let tong_sai: i32 = self.so_phim_sai;
         self.base_mut().emit_signal(
             "phim_bi_bam_sai",
             &[so_phim.to_variant(), tong_sai.to_variant()],
@@ -425,7 +425,7 @@ impl ChoiSheet {
             };
             let mut b = qls.bind_mut();
             let ket_qua = b.xu_ly_bam_phim_sheet(so_phim);
-            let hop_le = b.dang_choi_sheet()
+            let hop_le: bool = b.dang_choi_sheet()
                 && (b.get_thoi_gian() >= 0.0 || b.co_not_trong_vung());
             (ket_qua, hop_le)
         };
@@ -560,11 +560,16 @@ impl ChoiSheet {
 
     #[func]
     pub fn tong_ket(&mut self) {
+        self.base_mut().set_process(false);
         if let Some(np) = self.nhac_player.as_mut() {
             np.stop();
         }
         if let Some(lp) = self.loi_player.as_mut() {
             lp.stop();
+        }
+        self.cac_phim_to_sai.clear();
+        if let Some(midi) = self.ban_phim_midi_node.as_mut() {
+            midi.bind_mut().dung_to_tat_ca_phim();
         }
         if let Some(bt) = self.ban_tay_node.as_mut() {
             bt.bind_mut().xoa_tat_ca_goi_y();
